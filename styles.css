@@ -678,15 +678,6 @@ button.button {
   gap: 8px;
 }
 
-.tt-chapter-pill {
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: var(--amber-soft);
-  color: var(--amber);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
 .tt-meta-line {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -805,122 +796,7 @@ button.button {
 }
 
 /* ==========================================================================
-   MOVEMENT II: FOUR SPIRITUAL COORDINATES (MANIFESTO)
-   ========================================================================== */
-
-.coordinates-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.coordinate-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 26px 24px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line-subtle);
-  background: linear-gradient(180deg, rgba(24, 21, 18, 0.9), rgba(14, 12, 10, 0.92));
-  cursor: pointer;
-  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.coordinate-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--amber);
-  box-shadow: var(--shadow-soft);
-}
-
-.coord-slope:hover {
-  border-color: var(--frost);
-}
-
-.coord-paws:hover {
-  border-color: var(--amber);
-}
-
-.coord-rain:hover {
-  border-color: var(--sage);
-}
-
-.coord-kin:hover {
-  border-color: var(--ember);
-}
-
-.coord-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 16px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-}
-
-.coord-num {
-  color: var(--amber);
-}
-
-.coord-gps {
-  color: var(--ink-muted);
-}
-
-.coord-title {
-  margin: 0 0 14px;
-  font-family: var(--font-mono);
-  font-size: 1.32rem;
-  font-weight: 800;
-  color: var(--ink-primary);
-}
-
-.coord-title span {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.05rem;
-  color: var(--ink-muted);
-}
-
-.coord-quote {
-  margin: 0 0 14px;
-  padding-left: 12px;
-  border-left: 2px solid var(--ember);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.02rem;
-  color: var(--ink-primary);
-  line-height: 1.45;
-}
-
-.coord-desc {
-  margin: 0 0 20px;
-  color: var(--ink-secondary);
-  font-size: 0.88rem;
-  line-height: 1.65;
-}
-
-.coord-foot {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-}
-
-.coord-action {
-  color: var(--amber);
-}
-
-/* ==========================================================================
-   MOVEMENT III: CURATED DISCOGRAPHY GALLERY & FILTERS
+   CURATED DISCOGRAPHY GALLERY & FILTERS
    ========================================================================== */
 
 .view-mode-group {
@@ -947,110 +823,6 @@ button.button {
   background: var(--bg-elevated);
   color: var(--ink-primary);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-
-.chapter-ribbon {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.chapter-tab {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-subtle);
-  background: var(--bg-card);
-  color: var(--ink-secondary);
-  cursor: pointer;
-  text-align: left;
-  transition: all 180ms ease;
-}
-
-.chapter-tab:hover {
-  border-color: var(--line-strong);
-  color: var(--ink-primary);
-}
-
-.chapter-tab.is-active {
-  background: linear-gradient(135deg, rgba(217, 88, 56, 0.16), rgba(223, 175, 114, 0.1));
-  border-color: var(--ember);
-  color: var(--ink-primary);
-}
-
-.ch-tab-num {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--amber);
-}
-
-.ch-tab-name {
-  font-weight: 600;
-  font-size: 0.9rem;
-  flex: 1;
-}
-
-.ch-tab-count {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-}
-
-.chapter-liner-banner {
-  margin-bottom: 24px;
-  padding: 24px 28px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line-subtle);
-  background:
-    linear-gradient(120deg, rgba(26, 22, 19, 0.92), rgba(16, 14, 12, 0.95));
-  display: grid;
-  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.3fr);
-  gap: 28px;
-  align-items: center;
-}
-
-.clb-coord {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: var(--amber);
-}
-
-.clb-title {
-  margin: 6px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 1.34rem;
-  font-weight: 800;
-  color: var(--ink-primary);
-}
-
-.clb-title span {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--ink-muted);
-  margin-left: 8px;
-}
-
-.clb-quote {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--ember);
-}
-
-.clb-essay {
-  margin: 0;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-  line-height: 1.72;
 }
 
 .archive-controls-bar {
@@ -1101,15 +873,13 @@ button.button {
   border-color: var(--amber);
 }
 
-.genre-filter-pills,
-.master-chapter-pills {
+.genre-filter-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.genre-pill,
-.mtr-filter-btn {
+.genre-pill {
   padding: 6px 13px;
   border-radius: 999px;
   border: 1px solid var(--line-subtle);
@@ -1121,14 +891,12 @@ button.button {
   transition: all 150ms ease;
 }
 
-.genre-pill:hover,
-.mtr-filter-btn:hover {
+.genre-pill:hover {
   border-color: var(--line-strong);
   color: var(--ink-primary);
 }
 
-.genre-pill.is-active,
-.mtr-filter-btn.is-active {
+.genre-pill.is-active {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
   color: var(--bg-void);
@@ -1236,7 +1004,7 @@ button.button {
   font-weight: 600;
 }
 
-.chapter-stamp {
+.genre-stamp {
   color: var(--ink-secondary);
 }
 
@@ -1518,7 +1286,7 @@ button.button {
 }
 
 /* ==========================================================================
-   MOVEMENT IV: STUDIO MASTER TAPE INDEX
+   STUDIO MASTER TAPE INDEX
    ========================================================================== */
 
 .master-index-toolbar {
@@ -1616,36 +1384,13 @@ button.button {
   color: var(--ink-muted);
 }
 
-.mtr-chapter {
+.mtr-format {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-secondary);
-}
-
-.mtr-chapter-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--amber);
-}
-
-.mtr-dot-slope {
-  background: var(--frost);
-}
-
-.mtr-dot-paws {
-  background: var(--amber);
-}
-
-.mtr-dot-rain {
-  background: var(--sage);
-}
-
-.mtr-dot-kin {
-  background: var(--ember);
 }
 
 .mtr-genre,
@@ -1662,7 +1407,7 @@ button.button {
 }
 
 /* ==========================================================================
-   MOVEMENT V: STREAMING SANCTUARY & PLATFORM LINKS
+   STREAMING SANCTUARY & PLATFORM LINKS
    ========================================================================== */
 
 .sanctuary-card {
@@ -2212,19 +1957,6 @@ button.button {
     gap: 40px;
   }
 
-  .coordinates-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .chapter-ribbon {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .chapter-liner-banner {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
   .release-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2277,8 +2009,6 @@ button.button {
     padding: 64px 20px;
   }
 
-  .coordinates-grid,
-  .chapter-ribbon,
   .release-grid,
   .release-grid[data-view-mode="gatefold"],
   .single-grid {
@@ -2299,7 +2029,7 @@ button.button {
     padding: 12px 16px;
   }
 
-  .mtr-chapter,
+  .mtr-format,
   .mtr-genre,
   .mtr-date {
     display: none;
@@ -2380,7 +2110,7 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   background: #090c10;
 }
 .crate-header { min-height: clamp(68px, 8.3vh, 88px); }
-.artist-home, .crate-tools, #crate-search, #crate-bio, #crate-chapters, .chapter-button,
+.artist-home, .crate-tools, #crate-search, #crate-bio, #crate-formats, .format-button,
 .record-actions, .crate-nav, #record-outlets, .icon-button, .outlet, .primary-action, .plain-action {
   display: flex;
   align-items: center;
@@ -2393,8 +2123,8 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   text-shadow: 1px 0 rgba(31,248,237,.6), -1px 0 rgba(255,74,87,.5);
 }
 .artist-home small { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
-#crate-chapters { gap: clamp(12px, 2.1vw, 40px); align-self: stretch; }
-.chapter-button {
+#crate-formats { gap: clamp(12px, 2.1vw, 40px); align-self: stretch; }
+.format-button {
   position: relative;
   justify-content: center;
   gap: 7px;
@@ -2407,9 +2137,9 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   white-space: nowrap;
   transition: color .15s;
 }
-.chapter-button span { font: 12px var(--font-mono); color: #89979f; }
-.chapter-button[aria-pressed="true"], .chapter-button[aria-pressed="true"] span { color: var(--sea); }
-.chapter-button[aria-pressed="true"]::after {
+.format-button span { font: 12px var(--font-mono); color: #89979f; }
+.format-button[aria-pressed="true"], .format-button[aria-pressed="true"] span { color: var(--sea); }
+.format-button[aria-pressed="true"]::after {
   content: "";
   position: absolute;
   height: 2px;
@@ -2818,12 +2548,7 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
 .music-video button { color: var(--sea); }
 .artist-story { max-width: 1140px; padding: 42px var(--gutter) 64px; margin: auto; }
 .story-banner { height: auto; width: 100%; aspect-ratio: 3.65; object-fit: cover; border-radius: 9px; margin-bottom: 18px; }
-.artist-story .album-outlets { margin: 24px 0 44px; }
-.story-chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 44px; }
-.story-chapter { border-top: 1px solid var(--edge); padding: 24px 28px 22px 0; text-align: left; position: relative; }
-.story-chapter strong { display: block; font-size: 21px; margin: 8px 0; }
-.story-chapter .crate-icon { position: absolute; right: 0; top: 50%; }
-.chapter-quote { font-size: 16px; color: var(--muted); }
+.artist-story .album-outlets { margin-top: 24px; }
 
 /* Search and keyboard results */
 #crate-dialog.search-panel[open] {
@@ -2854,8 +2579,8 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
 .search-result[aria-selected="true"] { background: #253039; }
 .search-result .crate-icon { color: var(--muted); width: 17px; }
 @media (hover: hover) {
-  :is(#crate-search, #crate-bio, .plain-action, .song-link, .song-toggle, .story-chapter, .search-filter):hover,
-  .chapter-button:hover { color: var(--sea); }
+  :is(#crate-search, #crate-bio, .plain-action, .song-link, .song-toggle, .search-filter):hover,
+  .format-button:hover { color: var(--sea); }
   .primary-action:hover { background: var(--sea); transform: translateY(-2px); }
   .icon-button:enabled:hover, .outlet:hover, #record-outlets .outlet:hover, .has-tracks .album-outlets .outlet:hover {
     background: #ffffff13;
@@ -2879,7 +2604,6 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   #crate-dialog { --gutter: 4vw; }
 }
 @media (max-width: 890px) {
-  .chapter-button:not(:first-child) span { display: none; }
   #crate-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #crate-search { justify-content: center; width: 42px; }
   .crate-tools { gap: 7px; }
@@ -2893,10 +2617,9 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   .artist-home img { width: 34px; height: 34px; }
   .artist-home strong { font-size: clamp(11px, 3.2vw, 14px); }
   .artist-home small { font-size: 11px; display: block; }
-  #crate-chapters { grid-row: 2; grid-column: 1/-1; justify-content: space-between; }
-  .chapter-button:not(:first-child) span { display: inline; }
-  .chapter-button { font-size: 13px; gap: 5px; }
-  .chapter-button span { font-size: 11px; }
+  #crate-formats { grid-row: 2; grid-column: 1/-1; justify-content: space-evenly; }
+  .format-button { font-size: 13px; gap: 5px; }
+  .format-button span { font-size: 11px; }
   #crate-bio { font-size: 13px; gap: 5px; }
   .crate-tools { gap: 3px; }
   .crate-track { --size: min(58vw, 72cqh, 350px); margin-bottom: clamp(22px, 3.5vh, 36px); }
@@ -2942,7 +2665,6 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   .song-toggle { gap: 4px; }
   .song-toggle .crate-icon:first-child { display: none; }
   .artist-story { padding: 22px 5vw 60px; }
-  .story-chapters { grid-template-columns: auto; gap: 0; }
   .story-banner { aspect-ratio: 2; }
   .artist-story .liner-notes { margin-top: 20px; }
   #crate-dialog.search-panel[open] { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
@@ -2957,7 +2679,6 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   .search-result small { font-size: 13px; }
 }
 @media (max-width: 370px) {
-  .chapter-button:not(:first-child) span { display: none; }
   .primary-action { padding: 0 12px; }
   .primary-action .crate-icon { display: none; }
   .record-actions { gap: 6px; }
@@ -2976,10 +2697,10 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
   #crate-browser:not([hidden]) { min-height: 320px; }
   .crate-header { display: flex; justify-content: space-between; min-height: 48px; padding: 0 2vw; }
   .artist-home strong { font-size: 12px; }
-  .artist-home small, .chapter-button:not(:first-child) span, .sleeve-tab, .crate-nav .crate-index, #crate-count { display: none; }
+  .artist-home small, .format-button span, .sleeve-tab, .crate-nav .crate-index, #crate-count { display: none; }
   .artist-home img { width: 28px; height: 28px; }
-  #crate-chapters { gap: 1.6vw; }
-  .chapter-button { font-size: 13px; }
+  #crate-formats { gap: 1.6vw; }
+  .format-button { font-size: 13px; }
   .crate-track { --size: min(30vw, 83cqh); margin-bottom: 13px; }
   .record-caption { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
   #record-title, #record-title.long-name { font-size: clamp(17px, 3.2vw, 25px); }
@@ -3187,11 +2908,10 @@ html:has(#crate-dialog[open]) { overflow: hidden; }
 .english-release { padding: 24px 0; border-top: 1px solid var(--line-subtle); }
 .english-release p { white-space: pre-line; }
 html[lang="en"] .search-filter { padding-inline: 13px; }
-html[lang="en"] .story-chapter { overflow-wrap: anywhere; }
 @media (max-width: 1030px) {
   .crate-tools { gap: 8px; }
   .crate-header { gap: 2vw; }
-  #crate-chapters { gap: 1.6vw; }
+  #crate-formats { gap: 1.6vw; }
 }
 @media (max-width: 820px) {
   .crate-tools { gap: 2px; }

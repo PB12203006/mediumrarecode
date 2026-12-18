@@ -130,14 +130,28 @@ async function verifyCatalog(page) {
   await page.goBack();
   await reader.waitFor({ state: "hidden" });
   await atTitle(next);
-  for (const ch of catalog.chapters) {
-    const records = releases.filter(r => ch.id === "all" || ch.id === r.chapterId);
-    if (!records.length) continue;
-    await page.getByTitle(ch.title, { exact: true }).click();
+  const groups = [
+    ["全部", releases],
+    ["专辑与 EP", releases.filter(r => ["Album", "EP"].includes(r.releaseType))],
+    ["单曲", releases.filter(r => r.releaseType === "Single")]
+  ];
+  const tabs = page.locator("#crate-formats button");
+  assert.equal(await tabs.count(), groups.length);
+  await page.click("#crate-home");
+  for (const [index, [name, records]] of groups.entries()) {
+    const tab = tabs.nth(index);
+    assert.equal(await tab.textContent(), name + " " + records.length);
+    await tab.click();
+    assert.equal(await tab.getAttribute("aria-pressed"), "true");
     assert.equal(await page.getAttribute("#crate-scrub", "max"), String(records.length));
     await key("ArrowLeft");
     await assertEdge(records[0], true);
-    await key("End");
+    if (index > 0) {
+      for (const record of records.slice(1)) {
+        await key("ArrowRight");
+        await atTitle(record);
+      }
+    } else await key("End");
     await atTitle(records.at(-1));
     await key("ArrowRight");
     await assertEdge(records.at(-1), false);
@@ -146,6 +160,11 @@ async function verifyCatalog(page) {
   await key("Control+k");
   await modal.waitFor();
   await audit(page, "search");
+  for (const [name, records] of [...groups].reverse()) {
+    await page.locator(".search-filters").getByText(name, { exact: true }).click();
+    assert.equal(await page.locator(".search-result").count(), records.flatMap(r => r.songs).length);
+  }
+  await page.locator("#catalog-query").focus();
   assert.equal(await page.locator(".search-result").count(), releases.flatMap(r => r.songs).length);
   await key("ArrowUp");
   assert.equal(await page.locator(".search-result").first().getAttribute("aria-selected"), "true");
@@ -162,9 +181,9 @@ async function verifyCatalog(page) {
   await modal.waitFor({ state: "hidden" });
   await page.click("#crate-bio");
   await audit(page, "artist");
-  await page.locator(".story-chapter").first().click();
+  await key("Escape");
   await modal.waitFor({ state: "hidden" });
-  assert.equal(await page.getAttribute("#crate-chapters button:nth-child(2)", "aria-pressed"), "true");
+  assert.equal(await tabs.first().getAttribute("aria-pressed"), "true");
   await page.goto(origin + "/#crate:" + releases.at(-1).slug);
   await reader.waitFor();
   await atTitle(releases.at(-1));
@@ -175,7 +194,7 @@ async function verifyCatalog(page) {
   await reader.waitFor({ state: "hidden" });
   await atTitle(releases.at(-1));
   await page.click("#crate-home");
-  console.log("Date order, navigation limits, platform links, search, history, chapters and desktop accessibility passed.");
+  console.log("Date order, navigation limits, platform links, search, history, release types and desktop accessibility passed.");
 }
 
 async function verifyLayout(page) {
@@ -353,10 +372,12 @@ async function verifyEnglish() {
   const page = await fixture();
   const label = () => page.textContent("#record-meta .audio-language");
   // Exercise the mixed-language album even when a newer release leads the crate.
+  await page.locator("#crate-formats button").nth(1).click();
   await page.goto(origin + "/#crate:cold-smoke-warm-blood");
   await page.locator(".song-toggle").nth(3).click();
   await page.click("#crate-language");
   assert.equal(await page.getAttribute("html", "lang"), "en");
+  assert.equal(await page.textContent('#crate-formats [aria-pressed="true"]'), "Albums & EPs " + await page.getAttribute("#crate-scrub", "max"));
   assert.equal(await label(), "Mandarin / English / Instrumental");
   assert.equal(await page.textContent(".expanded .audio-language"), "Instrumental");
   assert.match(page.url(), /\/en\/#crate:cold-smoke-warm-blood$/);

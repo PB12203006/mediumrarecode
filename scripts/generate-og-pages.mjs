@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { bio, notes, quotes, songNotes } from "./english.mjs";
+import { bio, notes, songNotes } from "./english.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, "..");
@@ -818,22 +818,6 @@ function tagsHtml(tags) {
     .join("")}</div>`;
 }
 
-function chapterFor(track) {
-  const chapters = site.chapters || [];
-  if (track.en) {
-    const chapter = chapters.find(item => item.id === track.chapter);
-    return { ...chapter, title: chapter.titleEn };
-  }
-  return (
-    chapters.find((item) => item.id === track.chapter) || {
-      id: track.chapter || "rain",
-      num: "01",
-      title: "生活切片",
-      titleEn: "Life Slice"
-    }
-  );
-}
-
 function miniPlatformLinksHtml(links, context) {
   return links
     .map((item) => {
@@ -879,7 +863,7 @@ function cardTrackDrawerHtml(track) {
 function releaseCardHtml(track, options = {}) {
   const compact = Boolean(options.compact);
   const { catNo } = track;
-  const chapter = chapterFor(track);
+
   const fullTitle = releaseTitle(track);
   const desc = cleanDescription(track.description || releaseDescription(track));
   const searchCorpus = [
@@ -888,8 +872,7 @@ function releaseCardHtml(track, options = {}) {
     track.titleZh || "",
     track.genre,
     track.releaseType,
-    chapter.title,
-    chapter.titleEn,
+    releaseTypeLabel(track.releaseType),
     desc,
     ...trackNamesFor(track),
     ...(track.trackNamesZh || [])
@@ -900,13 +883,11 @@ function releaseCardHtml(track, options = {}) {
 
   const turntablePayload = compact
     ? ""
-    : ` data-chapter="${escapeHtml(chapter.id)}" data-genre="${escapeHtml(
+    : ` data-genre="${escapeHtml(
         track.genre
       )}" data-type="${escapeHtml(track.releaseType)}" data-slug="${escapeHtml(
         track.slug
-      )}" data-catalog="${escapeHtml(catNo)}" data-chapter-title="${escapeHtml(
-        chapter.num + " · " + chapter.title
-      )}" data-title-en="${escapeHtml(track.title)}" data-title-zh="${escapeHtml(
+      )}" data-catalog="${escapeHtml(catNo)}" data-title-en="${escapeHtml(track.title)}" data-title-zh="${escapeHtml(
         track.titleZh || ""
       )}" data-meta="${escapeHtml(trackMeta(track))}" data-cover="${escapeHtml(
         optimizedCoverPath(track, 800)
@@ -940,7 +921,7 @@ ${drawer ? `  ${drawer}\n` : ""}  ${tagsHtml(track.tags)}`;
   }${track.releaseType === "Album" && !compact ? " is-flagship-album" : ""}"${turntablePayload}>
 <div class="card-archival-top">
   <span class="catalog-stamp">${escapeHtml(catNo)}</span>
-  <span class="chapter-stamp">${escapeHtml(chapter.num)} / ${escapeHtml(chapter.title)}</span>
+  <span class="genre-stamp">${escapeHtml(track.genre)}</span>
   <span class="duration-stamp">${escapeHtml(track.en ? track.releaseType : releaseTypeLabel(track.releaseType))} · ${escapeHtml(
     track.length || ""
   )}</span>
@@ -1069,16 +1050,15 @@ function relatedReleases(track) {
   const tracks = track.en ? enTracks : site.tracks;
   const position = tracks.indexOf(track);
   return tracks.filter((item) => item.slug !== track.slug).sort((a, b) => {
-    const chapterMatch = Number(b.chapter === track.chapter) - Number(a.chapter === track.chapter);
     const genreMatch = Number(b.genre === track.genre) - Number(a.genre === track.genre);
-    return chapterMatch || genreMatch || Math.abs(tracks.indexOf(a) - position) - Math.abs(tracks.indexOf(b) - position);
+    return genreMatch || Math.abs(tracks.indexOf(a) - position) - Math.abs(tracks.indexOf(b) - position);
   });
 }
 
 function releaseBody(track) {
   const title = releaseTitle(track);
   const { catNo } = track;
-  const chapter = chapterFor(track);
+
   const related = relatedReleases(track)
     .slice(0, 3)
     .map((item) => releaseCardHtml(item, { compact: true }))
@@ -1092,7 +1072,7 @@ ${siteHeaderHtml(releasePath(track))}
     <div class="vinyl-monograph-stage">
       <div class="monograph-frame-bar">
         <span>${escapeHtml(catNo)}</span>
-        <span>${escapeHtml(chapter.num)} · ${escapeHtml(chapter.title)}</span>
+        <span>${escapeHtml(track.en ? track.releaseType : releaseTypeLabel(track.releaseType))}</span>
         <span>33⅓ RPM</span>
       </div>
       <div class="monograph-sleeve-wrap">
@@ -1117,7 +1097,7 @@ ${siteHeaderHtml(releasePath(track))}
     <div class="song-copy">
       <p class="eyebrow" id="song-type">${escapeHtml(track.en ? track.releaseType : releaseTypeLabel(track.releaseType))} · ${escapeHtml(
         catNo
-      )} · ${escapeHtml(chapter.title)}</p>
+      )}</p>
       <h1 id="song-title">${escapeHtml(title).replace(/ (\([^()]+\))$/, ' <span class="release-edition">$1</span>')}</h1>
       <div class="song-meta-row">
         <p class="song-meta" id="song-meta">${escapeHtml(trackMeta(track))}</p>
@@ -1165,7 +1145,7 @@ ${siteFooterHtml()}
 function singleBody(track, index) {
   const title = songTitle(track, index);
   const { catNo } = track;
-  const chapter = chapterFor(track);
+
   const youtubeId = youtubeIdFor(track, index);
   const related = relatedReleases(track)
     .flatMap((item) => trackNamesFor(item).map((_, itemIndex) => ({ track: item, index: itemIndex })))
@@ -1220,7 +1200,7 @@ ${siteHeaderHtml(singlePath(track, index))}
       <div class="monograph-caption-bar">
         <span>${escapeHtml(track.released)}</span>
         <span>${escapeHtml(track.genre)}</span>
-        <span>${escapeHtml(chapter.num)} · ${escapeHtml(chapter.title)}</span>
+        <span>${escapeHtml(recordingLanguage(track, index))}</span>
       </div>
     </div>
     <div class="song-copy">
@@ -1282,7 +1262,7 @@ function masterTrackIndexHtml() {
   const rows = [];
   site.tracks.forEach((track) => {
     const { catNo } = track;
-    const chapter = chapterFor(track);
+
     trackNamesFor(track).forEach((rawName, index) => {
       counter += 1;
       const numStr = String(counter).padStart(2, "0");
@@ -1295,8 +1275,8 @@ function masterTrackIndexHtml() {
         fullSongTitle,
         releaseTitle(track),
         track.genre,
-        chapter.title,
-        chapter.titleEn,
+        track.releaseType,
+        releaseTypeLabel(track.releaseType),
         track.released
       ]
         .join(" ")
@@ -1304,7 +1284,7 @@ function masterTrackIndexHtml() {
 
       rows.push(`<a class="master-track-row" href="${escapeHtml(
         url
-      )}" data-chapter="${escapeHtml(chapter.id)}" data-genre="${escapeHtml(
+      )}" data-genre="${escapeHtml(
         track.genre
       )}" data-track-search="${escapeHtml(searchStr)}">
   <span class="mtr-index">${numStr}</span>
@@ -1316,9 +1296,7 @@ function masterTrackIndexHtml() {
         releaseTitle(track)
       )}》</span>
   </span>
-  <span class="mtr-chapter"><span class="mtr-chapter-dot mtr-dot-${escapeHtml(
-    chapter.id
-  )}"></span>${escapeHtml(chapter.num)} · ${escapeHtml(chapter.title)}</span>
+  <span class="mtr-format">${escapeHtml(releaseTypeLabel(track.releaseType))}</span>
   <span class="mtr-genre">${escapeHtml(track.genre)}</span>
   <span class="mtr-date">${escapeHtml(track.released)}</span>
   <span class="mtr-arrow" aria-hidden="true">↗</span>
@@ -1374,7 +1352,7 @@ function sotaCatalogScriptHtml() {
   let globalCounter = 0;
   const releases = site.tracks.map((track, rIdx) => {
     const { catNo } = track;
-    const chapter = chapterFor(track);
+
     const songs = trackNamesFor(track).map((rawName, sIdx) => {
       globalCounter += 1;
       const ytId = youtubeIdFor(track, sIdx) || "";
@@ -1415,10 +1393,6 @@ function sotaCatalogScriptHtml() {
       genre: track.genre,
       length: track.length || "",
       trackCount: track.trackCount || songs.length,
-      chapterId: chapter.id,
-      chapterNum: chapter.num,
-      chapterTitle: chapter.title,
-      chapterTitleEn: chapter.titleEn,
       cover: track.cover || site.banner,
       cover160: "/" + optimizedCoverPath(track, 160),
       cover480: "/" + optimizedCoverPath(track, 480),
@@ -1440,7 +1414,7 @@ function sotaCatalogScriptHtml() {
     tagline: site.tagline,
     languages,
     bioEn: bio,
-    chapters: site.chapters.map(ch => ({ ...ch, quoteEn: quotes[ch.id] })),
+    bio: site.bio,
     artistLinks: (site.artistLinks || []).map((l) => ({
       label: l.label,
       slug: platformSlug(l.label),

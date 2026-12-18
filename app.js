@@ -684,47 +684,8 @@
   }
 
   function initHomeInteractions() {
-    const chapterMeta = {
-      all: {
-        coord: "CHAPTER 00 / ALL COORDINATES",
-        title: "全部作品 · Complete Monograph (31 Releases / 56 Songs)",
-        quote: "“外层是理性的工程师语法，内里是温热、未全熟的生命余温。”",
-        essay:
-          "横跨新古典、硬摇滚、蒸汽波、布鲁斯、深屋与原声民谣。每一张封面都是一幅高肌理的视觉切片，点击任意黑胶卡片可切换至顶部唱机或进入独立装帧页。"
-      },
-      slope: {
-        coord: "CHAPTER 01 / 47.4204° N · SNOW LINE & ALTITUDE",
-        title: "雪线与越界 · Slope & Escape (7 Releases / 20 Songs)",
-        quote: "“Skip the meeting, catch the first chair — 把未读邮件留在山谷，向粉雪与冷烟俯冲。”",
-        essay:
-          "从《Cold Smoke, Warm Blood》的十曲概念长篇，到《20cm》《Powder Flu》与《Duck the Rope》，这是雪镜起雾、引擎轰鸣、越过边界绳索的肾上腺素档案。"
-      },
-      paws: {
-        coord: "CHAPTER 02 / 02:37 AM · PAWS & MIDNIGHT",
-        title: "毛茸茸的昼夜 · Paws & 2:37 AM (10 Releases / 13 Songs)",
-        quote: "“世界睡着之后，走廊尽头亮着一双眼睛，把普通的夜晚变成秘密派对。”",
-        essay:
-          "献给猫咪、秋田犬 Mango 与深夜两点三十七分的跑酷。包含 6 首圣诞动物颂歌《Six Tails of Christmas》、布鲁斯犯罪现场《The Perfect Crime》与雨夜窗台《Kitten Rain》。"
-      },
-      rain: {
-        coord: "CHAPTER 03 / 47.6062° N · PNW RAIN, TIDES & DAILY EPICS",
-        title: "雨城与荒诞日常 · PNW Rain, Tides & Daily Epics (8 Releases / 12 Songs)",
-        quote: "“西雅图的雨、普吉特海湾的渡轮，以及被重金属吉他无限放大的日常微观危机。”",
-        essay:
-          "一面是《Rain of Two Cities》《Plum Rain》《Breathing Room》的潮湿新古典与合成器薄雾；另一面是《Razor Sharp》《Collapse》《Pull to Refresh》用史诗摇滚解构当代生活的黑色幽默。"
-      },
-      kin: {
-        coord: "CHAPTER 04 / CONSTANTS · TIMEZONES & BONDS",
-        title: "时区变量与老友常数 · Variables & Constants (6 Releases / 11 Songs)",
-        quote: "“纵使隔着太平洋的时差与各自改写的人生分支，有些名字始终是不可覆写的常数。”",
-        essay:
-          "收录五曲温情 EP《Long Years With You（长年有你）》、学术生涯暗喻《Solo Author》、跨越山海的《Return and Distance》与《Half a Step Behind》。"
-      }
-    };
-
     const releaseGrid = byId("release-grid");
     const cards = releaseGrid ? [...releaseGrid.querySelectorAll(".release-card")] : [];
-    const chapterTabs = [...document.querySelectorAll("[data-filter-chapter]")];
     const genrePills = [...document.querySelectorAll("[data-filter-genre]")];
     const searchInput = byId("archive-search");
     const countStatus = byId("archive-count-status");
@@ -732,21 +693,8 @@
     const resetBtn = byId("reset-archive-filters");
     const viewModeBtns = [...document.querySelectorAll("[data-view-mode]")];
 
-    let activeChapter = "all";
     let activeGenre = "all";
     let searchQuery = "";
-
-    function updateChapterBanner(chapterKey) {
-      const info = chapterMeta[chapterKey] || chapterMeta.all;
-      const coord = byId("clb-coord");
-      const title = byId("clb-title");
-      const quote = byId("clb-quote");
-      const essay = byId("clb-essay");
-      if (coord) coord.textContent = info.coord;
-      if (title) title.textContent = info.title;
-      if (quote) quote.textContent = info.quote;
-      if (essay) essay.textContent = info.essay;
-    }
 
     function applyArchiveFilters() {
       let visibleCount = 0;
@@ -756,15 +704,13 @@
           : activeGenre.split(",").map((g) => g.trim().toLowerCase());
 
       cards.forEach((card) => {
-        const cardChapter = card.dataset.chapter || "all";
         const cardGenre = (card.dataset.genre || "").toLowerCase();
         const cardSearch = (card.dataset.search || "").toLowerCase();
 
-        const matchChapter = activeChapter === "all" || cardChapter === activeChapter;
         const matchGenre = !genreTargets || genreTargets.includes(cardGenre);
         const matchSearch = !searchQuery || cardSearch.includes(searchQuery);
 
-        const visible = matchChapter && matchGenre && matchSearch;
+        const visible = matchGenre && matchSearch;
         card.hidden = !visible;
         if (visible) {
           visibleCount += 1;
@@ -781,34 +727,6 @@
         emptyState.hidden = visibleCount > 0;
       }
     }
-
-    function setChapterFilter(chapterKey) {
-      activeChapter = chapterKey || "all";
-      chapterTabs.forEach((tab) => {
-        const isCurrent = tab.dataset.filterChapter === activeChapter;
-        tab.classList.toggle("is-active", isCurrent);
-        tab.setAttribute("aria-selected", isCurrent ? "true" : "false");
-      });
-      updateChapterBanner(activeChapter);
-      applyArchiveFilters();
-    }
-
-    chapterTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        setChapterFilter(tab.dataset.filterChapter);
-      });
-    });
-
-    document.querySelectorAll("[data-jump-chapter]").forEach((cardBtn) => {
-      cardBtn.addEventListener("click", () => {
-        const targetChapter = cardBtn.dataset.jumpChapter;
-        setChapterFilter(targetChapter);
-        const releasesSection = byId("releases");
-        if (releasesSection) {
-          releasesSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
 
     genrePills.forEach((pill) => {
       pill.addEventListener("click", () => {
@@ -837,7 +755,7 @@
         genrePills.forEach((item) => {
           item.classList.toggle("is-active", item.dataset.filterGenre === "all");
         });
-        setChapterFilter("all");
+        applyArchiveFilters();
       });
     }
 
@@ -890,11 +808,6 @@
       const ttCatalog = byId("tt-catalog");
       if (ttCatalog) {
         ttCatalog.textContent = (data.catalog || "MRC") + " · ON PLATTER";
-      }
-
-      const ttChapter = byId("tt-chapter");
-      if (ttChapter) {
-        ttChapter.textContent = "CHAPTER · " + (data.chapterLabel || "");
       }
 
       const ttMeta = byId("tt-meta");
@@ -968,25 +881,14 @@
     // Master Tape Index filter
     const mtrRows = [...document.querySelectorAll("#master-track-body .master-track-row")];
     const mtrSearch = byId("master-track-search");
-    const mtrBtns = [...document.querySelectorAll("[data-mtr-chapter]")];
-    let mtrChapter = "all";
     let mtrQuery = "";
 
     function applyMasterTrackFilter() {
       mtrRows.forEach((row) => {
-        const chMatch = mtrChapter === "all" || row.dataset.chapter === mtrChapter;
         const qMatch = !mtrQuery || (row.dataset.trackSearch || "").includes(mtrQuery);
-        row.hidden = !(chMatch && qMatch);
+        row.hidden = !qMatch;
       });
     }
-
-    mtrBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        mtrChapter = btn.dataset.mtrChapter || "all";
-        mtrBtns.forEach((item) => item.classList.toggle("is-active", item === btn));
-        applyMasterTrackFilter();
-      });
-    });
 
     if (mtrSearch) {
       mtrSearch.addEventListener("input", () => {
@@ -1007,7 +909,7 @@
     } catch {
       return false;
     }
-    const { releases, artistLinks, chapters } = catalog;
+    const { releases, artistLinks } = catalog;
     if (!releases?.length) return false;
 
     const stage = browser.querySelector(".crate-stage");
@@ -1030,18 +932,20 @@
     const languageSwitch = byId("crate-language");
     const homeTitle = () => tr("medium rare code（半熟代码）｜独立音乐人官方网站",
       "medium rare code | Independent music from Seattle");
-    const chapterName = ch => tr(
-      { all: "全部", slope: "雪线", paws: "昼夜", rain: "雨城", kin: "常数" }[ch.id] || ch.title,
-      { all: "All", slope: "Snow", paws: "Paws", rain: "Rain", kin: "Kin" }[ch.id] || ch.titleEn
-    );
     const typeLabel = release => tr(release.typeLabel, release.releaseType);
     const trackName = song => tr(song.fullTitle, song.titleEn);
-    const chapterTitle = release => tr(release.chapterTitle, release.chapterTitleEn);
     const trackCount = n => tr(n + " 首", n + (n === 1 ? " track" : " tracks"));
     const pageUrl = path => tr("/", "/en/") + path;
     const audioLanguage = song => catalog.languages[song.language][tr("zh", "en")];
     const releaseLanguages = release => [...new Set(release.songs.map(audioLanguage))].join(tr("、", " / "));
-    const available = chapters.filter(ch => ch.id === "all" || releases.some(r => r.chapterId === ch.id));
+    // Classify the release itself. A single may contain multiple versions.
+    const formats = [
+      { id: "all", name: () => tr("全部", "All"), items: releases },
+      { id: "albums", name: () => tr("专辑与 EP", "Albums & EPs"),
+        items: releases.filter(r => r.releaseType === "Album" || r.releaseType === "EP") },
+      { id: "singles", name: () => tr("单曲", "Singles"),
+        items: releases.filter(r => r.releaseType === "Single") }
+    ].filter(format => format.items.length);
     const entries = releases.flatMap(release => release.songs.map(song => ({ release, song })));
     const pad = n => String(n).padStart(2, "0");
     const svgPaths = {
@@ -1122,7 +1026,7 @@
       }));
     }
 
-    // The first slot is the newest release in the current chapter.
+    // The first slot is the newest release in the current selection.
     let records = releases;
     let position = 0;
     let destination = 0;
@@ -1333,16 +1237,19 @@
       move(Math.round(destination) + direction);
     }
 
-    const filters = available.map(ch => {
-      const btn = button("", "chapter-button", () => setChapter(ch.id));
-      byId("crate-chapters").append(btn);
+    const filters = formats.map(format => {
+      const btn = button("", "format-button", () => {
+        if (btn.getAttribute("aria-pressed") !== "true") setFormat(format.id);
+      });
+      byId("crate-formats").append(btn);
       return btn;
     });
 
-    function setChapter(id, selected) {
+    function setFormat(id, selected) {
       const previousIndex = filters.findIndex(btn => btn.getAttribute("aria-pressed") === "true");
-      records = id === "all" ? releases : releases.filter(r => r.chapterId === id);
-      filters.forEach((btn, i) => btn.setAttribute("aria-pressed", String(available[i].id === id)));
+      const index = formats.findIndex(format => format.id === id);
+      records = formats[index].items;
+      filters.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === index)));
       for (const { node } of sleeves.values()) {
         node.hidden = true;
         node.setAttribute("aria-hidden", "true");
@@ -1353,7 +1260,7 @@
       active = null;
       jump(selected ? records.indexOf(selected) : 0);
       if (previousIndex >= 0 && !selected && !dialog.open) {
-        const direction = Math.sign(available.findIndex(ch => ch.id === id) - previousIndex);
+        const direction = Math.sign(index - previousIndex);
         if (!direction) return;
         reveal(stage, direction * 32, 0, 270);
         reveal(identity, direction * 14, 0, 230);
@@ -1375,7 +1282,7 @@
     fold.addEventListener("click", () => dismiss(true));
     byId("crate-home").addEventListener("click", () => {
       if (reading) dismiss(true);
-      setChapter("all");
+      setFormat("all");
     });
     byId("crate-search").prepend(icon("search"));
     byId("crate-search").addEventListener("click", () => openView("catalog"));
@@ -1456,7 +1363,7 @@
       languageSwitch.title = tr("Switch to English", "切换到中文");
       languageSwitch.setAttribute("aria-label", languageSwitch.textContent + " · " + languageSwitch.title);
       byId("crate-home").title = tr("返回第一张唱片", "Go to first record");
-      byId("crate-chapters").setAttribute("aria-label", tr("按章节筛选", "Browse by chapter"));
+      byId("crate-formats").setAttribute("aria-label", tr("按发行类型筛选", "Browse by release type"));
       byId("crate-search").querySelector("span").textContent = tr("搜索", "Search");
       byId("crate-bio").textContent = tr("关于", "About");
       main.setAttribute("aria-label", tr("黑胶唱片箱", "Record crate"));
@@ -1469,12 +1376,10 @@
         node.setAttribute("aria-label", label);
       }
       filters.forEach((btn, i) => {
-        const ch = available[i];
-        const num = el("span", "", ch.id === "all" ? releases.length : ch.num);
-        btn.title = tr(ch.title, ch.titleEn);
-        btn.replaceChildren(chapterName(ch));
-        if (ch.id === "all") btn.append(num);
-        else btn.prepend(num);
+        const { name, items } = formats[i];
+        const count = items.length;
+        btn.replaceChildren(name() + " ", el("span", "", count));
+        btn.setAttribute("aria-label", name() + " " + count + tr(" 张发行", count === 1 ? " release" : " releases"));
       });
       for (const [release, sleeve] of sleeves) {
         sleeve.tab.textContent = release.catNo + " · " + typeLabel(release);
@@ -1750,8 +1655,8 @@
       const back = button(tr("搜索结果", "Search results"), "plain-action", () => dismiss(), "back");
       const close = iconButton(tr("收起详情", "Close details"), "cross", () => dismiss(true));
       close.title = tr("收起详情（Esc）", "Close details (Esc)");
-      const chapter = el("span", "catalog-id", release.catNo + "   /   " + chapterTitle(release));
-      header.append(fromSearch ? back : chapter, close);
+      const catalogId = el("span", "catalog-id", release.catNo + "   /   " + typeLabel(release));
+      header.append(fromSearch ? back : catalogId, close);
 
       const article = el("article", "record-layout");
       const published = el("div", "published");
@@ -1804,23 +1709,7 @@
       h2.id = "dialog-title";
       const links = el("div", "album-outlets");
       outlets(links, null, null, true);
-      const cards = el("div", "story-chapters");
-      for (const ch of chapters.filter(c => c.id !== "all")) {
-        const selection = releases.filter(r => r.chapterId === ch.id);
-        if (!selection.length) continue;
-        const row = button("", "story-chapter", () => {
-          setChapter(ch.id);
-          dismiss(true);
-        });
-        const count = selection.reduce((n, r) => n + r.songs.length, 0);
-        row.append(
-          el("span", "catalog-id", ch.num + " / " + selection.length + tr(" 张发行 · ", " releases · ") + trackCount(count)),
-          el("strong", "", tr(ch.title, ch.titleEn)), el("span", "chapter-quote", tr(ch.quote, ch.quoteEn)), icon("next")
-        );
-        cards.append(row);
-      }
-      article.append(banner, h2, el("p", "liner-notes", tr(chapters.find(ch => ch.id === "all")?.essay, catalog.bioEn)),
-        links, el("h3", "", tr("创作章节", "Chapters")), cards);
+      article.append(banner, h2, el("p", "liner-notes", tr(catalog.bio, catalog.bioEn)), links);
       scroll.append(article);
       dialog.append(scroll);
     }
@@ -1849,8 +1738,8 @@
       list.setAttribute("role", "listbox");
       list.setAttribute("aria-label", tr("搜索结果", "Search results"));
       const filters = [
-        ["all", tr("全部", "All")], ["multi", tr("多曲目", "Multi-track")], ["mv", "MV"],
-        ...available.filter(ch => ch.id !== "all").map(ch => [ch.id, chapterName(ch)])
+        ...formats.map(format => [format.id, format.name()]),
+        ["multi", tr("多曲目", "Multi-track")], ["mv", "MV"]
       ];
       for (const [id, name] of filters) {
         const chip = button(name, "search-filter", () => {
@@ -1894,12 +1783,13 @@
           btn.setAttribute("aria-pressed", String(filters[i][0] === filter)));
         const normalized = query.trim().toLowerCase();
         const words = normalized.split(/\s+/);
+        const format = formats.find(item => item.id === filter);
         matches = entries.filter(({ release, song }) => {
           if (filter === "mv" && !song.youtubeId) return false;
           if (filter === "multi" && release.songs.length === 1) return false;
-          if (!["all", "multi", "mv", release.chapterId].includes(filter)) return false;
+          if (format && !format.items.includes(release)) return false;
           const text = [song.fullTitle, release.fullTitle, release.catNo, release.genre,
-            release.released, release.chapterTitle, release.chapterTitleEn, song.description,
+            release.released, release.typeLabel, release.releaseType, song.description,
             release.description, song.titleEn, song.descriptionEn, release.descriptionEn,
             ...Object.values(catalog.languages[song.language]), song.language === "zh-Hans" ? "Chinese 中文 国语" : ""
           ].join(" ").toLowerCase();
@@ -1922,7 +1812,7 @@
           row.setAttribute("aria-selected", "false");
           row.id = "match-" + index;
           const copy = el("div");
-          const context = release.songs.length > 1 ? release.title : chapterTitle(release) + " · " + release.genre;
+          const context = release.songs.length > 1 ? release.title : typeLabel(release) + " · " + release.genre;
           const detail = el("small", "", context + " · ");
           detail.append(el("span", "audio-language", audioLanguage(song)));
           copy.append(el("strong", "", trackName(song)), detail);
@@ -1936,7 +1826,7 @@
           list.append(row);
         });
         if (matches.length) select(preserve ? finderState.index : 0);
-        else count.textContent = tr("没有找到匹配的曲目，试试其他关键词或章节。", "No matches. Try another keyword or chapter.");
+        else count.textContent = tr("没有找到匹配的曲目，试试其他关键词或筛选条件。", "No matches. Try another keyword or filter.");
         if (!preserve) finderState.scroll = 0;
         list.scrollTop = finderState.scroll;
       }
@@ -2004,7 +1894,7 @@
         const same = reading && active === release;
         if (active !== release) {
           syncingRoute = true;
-          if (!records.includes(release)) setChapter("all", release);
+          if (!records.includes(release)) setFormat("all", release);
           else jump(records.indexOf(release));
           syncingRoute = false;
         } else if (frame) {
@@ -2077,7 +1967,7 @@
     else labelBrowser();
     browser.hidden = false;
     document.body.classList.add("crate-open");
-    setChapter("all");
+    setFormat("all");
     renderView();
     return true;
   }

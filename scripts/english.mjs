@@ -2,14 +2,6 @@
 // of the recording. Preserve the artist's original titles in both catalogs.
 export const bio = "On the surface, it’s code and Seattle rain. Cut a little deeper and there’s a pulse. These songs follow a snowboard down a powder run, a cat down the hallway at 2:37 a.m., and four unlucky clam diggers to Vashon Island. Some travel three thousand miles to catch up with an old friend.";
 
-export const quotes = {
-  all: "Raw input, warm output.",
-  slope: "They sell the mountain, but they can’t sell the soul.",
-  paws: "The third time you call, one ear turns your way.",
-  rain: "I’ll take the smell of rain over a promise of clear skies.",
-  kin: "The world is just wide enough to walk it together."
-};
-
 export const notes = {
   "small-gift-manual-virtue-city": "High noon through tinted glass. By the time the neon hits the wet asphalt, the last of the daylight is still clinging to the snow on the mountain.\n\nThe four tracks of Small Gift Manual: Virtue City take the long way home, from the low bass and winding synth lines of Daylight Kingpin to the guitars and full-throated chorus of Pay for It Tomorrow.",
   "cold-smoke-warm-blood": "Powder rises like smoke in the freezing air. Under your jacket, your pulse keeps time. A fast drop through a wall of snow, a weightless glide after the last light. Listen for the mountain roaring in your chest.\n\nSee U on the Slope!",

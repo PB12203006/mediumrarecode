@@ -11,7 +11,7 @@ The Chinese site lives at `/` and the English site at `/en/`. Both use the origi
 - `song.html?track=kitten-rain` and `single.html?release=kitten-rain&song=kitten-rain` are legacy JS shells.
 - `site-data.js` contains artist links, release metadata, and per-platform URLs.
 - `app.js` runs the record browser, language switch, search, sharing, platform analytics and legacy query-string shells.
-- `scripts/english.mjs` contains the English biography, chapter quotes and liner notes.
+- `scripts/english.mjs` contains the English biography and liner notes.
 - `scripts/generate-og-pages.mjs` generates static pages for both languages with Open Graph metadata and alternate language links.
 - `scripts/check-site.mjs` validates canonical pages, sitemap entries, structured data, redirects, images, and internal links.
 - `scripts/check-crate.mjs` checks both languages, the record browser and inline details in Chrome.
@@ -29,7 +29,8 @@ The Chinese site lives at `/` and the English site at `/en/`. Both use the origi
 
 The home page progressively enhances the static archive using the embedded catalog.
 Use the arrow keys, mouse wheel, horizontal swipe or position slider to browse.
-Records run from newest to oldest by release date, including within a chapter.
+Records run from newest to oldest by release date, within each filter.
+The album filter includes EPs. Singles with several recordings remain in Singles.
 Navigation stops at either end. Home and End move directly to the newest and
 oldest records in the current selection.
 Selecting the cover, title or details button unfolds the liner notes alongside
@@ -40,7 +41,7 @@ browser Back return to the previous view.
 
 The routes `#crate`, `#catalog` and `#bio` open the browser, search and artist page.
 `#crate:release-slug/song-slug` selects a specific recording in a release.
-Switching between EN and 中文 keeps the current record, chapter and open track.
+Switching between EN and 中文 keeps the current record, release filter and open track.
 The browser remembers the preference. Share links use the current page language.
 Search accepts recording languages in either language, including `日语` and `Japanese`.
 

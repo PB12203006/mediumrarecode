@@ -31,101 +31,6 @@ window.MRC_SITE = (() => {
     return count === 1 ? "1 首" : count + " 首";
   }
 
-  const chapters = [
-    {
-      id: "all",
-      num: "00",
-      title: "全部作品档案",
-      titleEn: "Complete Archive",
-      subtitle: "31 张发行 · 56 首原创录音",
-      coord: "47.6062° N, 122.3321° W // FULL CATALOG",
-      quote: "Raw input, warm output.",
-      essay:
-        "外表是理性的代码与太平洋西北岸的灰雨，切开却是五分熟的滚烫脉搏。从零下粉雪的极速俯冲，到凌晨两点三十七分的猫步；从瓦雄岛惨遭罚款的赶海重金属史诗，到跨越三千英里依然恒定的老友与爱人——这里收录了半熟代码全部未编译的生活切片。"
-    },
-    {
-      id: "slope",
-      num: "01",
-      title: "雪线与越界",
-      titleEn: "Cold Smoke & White Utopia",
-      subtitle: "粉雪、山野与反叛的失重滑翔",
-      coord: "ALTITUDE 2,400M // TEMP -12°C // BPM 128",
-      quote: "They sell the mountain, but they can't sell the soul.",
-      essay:
-        "在半熟代码的宇宙里，滑雪从来不只是一项运动，而是一场浪漫的逃亡与自由宣言。无论是在干燥十一月的客厅地毯上假装过弯，还是把 KPI 留在没雪的橱窗里请病假冲向二十厘米粉雪，抑或钻过被资本圈禁的雪场绳索——零下粉雪扬成冷烟，胸腔脉搏却随节拍发烫。"
-    },
-    {
-      id: "paws",
-      num: "02",
-      title: "毛茸茸的昼夜",
-      titleEn: "Paws, Fur & 2:37 AM",
-      subtitle: "猫狗缪斯与屋檐下的秘密尺度",
-      coord: "02:37 AM // LIVING ROOM CANYON // 6 TAILS",
-      quote: "名字喊到第三遍，一只耳朵却朝你的方向轻轻转了转。",
-      essay:
-        "当屋里最后一盏灯熄灭，十米木地板便长出峡谷的尺度。Dumpling、BunBun、Mango、Lucky、Oreo、Olly、Mochi……它们不是生活的点缀，而是共同居住的诗人与古神：是一场三秒钟的客厅甩水暴雨，是桌角少了一块的饼干，是平安夜壁炉旁最均匀的呼吸声。"
-    },
-    {
-      id: "rain",
-      num: "03",
-      title: "雨城与荒诞日常",
-      titleEn: "PNW Rain, Tides & Daily Epics",
-      subtitle: "西雅图灰调、赶海血泪与生活幽默",
-      coord: "PUGET SOUND // VASHON ISLAND // STAIRWELL",
-      quote: "雨后的清香，胜过一切虚假的晴朗。",
-      essay:
-        "拒绝千篇一律的“加州阳光”，在西雅图如旧棉被般的雨水与灰调里重建内心的秩序。这里有走廊尽头借来的十分钟薄荷微风，有等绿卡下午忍不住的下拉刷新，有扫地机器人战胜衣架的黑色幽默，也有瓦雄岛为了挖象拔蚌惨遭170刀罚款、连水桶都被大海吞噬的交响力量金属镇魂曲。"
-    },
-    {
-      id: "kin",
-      num: "04",
-      title: "时区变量与老友常数",
-      titleEn: "Variables & Constants",
-      subtitle: "漫长岁月、跨洋归途与挚友战歌",
-      coord: "WEST COAST <-> EAST COAST // CONSTANTS",
-      quote: "这世界辽阔得刚刚好，最美的从来不是终点，而是同行的脚步。",
-      essay:
-        "当时间与经纬度像程序变量一样不断流转，总有一些人是永不改变的常数：是把苦日子变出花样的田螺姑娘，是永远在半步之外守护的身影，是姥姥姥爷飞越太平洋降落西雅图时染红笑脸的枫叶，也是从西海岸到东海岸并肩作战三千英里的独作挚友。"
-    }
-  ];
-
-  const chapterMap = {
-    "small-gift-manual-virtue-city": "rain",
-    "cold-smoke-warm-blood": "slope",
-    "20cm": "slope",
-    "ready-to-drop": "slope",
-    "snow-check-not-today": "slope",
-    "powder-flu": "slope",
-    "side-by-side": "slope",
-    "duck-the-rope": "slope",
-
-    "2-37-am": "paws",
-    "the-360-shake": "paws",
-    "save-me-a-bite": "paws",
-    "i-heard-you": "paws",
-    "kitten-rain": "paws",
-    "mango-akita-in-the-party": "paws",
-    "the-perfect-crime": "paws",
-    "six-tails-of-christmas": "paws",
-    "shadow-of-the-snout": "paws",
-    "mango-in-the-party": "paws",
-
-    "pull-to-refresh": "rain",
-    "breathing-room": "rain",
-    "plum-rain": "rain",
-    "legend-of-vashon": "rain",
-    "collapse": "rain",
-    "razor-sharp": "rain",
-    "rain-of-two-cities": "rain",
-
-    "half-a-step-behind": "kin",
-    "long-years-with-you": "kin",
-    "return-and-distance": "kin",
-    "solo-author": "kin",
-    "no-red-rocks-in-miami": "kin",
-    "tian-luo-girl": "kin"
-  };
-
   function release(data) {
     const links = data.links || [
       {
@@ -153,7 +58,6 @@ window.MRC_SITE = (() => {
 
     return {
       ...data,
-      chapter: data.chapter || chapterMap[data.slug] || "rain",
       tags: [data.genre, trackCountLabel(data.trackCount), data.released.slice(0, 4)],
       links
     };
@@ -164,7 +68,7 @@ window.MRC_SITE = (() => {
     platformSearchName,
     baseUrl: "https://mediumrarecode.com/",
     banner: "assets/medium-rare-code-background-2026.jpg",
-    chapters,
+    bio: "外表是理性的代码与太平洋西北岸的灰雨，切开却是五分熟的滚烫脉搏。从零下粉雪的极速俯冲，到凌晨两点三十七分的猫步；从瓦雄岛惨遭罚款的赶海重金属史诗，到跨越三千英里依然恒定的老友与爱人——这里收录了半熟代码全部未编译的生活切片。",
     artistLinks: [
       {
         label: "Apple Music",
