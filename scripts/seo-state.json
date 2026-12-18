@@ -1,490 +1,530 @@
 {
   "/en/": {
-    "hash": "458c1f50a8251905e05c44b952253c60b641bb7621a3a90a67339476a658a355",
+    "hash": "c744bfbd72b64946ca9dd3f39e2235eb77c3e8854dd82711c7a91e212a01e7f8",
     "lastmod": "2026-12-18"
   },
   "/": {
-    "hash": "aacb0123fc2b1cf9239f7fb5561ee23e242d5b2a806200d6f6e1f99d90fbdcbd",
+    "hash": "685284e210e2eb218b7b376c84e5dd41b596d65f3ada08b0b2f5dad0ca78e1c7",
+    "lastmod": "2026-12-18"
+  },
+  "/album/small-gift-manual-virtue-city/": {
+    "hash": "81ecacf8af9b654adc7e03ba815dc8ab8f0946d6d701dfbabfd36bafaafc799a",
+    "lastmod": "2026-12-18"
+  },
+  "/single/small-gift-manual-virtue-city/daylight-kingpin/": {
+    "hash": "38e091d9af954e75d55879ff356b306f3f760609c6c8b68199baeb69f5ee493b",
+    "lastmod": "2026-12-18"
+  },
+  "/single/small-gift-manual-virtue-city/black-tint-high-noon/": {
+    "hash": "f1ff1a99ab5ef905d91132c2bbdba75f40cf0e9e6cd984c1b890cff5c3c7e7e3",
+    "lastmod": "2026-12-18"
+  },
+  "/single/small-gift-manual-virtue-city/asphalt-crown/": {
+    "hash": "64f05037b24595ad1f918d9252c864fcb5e556d2d2ff8ae63ebcc7890f943aff",
+    "lastmod": "2026-12-18"
+  },
+  "/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/": {
+    "hash": "ebfcc33f7be07e867c65b622c2b3abf38506b71992219291540b6b47764f4df5",
     "lastmod": "2026-12-18"
   },
   "/album/cold-smoke-warm-blood/": {
-    "hash": "df8d8feca24a76e228d3a4e7b622701bac36dc0e0bbf12caec63e564659984c4",
+    "hash": "1136ab1ca376089934aa0dd58aeace1af105d0621bcc8ac55e37469531bd28f1",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/sun-on-the-slope/": {
-    "hash": "bd3b0521009967ae711b255ce91c66f6488d3129b851c594a7ba01dff2ef1f33",
+    "hash": "80977e174a726a8c353576a9841ad01b466a3099fb18e6ad3e47dbd4a0f79819",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/glide-out/": {
-    "hash": "66fd0bbaa9a486c22f9d1f9ef437d2bb0a2e74da210bfb074aac6560932d1530",
+    "hash": "4ae3bcd54c38085dc25e034462b49196f22efb43846b5f5c536d28f4bedbde8d",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/ghost-in-the-cloud/": {
-    "hash": "cc43a2ce7b8bbbe6a08f6db821e816c59441b988d5d3872ee8b553cbe57e69bf",
+    "hash": "b7dfa84f3585a1ad170a633eb53ff7c980b0b0cd511cdfb030edff03c3972b9d",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/slalom-cadence/": {
-    "hash": "654acce607e89e0ff64e5d53b3188b50d30324d74ea08dd552246f46230caf00",
+    "hash": "75c53d310e6bce6e7345c0f236d2fae16842c4ef07752e6150c9e14f8fc2abcb",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/just-white/": {
-    "hash": "db321be281810b16eedad572ea2bad03220030397702cf1b18ce6e7ce24daa3b",
+    "hash": "1e16f880c501b1accfa7ca9f4d1e0ce84da1faf3140a1690ea91bd7e5af89bc2",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/whiteout-crescendo/": {
-    "hash": "4c2ac7d86e9a55708b17e0da1e4d61b909593c024be0cac187743bfd01be2f02",
+    "hash": "89671e615cb4a9505d37eaacea651bfe4073c4bc917bca39766c79ed05fa6e0d",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/xing-chen-man-hua/": {
-    "hash": "372a4b78e4d7af56d4a4727cc0a5eea4f030d2c046cca60d6c5552cba528fc3e",
+    "hash": "442a8479c79a43a98db0e68fe867b39147db57492440ae0a73abe99ebfeed33f",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/face-shot/": {
-    "hash": "ec60cb85e09203597ccd08255405a499bab03ee3b6980fd0990ac52798524ec1",
+    "hash": "bd1c7312c1eca0563a8049878dad49e6b825e568f9ed966fbadc69b46a3b44fb",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/sunset-cruise/": {
-    "hash": "fb959878700d60bf0e8f779f473f919a0b90702241350f39ccf77ed7f5c284d3",
+    "hash": "cf654475743065409189dbda53f40dec7afd3ba7bebeeef21b9e2b94b5130a4a",
     "lastmod": "2026-12-18"
   },
   "/single/cold-smoke-warm-blood/one-light-ahead/": {
-    "hash": "4d0f6c96d7ac8fc675939e613f26d85e88eb4366cdf6f41aaceaa0d61f7bc84f",
+    "hash": "6c0f52703d8ac769071dde159b0b7fc516f85d4391877339dfc5cc7c08c9e99d",
     "lastmod": "2026-12-18"
   },
   "/album/pull-to-refresh/": {
-    "hash": "306410ff911a8d480099ab3c76e4fdd82ad876ca623ed869f0e3aa5375ac32f6",
+    "hash": "89ecca74c44c5d469b2eb0524d9dff59a8d0bb7c71d278835890db355953500b",
     "lastmod": "2026-12-18"
   },
   "/album/breathing-room/": {
-    "hash": "c155ae1a7fe5fe13c3be7f36771eb33789bb4aef53ce0202ad0ea74a5d818ad5",
+    "hash": "67c757771ad7b9141b9004686b8f0de77482840c63b7df231d156b5d541c3b99",
     "lastmod": "2026-12-18"
   },
   "/album/20cm/": {
-    "hash": "8b9d702b3e0ffe7a4485fe8db73d365e92dd0783223c5bafec283b73d18a63a1",
+    "hash": "4171b434fca0ea82d23a73a971d8ed248dcbe58a821d2df61dfa41ddd63c655a",
     "lastmod": "2026-12-18"
   },
   "/album/2-37-am/": {
-    "hash": "4a0013fe927b5cd036f445f1360dd2161b6e810cc18806f6ad91002df6a143e2",
+    "hash": "e7eeb88480c9baa2cb2c3a9f50774a8ac2e012042e89837480ceb8ec8762817b",
     "lastmod": "2026-12-18"
   },
   "/album/half-a-step-behind/": {
-    "hash": "0a9feacb726e4c32d59e822dc73fbb60d405611298c0754a7563a4bc1537848c",
+    "hash": "dcda443468d6a25ddc1b9170007f15fae5ca439c22ccac337e494d7296321052",
     "lastmod": "2026-12-18"
   },
   "/single/half-a-step-behind/half-a-step-behind/": {
-    "hash": "b05724e0ef5d6c2641051f45b50e0a83db0c3b04726dcb2cb6caafeaeed086e9",
+    "hash": "b8a873de6815b38191a5b6360d96b4dadb849b31454cfef59daf7e46e422db75",
     "lastmod": "2026-12-18"
   },
   "/single/half-a-step-behind/half-a-step-behind-chinese-ver/": {
-    "hash": "2af60fee90347092e7bd8895ec86acc90981fc826d7b964c8fda3f2473c6e239",
+    "hash": "29ddcf253cf09f94795cb7f93fadb00aee38b11d41f73fd53ede3aae9897361f",
     "lastmod": "2026-12-18"
   },
   "/album/the-360-shake/": {
-    "hash": "374de464bb70ae97c3d405ef4f2da6648e418b5f56e6f8bf9bfd117628133f9f",
+    "hash": "b0ed6e96e2cf94dba86816d89c6dedd7a53edc8aa1ef66cc49ebc2d02558105f",
     "lastmod": "2026-12-18"
   },
   "/album/save-me-a-bite/": {
-    "hash": "3977177d8204a55a00d0896fcc523a06d3a12121d49f81c73682221c3d1b1e7e",
+    "hash": "8e215a9fc1a63b871fb609afbaba78d1468c05c14ab0669b75d3444f7dfdc571",
     "lastmod": "2026-12-18"
   },
   "/album/i-heard-you/": {
-    "hash": "795c35e9cc6ee389ae61abce41b8375f7a87af6edc45270713433a148c328f82",
+    "hash": "901242c0d54191ceb0f2ffd290320400f70e75c9c88beeff4984f7bab60d46e4",
     "lastmod": "2026-12-18"
   },
   "/album/ready-to-drop/": {
-    "hash": "d216f7900e9cca9bfc859012e2d856f22bffa93c60516a2dbbea544742618067",
+    "hash": "bc361f51016976c2b3f9fb92803275290f15dd86e9d7e499be8ef4c60ac7a6c3",
     "lastmod": "2026-12-18"
   },
   "/album/plum-rain/": {
-    "hash": "941283365af631a9482b9dce267c639f0a3ca6d4ff6d969118d6680f1b7301d6",
+    "hash": "1934d5839e6941ad2b207a4051d531320c3598a638321c718cd1c40f04add2f2",
     "lastmod": "2026-12-18"
   },
   "/album/legend-of-vashon/": {
-    "hash": "7b96311c6232353ccba1b09c5f80559e1c8686da1d86a862305b1b02a0229d89",
+    "hash": "f56ef07fb35cf7264652cb1e51d65afc652b7f955f0915a67bd7223819d3d61b",
     "lastmod": "2026-12-18"
   },
   "/single/legend-of-vashon/legend-of-vashon-jp/": {
-    "hash": "cab0eaff398e6aae949906c599900cb032e6ce2101958235b061f855163d17c9",
+    "hash": "624477f0cbc660d64483fb52190c8afb6ec3fbca8ad3784533089975982cd791",
     "lastmod": "2026-12-18"
   },
   "/single/legend-of-vashon/legend-of-vashon-cn/": {
-    "hash": "a666425ee2be3e37242848986219d76f89b6f63b43ec638a8856134599e01757",
+    "hash": "3fd95033cd83ccbe5a73727c77611775f6e19fd844d5c6c8ef44ca7f61547750",
     "lastmod": "2026-12-18"
   },
   "/album/collapse/": {
-    "hash": "2509ee38da73b825dff0148fd184219a98e87854b609dfbb7064292e76ad41cd",
+    "hash": "8248481bdf049e4a501a940bd5dda4ca01b3f3bc7f4ec46b2a4dceaeec8f42bc",
     "lastmod": "2026-12-18"
   },
   "/album/long-years-with-you/": {
-    "hash": "de6e534c1135be1794c57978548d604ef9e15d2cd15ae46e8178c690be3c9021",
+    "hash": "edeca0b91f7e5f95fbb4f10b8959b51564b3175ca42dfe775cb5678333028139",
     "lastmod": "2026-12-18"
   },
   "/single/long-years-with-you/standard-answer-to-happiness/": {
-    "hash": "90ecd3340a9134b0ef2982780aa1c17569aef6e403cbad996485dfe1f337b92b",
+    "hash": "e6d61007a7da65bf848fa65d90f2ec4b2ab30e0bf19dbb9391e836294bda268d",
     "lastmod": "2026-12-18"
   },
   "/single/long-years-with-you/the-longest-romance/": {
-    "hash": "464280d5fb7512c86f9e286cac9b1a1eca92286e281f415eb8158ff2efb90c6b",
+    "hash": "1cc9e1ec7a44e2a0fd0c2ec1dc4d0889dd9e81e2823380bb7481e5d6f012b372",
     "lastmod": "2026-12-18"
   },
   "/single/long-years-with-you/a-world-wide-enough/": {
-    "hash": "c60e4347e663019b6be2402bf663c159d47e6a5f9e9bcaa305459dd1d7fde435",
+    "hash": "712e41dd4cdc751362622b2236727b205f24fea93f5e1fb004ce6e0e5e838f1a",
     "lastmod": "2026-12-18"
   },
   "/single/long-years-with-you/two-backpacks-on-the-road/": {
-    "hash": "7963d09cfb07675d3089f9e5963bef655614c033d8d5fb22ba2569ffdf879855",
+    "hash": "605a02e5a5228504b5dc02c72ede3c05cc6f1f16386be3296e3518ae9cf32021",
     "lastmod": "2026-12-18"
   },
   "/single/long-years-with-you/timezone-variables-and-old-friend-constants/": {
-    "hash": "8cdd66020c971eae9066328274aee17cb1b6d066da451146e92d3f4198912e64",
+    "hash": "ea3bfa1f41fb6b71f4296ba5fe3d09a5795f017ff51b34858af1bdcf5bd6a750",
     "lastmod": "2026-12-18"
   },
   "/album/kitten-rain/": {
-    "hash": "47d9bb518ce24d41c029607460ee7f0c4de904f83d05ab17b0444c798a5bd589",
+    "hash": "27a73887354db136b30599f231404bbe9076aa01b3298386f6aeafa06f0b7298",
     "lastmod": "2026-12-18"
   },
   "/album/razor-sharp/": {
-    "hash": "3e501ab85790d26299eb7539bc1e1e6f00fa30e5d9132751fa2889329cea212e",
+    "hash": "35e336662330f27d00e49d0df37fd26af20da4704131c76430361c902490efce",
     "lastmod": "2026-12-18"
   },
   "/album/snow-check-not-today/": {
-    "hash": "3710702361e2c68744338beb3aeef4e54f50138aa519dfe9c1187e6ac5c8b516",
+    "hash": "1fd2b2853f10a6798f043eb51e10859f6844722a8ad7e2e6afd04eca9add2f8e",
     "lastmod": "2026-12-18"
   },
   "/single/snow-check-not-today/snow-check/": {
-    "hash": "8b60487312cb982349beddc1eae416377c9be88b861ae4e87e98ae84dc4ebaaa",
+    "hash": "b360b218ea1878d11ab5b1b7474a5760f1b3fd82082a18a2d3e9d593c4cf2d01",
     "lastmod": "2026-12-18"
   },
   "/single/snow-check-not-today/not-today/": {
-    "hash": "9b15b87539ecb4870641c46d87b6a5b23461d7a0828f65a89dd362fbff5742f5",
+    "hash": "f954312e4fcaeb876949a12f4af67786a28aca6e930644328fd5381f238ac236",
     "lastmod": "2026-12-18"
   },
   "/album/return-and-distance/": {
-    "hash": "d0d18ad8149b331d1e747485fd72b165592cfbd4a40bb5c1912b617f4d99a6fb",
+    "hash": "5bd4d08b1be8b1a62c5be299bce4726b8c6d00a78fe1cf2fb3c0c5cdffa995ae",
     "lastmod": "2026-12-18"
   },
   "/album/mango-akita-in-the-party/": {
-    "hash": "b4f5b424708eeb0d4a078adec2592ca60f2a968d6be831982f219acaca4d29ea",
+    "hash": "78db5170ad72dba202a6f96dc9a34db2438b860e0b81ba9c9df672b9175d31e4",
     "lastmod": "2026-12-18"
   },
   "/album/powder-flu/": {
-    "hash": "50cf2e2f14bf5a796629be0d60e143d318b529011df2a0fafb3a3ae70f6a6600",
+    "hash": "b5de8de39f5857d0bda7fbede6ba045304493ffae33eb4beacb697a95e55a5d6",
     "lastmod": "2026-12-18"
   },
   "/single/powder-flu/powder-flu-black-diamond-ver/": {
-    "hash": "781f297c80357b29d80d2f18a67ece031f9cf9298aa223de4917966ce8a68d54",
+    "hash": "75fef9be1083ffd168954a6f7a04a4716b03a1a772f5c801b39270bf7eb1c9c3",
     "lastmod": "2026-12-18"
   },
   "/single/powder-flu/powder-flu-bluebird-day-ver/": {
-    "hash": "110c522dd92eee73973897c3cd138b87d41d9be2eac9daaa002e573ba5e07e84",
+    "hash": "beb2d42b5ad4b2125931e6401fca7c0d1b7fda9b57ec882b4a64c7aca5d293f3",
     "lastmod": "2026-12-18"
   },
   "/single/powder-flu/white-escape/": {
-    "hash": "a448e3b90c1f8927363354b7ee1868bb68e99a1ca6ef34130e82280c09f007d4",
+    "hash": "fcc6d6c2c1cc0531d3cef9dba0d83716d2d444c25fac48cd8518a30bb5c74496",
     "lastmod": "2026-12-18"
   },
   "/album/side-by-side/": {
-    "hash": "cc3cd761e7e8831085b6d48c56b88a225953caf429022f48880f56dfab485417",
+    "hash": "4281f98ef4235c2da6ebd755102b27c3309f3e73905038a44f1da9c1002ae2d3",
     "lastmod": "2026-12-18"
   },
   "/album/solo-author/": {
-    "hash": "1e37a55dd4ee4b173304a988fb4ffbc43fbcb3a14c061d5ffbe4c935ff1e852c",
+    "hash": "ec0787aa3c90812b333ff5f005df413aa2af5b2d54c8431ba472593549cc4bed",
     "lastmod": "2026-12-18"
   },
   "/album/no-red-rocks-in-miami/": {
-    "hash": "d6306426b2a07f1c9b90cfce42152e5780fab7194683b3aa30e3ab9bd6a469f8",
+    "hash": "731057651965dfa4a453ca3babde59c1f48dc541f5a5e82c5c7f7f71bc00719a",
     "lastmod": "2026-12-18"
   },
   "/album/the-perfect-crime/": {
-    "hash": "79627c795d1a9bddefcaa25b00f5ffcf6f8de969f409ab8ac4a1b34737f8e63c",
+    "hash": "4463772d9a16eb757c178004e12bc830e5e3fedffdf838a3d69eb14c7828f9b1",
     "lastmod": "2026-12-18"
   },
   "/album/tian-luo-girl/": {
-    "hash": "55b0b2fafbee897bf1a949b68212840e1c45365b6d1af5c8ba5c56f9adefa980",
+    "hash": "969db0ab6f323db2a1a33c89582ab896a12eceed068468211d8ca808ce9d2920",
     "lastmod": "2026-12-18"
   },
   "/album/rain-of-two-cities/": {
-    "hash": "2cf2e16bb1485473431eb96d946869798c4ce9be89fc84bfb14b67396fa5077c",
+    "hash": "05cdbd555454d808351f8477d5aad771f2cfcad387d72c37329aba1b72969fbb",
     "lastmod": "2026-12-18"
   },
   "/album/six-tails-of-christmas/": {
-    "hash": "6aa2df111ac3104211c226d568b061d1eed692030f0fa00e95fa9cef9a685a7d",
+    "hash": "69de75d5213c3dd8beba5889048511db6425a6ab5bec78764669da601f67fa53",
     "lastmod": "2026-12-18"
   },
   "/single/six-tails-of-christmas/wang-wang/": {
-    "hash": "d87c2209ec2b59930cb5b7e5ee11a8c6f934f8eca073a5f68488d96ebe597250",
+    "hash": "21a7bcf15bbfbdebc05d7f16b05ef174ddd484c82f14ad09c2116ae7a938d410",
     "lastmod": "2026-12-18"
   },
   "/single/six-tails-of-christmas/paws-and-pause/": {
-    "hash": "e22a7a94b5692994a0b76f6a9dd4e08827fa747d2912f472592b683441bad5d4",
+    "hash": "3b3bc9ee7294949007d630b43d570199959a66d3e370e95f034692d70f7f912d",
     "lastmod": "2026-12-18"
   },
   "/single/six-tails-of-christmas/fireplace-and-fur/": {
-    "hash": "2fc8010541d73002e197053e410375afa53a25fd02767526e3cf6ab884c4c0b0",
+    "hash": "392a6d884bd04fd3223d972bce8f01281520dcdddfe1e257a8d5debac7922c18",
     "lastmod": "2026-12-18"
   },
   "/single/six-tails-of-christmas/furry-and-the-bright/": {
-    "hash": "58f198f0674ff0f524f68f9ca748974660d82594aecd8895c3e3e320b415cfad",
+    "hash": "455f71669b170af10b5983f1f251c9acf3830d4a4e1393bac67f0daf70f0e6ca",
     "lastmod": "2026-12-18"
   },
   "/album/shadow-of-the-snout/": {
-    "hash": "422631367fcc1a56347f4d2549265bf66fc0522acaa99def5544d680d1b03726",
+    "hash": "645849689ce67661da19269a17b8a2d31e3372fc442e1d0f2a39cbdfde17c027",
     "lastmod": "2026-12-18"
   },
   "/album/mango-in-the-party/": {
-    "hash": "ffb66cf1707a4550bf6f530f5821b282b1a4c3693253efde972b5e2e5f2a8311",
+    "hash": "4222707d6039b7cbdf18ae11fadafc74910b7f7e5d0cc00860f8fdde8c28427f",
     "lastmod": "2026-12-18"
   },
   "/album/duck-the-rope/": {
-    "hash": "349c73f49950b92c7b6566d823103eb47541f711f7c083807a0eabbf589a4db0",
+    "hash": "6a6681622ce0d3f7b1e16533da576c81a7f1359084e3e90668d7a5dd44244c7c",
     "lastmod": "2026-12-18"
   },
   "/single/duck-the-rope/duck-the-rope/": {
-    "hash": "249c528770d1280a1948c52066e99d745c92ff7d72ed30342d05aa7b30cbba99",
+    "hash": "2e0b49992d07e38d5559459b6e6fc379001c4d01f90b154ca3c4e4d9d4b014fd",
     "lastmod": "2026-12-18"
   },
   "/single/duck-the-rope/the-restricted-zone/": {
-    "hash": "586d55b15b444b996e520b3fd53480b144f7f407c0c062e04f06b3fde0eedcd8",
+    "hash": "e2c9d6fe7266cbf7c873e6191f3500bbfb7f39a647faa9f7ee492850f83f0aac",
+    "lastmod": "2026-12-18"
+  },
+  "/en/album/small-gift-manual-virtue-city/": {
+    "hash": "499456ebb3a60a18e8da7064af9730e59d026a620fd14dc199893d29b6de6421",
+    "lastmod": "2026-12-18"
+  },
+  "/en/single/small-gift-manual-virtue-city/daylight-kingpin/": {
+    "hash": "b7e53bbf0c09d66813674d4b6ceba0a70899f5ff204ff4d371e0fe9aeb3519da",
+    "lastmod": "2026-12-18"
+  },
+  "/en/single/small-gift-manual-virtue-city/black-tint-high-noon/": {
+    "hash": "5a97bad83b9be9cef247a653ef1c2356a07d66b1db4fac6e96b658d310862d06",
+    "lastmod": "2026-12-18"
+  },
+  "/en/single/small-gift-manual-virtue-city/asphalt-crown/": {
+    "hash": "15a5149b748bd1aa8637d1b620dd34eaca1677d9ed01cce26f29d5d0768d13e8",
+    "lastmod": "2026-12-18"
+  },
+  "/en/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/": {
+    "hash": "4bc553b29b172fa0a48d5a3abcd3a7729e9c57ad8c8e44cef344e144525b6711",
     "lastmod": "2026-12-18"
   },
   "/en/album/cold-smoke-warm-blood/": {
-    "hash": "c8f3ea6088b9912a03794bdfb64ac8dc682af8103bfb2b6cd3262d5517962c61",
+    "hash": "c78c4dbfd7635323f013d8fcffd90780062c831f8a479f06733e8f903bb240d0",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/sun-on-the-slope/": {
-    "hash": "23f9011242d3c9e000a87c2fe377e1545e4822349bdcd62f73b55ef7220038d3",
+    "hash": "ce8f1f7836765fb01f384de3fa2e381a2c76e24209f9c7840beaa3a2f0a54e56",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/glide-out/": {
-    "hash": "8fbbe6610ec2987ac6b9dc25fa79bf752c44e369342c48f9b212235a255565dd",
+    "hash": "66342f917cbddd31fa304e9a63ab3b36208d21a7fde912e6e21a965f610702e6",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/ghost-in-the-cloud/": {
-    "hash": "ed5c10c365d24f09265356281e5dd32432ec9e2518f59037856a962ea33240d4",
+    "hash": "f70329c6dacfcae40a59e9047afec4f4e562e15489bd94c79965e3afed3adad5",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/slalom-cadence/": {
-    "hash": "72834de63236d9d65c945c1ab75654e73cb9fb17ea94378ec4b986ffb6bc0773",
+    "hash": "ae916a77453f27ff033f192f59c69ae0d9659ca926a0a44b60ab84827ff3f4d5",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/just-white/": {
-    "hash": "e9997c2b2d74eaa33eb2afa618f58896546090f2e1ceb4b7222f85d27aae8bcb",
+    "hash": "91e8b21a83598c8fc52b397ecd90ca5f0c985b56fffe4d077e8db8fbbed289f6",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/whiteout-crescendo/": {
-    "hash": "0ae9c389149365c246270518a06d1ae22c1722a9de4a8073e80af13eb4bc651c",
+    "hash": "f18d6cbe2fc731ebd1a9d9bbccffa62138f90f5eb0235ba5c5a2975e6315dd60",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/xing-chen-man-hua/": {
-    "hash": "6e2a0ecfff5eeaf36dcdce9243278a461da2a7db8e0ecee0e651c35885e7a7c1",
+    "hash": "661133110013a45a743750fc17fd9e9690f98414d6026e5982f709e969b53b4b",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/face-shot/": {
-    "hash": "c8613423bb88f0d0bcb910b65ef17f0c49f4a9357117ee9a672c136ddb0d63ef",
+    "hash": "bca530565c855a22cf33fec2602d6d4982a0061fe4cfc0c664bc926f30357385",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/sunset-cruise/": {
-    "hash": "5489173fbd32045d2ccc1aa275dc6310ce65db11ff86f9132aeb696d368a8732",
+    "hash": "f85a3c1fca52d4bc8282ce887a895dd6645cd6f8ec4bd4d08e262503d29f9813",
     "lastmod": "2026-12-18"
   },
   "/en/single/cold-smoke-warm-blood/one-light-ahead/": {
-    "hash": "a97fce83663700142e8bda7d407e1d5f8bdeb6f8a5aadd998736d86597da6849",
+    "hash": "0f7a663efee1d20fa6db1e82d98c09163571f715e66b0c8aaf2c49988cc52044",
     "lastmod": "2026-12-18"
   },
   "/en/album/pull-to-refresh/": {
-    "hash": "fe56ec3ce290b252bf671e5237b06b5c879e368bdcdf92beac465e0307e8d3f1",
+    "hash": "cba49735be953610814b91d637b219f43b79b061789784844db02321a8fa2304",
     "lastmod": "2026-12-18"
   },
   "/en/album/breathing-room/": {
-    "hash": "4326d3febc6f1e57de8c935663f36d721eef34237c3833d1ca64fb270c54fb2a",
+    "hash": "2fc51d3b3ece4070af3b8eef4a7be83124ff09479806ceb6ff522cffc5f6c825",
     "lastmod": "2026-12-18"
   },
   "/en/album/20cm/": {
-    "hash": "a641afc7505ce0aa44c1a3ed64c5944d9d8ef9753464d9396c2707567848f311",
+    "hash": "194f16f68f72605932e9aa61597649a86b64f81de0bc08153807349182f9e766",
     "lastmod": "2026-12-18"
   },
   "/en/album/2-37-am/": {
-    "hash": "d9f8569075788cd110d32b5150545b2c2eb013ef5cb66dbd50ca835d00d021f1",
+    "hash": "68239cb766b91ea7bd525dd5f90de7bc5cfcaa776548ce734270f40ea1fe3f69",
     "lastmod": "2026-12-18"
   },
   "/en/album/half-a-step-behind/": {
-    "hash": "3ac2ab683ba97bb3f8f43ff773d39c13bc56523ac82476d148248cefe5a3f519",
+    "hash": "494c8e8533e1296b936907b1ec74157e04feb17f3077701efbf3d4856db07aae",
     "lastmod": "2026-12-18"
   },
   "/en/single/half-a-step-behind/half-a-step-behind/": {
-    "hash": "ee3079bf582c9cad8d9b4f332f2b884fc0dcfca916a363c99f8222f642fb87b5",
+    "hash": "dd6f336f81b05a405fd663f85acc1867345b7c5fa1a661f82f65f9b8edca58d1",
     "lastmod": "2026-12-18"
   },
   "/en/single/half-a-step-behind/half-a-step-behind-chinese-ver/": {
-    "hash": "8dbcfd7beb3cc308fdcdfb8491b773fbb13d5cf423b094d2172b43a2577b10e9",
+    "hash": "d7fc545f351548b941108214923f0bb9dcc1714f91468412103f0a31ff1be243",
     "lastmod": "2026-12-18"
   },
   "/en/album/the-360-shake/": {
-    "hash": "c636b40100ac0c54e931b697b43e5527a2d17ef54095b24027b39c5ac77ed7b4",
+    "hash": "db1bed3bb6f4e5690f5a14a0742f406178c0e3d870a80e517a41ef6a9a8ac9aa",
     "lastmod": "2026-12-18"
   },
   "/en/album/save-me-a-bite/": {
-    "hash": "30ade1e33c85c04eea02bb8c5e2dc28a8a4c8eaa1daf095e879b95f78446f5c8",
+    "hash": "820d48ef8c3f66d1b7c471df055ab13759437b9b3a43c1dde75918d09eda4798",
     "lastmod": "2026-12-18"
   },
   "/en/album/i-heard-you/": {
-    "hash": "589e0a431bfe78082a77e4a11581b007c49ca5adedd4a4347ba73470d3f1eb3f",
+    "hash": "f1d0cfb2a71ee74811864d80b1d19adb74e06eb70ff547b21e7886981b9c1f9b",
     "lastmod": "2026-12-18"
   },
   "/en/album/ready-to-drop/": {
-    "hash": "8f1048175447808e5502d1d24f140a183c0640ec4b829c0f99a0c56046587a21",
+    "hash": "c1f27abf0cb66c8cd7fb0106edb39917a04904cd8e04e33a0484a63a37cb31dc",
     "lastmod": "2026-12-18"
   },
   "/en/album/plum-rain/": {
-    "hash": "e336ace8da4439d4037725cbb214c600da8d91569f960ee8d1676983cc34f531",
+    "hash": "5f6c904c7f0ebd2cc150b781b19084cf961bd533ae2d56837bcde7e39ef99347",
     "lastmod": "2026-12-18"
   },
   "/en/album/legend-of-vashon/": {
-    "hash": "0c9929aea35c57e7f3069ba5b4a1faa721a76728ee3f6b904841611fb5340392",
+    "hash": "0f2a09c1b9490320a948ad56fa87f6de264fbe996ef9f50be45a234e58896771",
     "lastmod": "2026-12-18"
   },
   "/en/single/legend-of-vashon/legend-of-vashon-jp/": {
-    "hash": "7d45a2179c71eb006eab22796c2b69494af5633c9af5bc909055e7096cfdeba4",
+    "hash": "0bf9af79ca487d6dd200f23a6867069fe93e13990a602253edfd6cea5f5ed7fd",
     "lastmod": "2026-12-18"
   },
   "/en/single/legend-of-vashon/legend-of-vashon-cn/": {
-    "hash": "1c02e860fe7dbcbf1db29463255e03d351be913f819d89c6336483ba7b56c459",
+    "hash": "f79c5a583f0eba8cc439ca991181b46e49d7a608450cfbb6de6f0ed69c1a3d66",
     "lastmod": "2026-12-18"
   },
   "/en/album/collapse/": {
-    "hash": "6a90b2c142f3720bc4deae321bf104ee5ea765d2cccf5b3879b0bdad51b7cf5d",
+    "hash": "7a666e9ca0c87ec47273f04f2f2db630675a34e419685aa2f8e3ec732d2f3854",
     "lastmod": "2026-12-18"
   },
   "/en/album/long-years-with-you/": {
-    "hash": "74a143da8aee141723062f479197aa6d2e61b4b00f8200789bc061744b948a9b",
+    "hash": "1eb4e4568377743b40b01f600e07ebb91f7b52a0abb479b75cfe555364520f33",
     "lastmod": "2026-12-18"
   },
   "/en/single/long-years-with-you/standard-answer-to-happiness/": {
-    "hash": "5e972e8b425f899acd1c9c893c20ff264a6a8fd87d639ac5e7f36eba4c51004f",
+    "hash": "a9f529615458e25764a06c6f3372c6d2b34eff5782e3f8758260dcc5c8920a86",
     "lastmod": "2026-12-18"
   },
   "/en/single/long-years-with-you/the-longest-romance/": {
-    "hash": "8d17393ddba22760215979a9ee8194bac8302e6d3f461f9d6cd956b40089a5ff",
+    "hash": "d1398c7183c4b21a06c8a954f9a20e7baed356c28c89c891125ccf5356a170ec",
     "lastmod": "2026-12-18"
   },
   "/en/single/long-years-with-you/a-world-wide-enough/": {
-    "hash": "a71fc1cdd75b59e1d7589e025d20477f69181aa1b149b40af27a402e9b6fdaad",
+    "hash": "a1378bea999fb77ed60a31e35a13b4a43bf8250def088c05b8be5150bc8e14be",
     "lastmod": "2026-12-18"
   },
   "/en/single/long-years-with-you/two-backpacks-on-the-road/": {
-    "hash": "126e877b2a7b7704eb2ce68092af19d2f44bc20ccbfb1520fd58641e7afce078",
+    "hash": "1e9e02bb1c12cd691db8f7e2e137dcc5494cd1eda9249431b5dc87d7ef4af78c",
     "lastmod": "2026-12-18"
   },
   "/en/single/long-years-with-you/timezone-variables-and-old-friend-constants/": {
-    "hash": "a70663b3395ed3191e19a7d4edecac3607dce25d58d5cae6e20075b13f5f62cf",
+    "hash": "4f156fe898d57d71126d3096868d844c153fb60bf55e04e76659fe5ca45b4b2a",
     "lastmod": "2026-12-18"
   },
   "/en/album/kitten-rain/": {
-    "hash": "f5cd3f7f0309e3c08ab082355d1b26794e612acfa21f54d9ebe113f2c44fcbbb",
+    "hash": "7b7b677cfe443dbc5c72e1da699e5ff173518bbbcc57a550cde77c28c5794499",
     "lastmod": "2026-12-18"
   },
   "/en/album/razor-sharp/": {
-    "hash": "7041bd1da1604bde879067a5dc697811ed8af607331376e2f380570536c6357b",
+    "hash": "f1b3ef18050f36afef2b1088f7f33f8d6c45697c4133fd22ab51624a98ad6a90",
     "lastmod": "2026-12-18"
   },
   "/en/album/snow-check-not-today/": {
-    "hash": "273e2f075cba4b6d96a66f1f6281e33a786e9a3898560aee91e91bc9ac5033a1",
+    "hash": "6a35657afee9f1aec345a5b6f6e4a24d1240e7dee58c5ac6f0fe6fd27d89d908",
     "lastmod": "2026-12-18"
   },
   "/en/single/snow-check-not-today/snow-check/": {
-    "hash": "9f971637fbf2c325fd8e8c2951c9ae2403c237671faa805da8701b98571f63ad",
+    "hash": "552ce660c826ecb6eff5a70a246e74895a6dfb3bc13b158d2e0396d204cbde65",
     "lastmod": "2026-12-18"
   },
   "/en/single/snow-check-not-today/not-today/": {
-    "hash": "a16b3ad7d40ec0364db830b82d7ffa91cad758c4e0379905040f5a9e6dffe11b",
+    "hash": "404dc5ff71224f41e752065b691b7665bf9f4e4aab3464df0593ee89ecc2bc9a",
     "lastmod": "2026-12-18"
   },
   "/en/album/return-and-distance/": {
-    "hash": "d304ea3530563727091ab0709c6c8f3ce6a68736aaefc233def27538922a6578",
+    "hash": "199749f12ddcc03b95f1c64dd8ee2ce9c41bcc42df0e60402b2d2541439ef6e1",
     "lastmod": "2026-12-18"
   },
   "/en/album/mango-akita-in-the-party/": {
-    "hash": "5d695ccaf4119e6d27ef77a4c0361aa83a5cfe67e3a518021ec1a20ed22d6475",
+    "hash": "2b2ed092810a230d8dc3d8e6c751813d25dbd288030d47a42c2150b65d1f626f",
     "lastmod": "2026-12-18"
   },
   "/en/album/powder-flu/": {
-    "hash": "96943001f5fb8958f7f8c5ebd1025058b5ae1db4a8d93f8d50abeceeeaf797e7",
+    "hash": "4c73d68ce6aa3e8ccf0184776ec21d7181adcab685d416b4829aa6694279e345",
     "lastmod": "2026-12-18"
   },
   "/en/single/powder-flu/powder-flu-black-diamond-ver/": {
-    "hash": "c5a4e943219b8f7405dcb58d8a32d524be9a03019ef5a2c797a54bc8e8e72c27",
+    "hash": "2fb6d3ad7cf7dfbf6e257e8087da43ffd14abc7af2e5af17e28864d86834d474",
     "lastmod": "2026-12-18"
   },
   "/en/single/powder-flu/powder-flu-bluebird-day-ver/": {
-    "hash": "2f8b12d0fd395e2371459feb4cf5a4e572e8d73869fe23d13ccb973548f0e19b",
+    "hash": "ee7615fb29d79f5a2d3f2611d0d3d17ef85ac9d861804b51832ed1b2d3fb66f2",
     "lastmod": "2026-12-18"
   },
   "/en/single/powder-flu/white-escape/": {
-    "hash": "0429722129f055821853b457c2abc27ebdf29ab2e64df1d551cbc85e6ae96bfd",
+    "hash": "e2aeac935059fe73065e509ddbbbdad7b269fa236ba192d37f1447be1fc98596",
     "lastmod": "2026-12-18"
   },
   "/en/album/side-by-side/": {
-    "hash": "40bca07dbfae85c5e76a22869df4ed5015f5bcd81950bb78002d09af86f16e80",
+    "hash": "27742d958df4aafc63b442c8b89a8f7ec5b2bff0093abe24959f1d5ac077eecb",
     "lastmod": "2026-12-18"
   },
   "/en/album/solo-author/": {
-    "hash": "7a3621047f03b74b00619177a6bb33b101ce00390ca6fa2449457bf73f85c166",
+    "hash": "f74e0c72ba3240767520567c6b247a2fd9746e9a216eee6a5d4e832905d70784",
     "lastmod": "2026-12-18"
   },
   "/en/album/no-red-rocks-in-miami/": {
-    "hash": "9616e03ea64f3100c84036e9fbc01e6222d9bd8ba0273b9617d097bf4153e616",
+    "hash": "327621f49874e91c9ce9f532647af669c2436575e3c1603e231583f48206b50d",
     "lastmod": "2026-12-18"
   },
   "/en/album/the-perfect-crime/": {
-    "hash": "e859ae8fdeb05d2af390257ddd3a1986031fe9bc46ec2151da8f30582a636680",
+    "hash": "311e83912ee6bc75c62b131ca77ca44e6c84e8e79183e7a49787a31e877eca40",
     "lastmod": "2026-12-18"
   },
   "/en/album/tian-luo-girl/": {
-    "hash": "1d6290e6369b2a70170313784e35538b7d06a0d07cf545c4ca3bd8c25a932720",
+    "hash": "9606580d8265216c72f9e11975f7ba17f3ff805993b0b92c90f6687235b57ebc",
     "lastmod": "2026-12-18"
   },
   "/en/album/rain-of-two-cities/": {
-    "hash": "f41dadb86c034bae64c5ef58ba519983f2d69a4983578fe32d222ef867822623",
+    "hash": "d22007397784cd64fad48ddfacfa5bfdf7131abe3494c3708ffcc2d0e1636eab",
     "lastmod": "2026-12-18"
   },
   "/en/album/six-tails-of-christmas/": {
-    "hash": "3ac427f40ba6725876c7f28c07fd5afa704973e5ae94be920f2d89bb56adc706",
+    "hash": "cf587fa4aa197ddc4adf318b241fc1c8b96cac38006de428cd263e0652220f50",
     "lastmod": "2026-12-18"
   },
   "/en/single/six-tails-of-christmas/wang-wang/": {
-    "hash": "5b3658bea30439182cfe8c85eff20a1df5cfcfa0faad8340ac946a93be7dfed3",
+    "hash": "088f7c91521c100e002245838cdd15ad8e777be47307e2d000d2986fb544daba",
     "lastmod": "2026-12-18"
   },
   "/en/single/six-tails-of-christmas/paws-and-pause/": {
-    "hash": "0b189920bce8473ea2e2f21c5aa6ec6badf4d3b549eddb590e371f4b4c19ac09",
+    "hash": "a15c8ec94cdf1aed7d42328fddf9ec6b9ace741ae45ceb7a596860857638512b",
     "lastmod": "2026-12-18"
   },
   "/en/single/six-tails-of-christmas/fireplace-and-fur/": {
-    "hash": "5aa19b79faafe7176fd09e79ecc64410a5434600984e1ce7164712f55e090a5c",
+    "hash": "786db8aa3cfe646e8277cba516908c6c5fe16ef267f257bb4ba7dea5a27f5a2c",
     "lastmod": "2026-12-18"
   },
   "/en/single/six-tails-of-christmas/furry-and-the-bright/": {
-    "hash": "e478c00d2cb633a95276c054e1b0509382d344cf36d17e698d047211a62a6bfa",
+    "hash": "03b5e5fa4eb30a9ad849dc28b06bb3099684c7d08f5ed585391e18dc5f299954",
     "lastmod": "2026-12-18"
   },
   "/en/album/shadow-of-the-snout/": {
-    "hash": "a3056e727ab1fafd4f2bb17f8c17e2771e837fcb8d3d648ed4be1ac77701378b",
+    "hash": "2e1d55833b786a7da4a85d208048c72b47405d541108c757e2e21923133d4af8",
     "lastmod": "2026-12-18"
   },
   "/en/album/mango-in-the-party/": {
-    "hash": "828af27b500e16adcbec785adfb3937e7ffe0e58753c3426463b92f6fa5c837a",
+    "hash": "b0e7d1b7cd050526033f73ee4123a022658328bf22ff4d5bc85bbc02e4c61ce0",
     "lastmod": "2026-12-18"
   },
   "/en/album/duck-the-rope/": {
-    "hash": "9471ae99ba604b3debb7db2faa09b54e9ac82d9e9ae36af0e6b3a9ccca22b69a",
+    "hash": "e3274362f19298d8dbd2295683eba33859eaeb4bb1dd8f5ab72a7e210073ea9a",
     "lastmod": "2026-12-18"
   },
   "/en/single/duck-the-rope/duck-the-rope/": {
-    "hash": "c070d1384cb68d7ee6f926dda52502cf2579c20af58a0270d5ef022dd3efbd14",
+    "hash": "c0eb7d343999f0a874421252833ff016fbd3077f39f95f873db2f94e132d7a8c",
     "lastmod": "2026-12-18"
   },
   "/en/single/duck-the-rope/the-restricted-zone/": {
-    "hash": "0dc42e0285e932d39f5ec7e6acbf6b02e39e26f17f1ca0d64c1aa3095f184343",
+    "hash": "065fa454b548829e2d053d5691f3825ee606792f607d3e8d6ec865925aa597bd",
     "lastmod": "2026-12-18"
   }
 }

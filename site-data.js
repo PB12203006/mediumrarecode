@@ -37,7 +37,7 @@ window.MRC_SITE = (() => {
       num: "00",
       title: "全部作品档案",
       titleEn: "Complete Archive",
-      subtitle: "30 张发行 · 52 首原创录音",
+      subtitle: "31 张发行 · 56 首原创录音",
       coord: "47.6062° N, 122.3321° W // FULL CATALOG",
       quote: "Raw input, warm output.",
       essay:
@@ -90,6 +90,7 @@ window.MRC_SITE = (() => {
   ];
 
   const chapterMap = {
+    "small-gift-manual-virtue-city": "rain",
     "cold-smoke-warm-blood": "slope",
     "20cm": "slope",
     "ready-to-drop": "slope",
@@ -138,7 +139,7 @@ window.MRC_SITE = (() => {
       },
       {
         label: "Spotify",
-        url: searchUrl("https://open.spotify.com/search/", data.title)
+        url: data.spotifyUrl || searchUrl("https://open.spotify.com/search/", data.title)
       },
       {
         label: "QQ 音乐",
@@ -187,6 +188,34 @@ window.MRC_SITE = (() => {
       }
     ],
     tracks: [
+      release({
+        slug: "small-gift-manual-virtue-city",
+        title: "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+        releaseType: "EP",
+        released: "2026-12-07",
+        length: "11:37",
+        genre: "Hip-Hop/Rap",
+        trackCount: 4,
+        cover: "assets/covers/small-gift-manual-virtue-city.jpg",
+        appleUrl: "https://music.apple.com/us/album/small-gift-manual-virtue-city-original-game-soundtrack-ep/6843977115",
+        spotifyUrl: "https://open.spotify.com/album/0hNT1plicd5CxKuJ048IAN",
+        trackNames: ["Daylight Kingpin", "Black Tint, High Noon", "Asphalt Crown", "Pay for It Tomorrow"],
+        trackLanguages: ["zxx", "zxx", "zxx", "en"],
+        appleSongUrls: [
+          "https://music.apple.com/us/album/daylight-kingpin/6843977115?i=6843977116",
+          "https://music.apple.com/us/album/black-tint-high-noon/6843977115?i=6843977117",
+          "https://music.apple.com/us/album/asphalt-crown/6843977115?i=6843977118",
+          "https://music.apple.com/us/album/pay-for-it-tomorrow/6843977115?i=6843977119"
+        ],
+        spotifySongUrls: [
+          "https://open.spotify.com/track/71R015Im86C2zpyJzKqIYe",
+          "https://open.spotify.com/track/6ZlxyhuuFfMd2Cnha1hz58",
+          "https://open.spotify.com/track/7HTBtl0YEJDxBaF5hYr2vq",
+          "https://open.spotify.com/track/6oIq1Hmhpp5wMYW7JKXAe7"
+        ],
+        description:
+          "隔着深色车窗，正午的阳光也暗了几分。等到霓虹灯映上湿漉漉的柏油路，远处的雪山还留着最后一点日光。\n\n《Small Gift Manual: Virtue City》的四首游戏原声，从《Daylight Kingpin》的合成器和低音出发，一路开到《Pay for It Tomorrow》。电吉他响起来，人声也跟着冲进了副歌。"
+      }),
       release({
         slug: "cold-smoke-warm-blood",
         title: "Cold Smoke, Warm Blood",

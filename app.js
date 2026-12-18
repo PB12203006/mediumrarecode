@@ -299,7 +299,7 @@
     return [
       {
         label: "Apple Music",
-        url: searchUrl("https://music.apple.com/us/search?term=", title),
+        url: song.release.appleSongUrls?.[song.index] || searchUrl("https://music.apple.com/us/search?term=", title),
         primary: true
       },
       {
@@ -308,7 +308,7 @@
       },
       {
         label: "Spotify",
-        url: searchUrl("https://open.spotify.com/search/", title)
+        url: song.release.spotifySongUrls?.[song.index] || searchUrl("https://open.spotify.com/search/", title)
       },
       {
         label: "QQ 音乐",
@@ -687,7 +687,7 @@
     const chapterMeta = {
       all: {
         coord: "CHAPTER 00 / ALL COORDINATES",
-        title: "全部作品 · Complete Monograph (30 Releases / 52 Songs)",
+        title: "全部作品 · Complete Monograph (31 Releases / 56 Songs)",
         quote: "“外层是理性的工程师语法，内里是温热、未全熟的生命余温。”",
         essay:
           "横跨新古典、硬摇滚、蒸汽波、布鲁斯、深屋与原声民谣。每一张封面都是一幅高肌理的视觉切片，点击任意黑胶卡片可切换至顶部唱机或进入独立装帧页。"
@@ -708,7 +708,7 @@
       },
       rain: {
         coord: "CHAPTER 03 / 47.6062° N · PNW RAIN, TIDES & DAILY EPICS",
-        title: "雨城与荒诞日常 · PNW Rain, Tides & Daily Epics (7 Releases / 8 Songs)",
+        title: "雨城与荒诞日常 · PNW Rain, Tides & Daily Epics (8 Releases / 12 Songs)",
         quote: "“西雅图的雨、普吉特海湾的渡轮，以及被重金属吉他无限放大的日常微观危机。”",
         essay:
           "一面是《Rain of Two Cities》《Plum Rain》《Breathing Room》的潮湿新古典与合成器薄雾；另一面是《Razor Sharp》《Collapse》《Pull to Refresh》用史诗摇滚解构当代生活的黑色幽默。"
@@ -965,7 +965,7 @@
       });
     });
 
-    // 52-Song Master Tape Index filter
+    // Master Tape Index filter
     const mtrRows = [...document.querySelectorAll("#master-track-body .master-track-row")];
     const mtrSearch = byId("master-track-search");
     const mtrBtns = [...document.querySelectorAll("[data-mtr-chapter]")];
@@ -1224,7 +1224,9 @@
       selected.classList.add("selected");
       selected.removeAttribute("aria-hidden");
       updateDisclosure();
-      title.textContent = release.title;
+      const edition = release.title.match(/ (\([^()]+\))$/);
+      title.textContent = edition ? release.title.slice(0, edition.index + 1) : release.title;
+      if (edition) title.append(el("span", "release-edition", edition[1]));
       title.classList.toggle("long-name", release.title.length > 27);
       const parts = [release.titleZh, release.genre, release.released.replaceAll("-", "."),
         release.songs.length > 1 ? trackCount(release.songs.length) : "", release.length].filter(Boolean);

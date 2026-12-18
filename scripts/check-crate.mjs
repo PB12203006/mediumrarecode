@@ -352,7 +352,8 @@ async function verifyMotion() {
 async function verifyEnglish() {
   const page = await fixture();
   const label = () => page.textContent("#record-meta .audio-language");
-  await page.click("#record-details");
+  // Exercise the mixed-language album even when a newer release leads the crate.
+  await page.goto(origin + "/#crate:cold-smoke-warm-blood");
   await page.locator(".song-toggle").nth(3).click();
   await page.click("#crate-language");
   assert.equal(await page.getAttribute("html", "lang"), "en");

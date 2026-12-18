@@ -21,6 +21,7 @@ Source: artist-maintained first-party release catalog.
 
 ## Releases
 
+- [Small Gift Manual: Virtue City (Original Game Soundtrack)](https://mediumrarecode.com/album/small-gift-manual-virtue-city/): 2026-12-07; Hip-Hop/Rap; 4 recording(s).
 - [Cold Smoke, Warm Blood](https://mediumrarecode.com/album/cold-smoke-warm-blood/): 2026-11-02; Rock; 10 recording(s).
 - [Pull to Refresh（下拉刷新）](https://mediumrarecode.com/album/pull-to-refresh/): 2026-10-22; Hip-Hop/Rap; 1 recording(s).
 - [Breathing Room（借十分钟）](https://mediumrarecode.com/album/breathing-room/): 2026-10-02; Electronic; 1 recording(s).

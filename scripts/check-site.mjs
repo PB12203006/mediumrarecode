@@ -106,7 +106,7 @@ for (const page of canonicalPages) {
   check((html.match(/<link\b[^>]*rel="canonical"/g) || []).length === 1, `${page.file}: expected exactly one canonical`);
   check((html.match(/<h1\b/g) || []).length === 1, `${page.file}: expected exactly one H1`);
   const h1 = decodeHtml(
-    html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, " ").trim() || ""
+    html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || ""
   );
 
   check(html.includes('<html lang="' + (page.en ? "en" : "zh-Hans") + '"'), page.file + ": wrong page language");

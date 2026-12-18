@@ -18,6 +18,7 @@ vm.runInNewContext(fs.readFileSync(siteDataPath, "utf8"), context, {
 });
 
 const site = context.window.MRC_SITE;
+const recordingCount = site.tracks.reduce((count, track) => count + track.trackCount, 0);
 const languages = {
   "zh-Hans": { zh: "普通话", en: "Mandarin" },
   en: { zh: "英语", en: "English" },
@@ -708,7 +709,7 @@ function songPlatformLinks(track, index) {
   return [
     {
       label: "Apple Music",
-      url: searchUrl("https://music.apple.com/us/search?term=", title),
+      url: track.appleSongUrls?.[index] || searchUrl("https://music.apple.com/us/search?term=", title),
       primary: true
     },
     {
@@ -717,7 +718,7 @@ function songPlatformLinks(track, index) {
     },
     {
       label: "Spotify",
-      url: searchUrl("https://open.spotify.com/search/", title)
+      url: track.spotifySongUrls?.[index] || searchUrl("https://open.spotify.com/search/", title)
     },
     {
       label: "QQ 音乐",
@@ -1037,7 +1038,7 @@ function siteFooterHtml() {
   return `<footer class="site-footer">
   <div class="footer-col-brand">
     <p class="footer-title">${escapeHtml(site.artistName)}</p>
-    <p class="footer-sub">Raw input, warm output. 30 Releases · 52 Original Recordings · Pacific Northwest.</p>
+    <p class="footer-sub">Raw input, warm output. ${site.tracks.length} Releases · ${recordingCount} Original Recordings · Pacific Northwest.</p>
   </div>
   <div class="footer-col-meta">
     <span class="footer-coord">Seattle, PNW · Independent Sound Archive</span>
@@ -1117,7 +1118,7 @@ ${siteHeaderHtml(releasePath(track))}
       <p class="eyebrow" id="song-type">${escapeHtml(track.en ? track.releaseType : releaseTypeLabel(track.releaseType))} · ${escapeHtml(
         catNo
       )} · ${escapeHtml(chapter.title)}</p>
-      <h1 id="song-title">${escapeHtml(title)}</h1>
+      <h1 id="song-title">${escapeHtml(title).replace(/ (\([^()]+\))$/, ' <span class="release-edition">$1</span>')}</h1>
       <div class="song-meta-row">
         <p class="song-meta" id="song-meta">${escapeHtml(trackMeta(track))}</p>
         ${shareButtonHtml(track.en)}

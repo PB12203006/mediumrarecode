@@ -11,6 +11,7 @@ export const quotes = {
 };
 
 export const notes = {
+  "small-gift-manual-virtue-city": "High noon through tinted glass. By the time the neon hits the wet asphalt, the last of the daylight is still clinging to the snow on the mountain.\n\nThe four tracks of Small Gift Manual: Virtue City take the long way home, from the low bass and winding synth lines of Daylight Kingpin to the guitars and full-throated chorus of Pay for It Tomorrow.",
   "cold-smoke-warm-blood": "Powder rises like smoke in the freezing air. Under your jacket, your pulse keeps time. A fast drop through a wall of snow, a weightless glide after the last light. Listen for the mountain roaring in your chest.\n\nSee U on the Slope!",
   "pull-to-refresh": "A glass of water. A sliver of light through the blinds. One more swipe to refresh. After waiting so long, you hope the answer will come on an ordinary afternoon. For friends waiting on a green card, here’s a little stubborn humor to go with the nerves. May the mail come soon, the screen light up with good news, and a full night’s sleep leave you ready to plan what comes next.",
   "breathing-room": "Push through the door at the end of the hall and the noise falls away. Afternoon light cuts across the steps. A cool draft comes through as a mint dissolves on your tongue. The unanswered messages and unfinished work recede. The city keeps moving. These ten minutes are yours. Sit a while, find your breath, then open the door and step back in a little lighter.",

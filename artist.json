@@ -30,8 +30,8 @@
       "image": "https://mediumrarecode.com/assets/og/home.jpg",
       "logo": "https://mediumrarecode.com/assets/medium-rare-code-logo-2026.png",
       "genre": [
-        "Rock",
         "Hip-Hop/Rap",
+        "Rock",
         "Electronic",
         "Pop",
         "Dance",
@@ -72,187 +72,607 @@
       "@type": "ItemList",
       "@id": "https://mediumrarecode.com/#releases",
       "name": "原创单曲与专辑",
-      "numberOfItems": 30,
+      "numberOfItems": 31,
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+          "url": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "name": "Cold Smoke, Warm Blood",
           "url": "https://mediumrarecode.com/album/cold-smoke-warm-blood/"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "name": "Pull to Refresh（下拉刷新）",
           "url": "https://mediumrarecode.com/album/pull-to-refresh/"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "name": "Breathing Room（借十分钟）",
           "url": "https://mediumrarecode.com/album/breathing-room/"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "name": "20cm（二十厘米）",
           "url": "https://mediumrarecode.com/album/20cm/"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "name": "2:37 AM（两点三十七）",
           "url": "https://mediumrarecode.com/album/2-37-am/"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "Half a Step Behind（半步之外）",
           "url": "https://mediumrarecode.com/album/half-a-step-behind/"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "name": "The 360 Shake（甩水离心机）",
           "url": "https://mediumrarecode.com/album/the-360-shake/"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "name": "Save Me a Bite（吃不完的点心）",
           "url": "https://mediumrarecode.com/album/save-me-a-bite/"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "name": "I Heard You（动了，但只动了耳朵）",
           "url": "https://mediumrarecode.com/album/i-heard-you/"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "name": "Ready to Drop（等不及冬天）",
           "url": "https://mediumrarecode.com/album/ready-to-drop/"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
           "name": "Plum Rain（梅雨季）",
           "url": "https://mediumrarecode.com/album/plum-rain/"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 13,
           "name": "Legend of Vashon: Unearthing the Geoduck（瓦雄传说～地底巨神讨伐录～）",
           "url": "https://mediumrarecode.com/album/legend-of-vashon/"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 14,
           "name": "Collapse（摇摇欲坠）",
           "url": "https://mediumrarecode.com/album/collapse/"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 15,
           "name": "Long Years With You（陪你度过漫长岁月）",
           "url": "https://mediumrarecode.com/album/long-years-with-you/"
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 16,
           "name": "Kitten Rain",
           "url": "https://mediumrarecode.com/album/kitten-rain/"
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 17,
           "name": "Razor Sharp（爆桶）",
           "url": "https://mediumrarecode.com/album/razor-sharp/"
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 18,
           "name": "Snow Check, Not Today",
           "url": "https://mediumrarecode.com/album/snow-check-not-today/"
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 19,
           "name": "Return and Distance（归途与远方）",
           "url": "https://mediumrarecode.com/album/return-and-distance/"
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 20,
           "name": "Mango(Akita) in the Party（唯一的秋田）",
           "url": "https://mediumrarecode.com/album/mango-akita-in-the-party/"
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 21,
           "name": "Powder Flu（请病假去滑雪才是一件很嘻哈的事情）",
           "url": "https://mediumrarecode.com/album/powder-flu/"
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 22,
           "name": "Side by Side",
           "url": "https://mediumrarecode.com/album/side-by-side/"
         },
         {
           "@type": "ListItem",
-          "position": 22,
+          "position": 23,
           "name": "Solo Author（独作）",
           "url": "https://mediumrarecode.com/album/solo-author/"
         },
         {
           "@type": "ListItem",
-          "position": 23,
+          "position": 24,
           "name": "No Red Rocks in Miami（迈阿密没有Red Rock）",
           "url": "https://mediumrarecode.com/album/no-red-rocks-in-miami/"
         },
         {
           "@type": "ListItem",
-          "position": 24,
+          "position": 25,
           "name": "The Perfect Crime（完美犯罪）",
           "url": "https://mediumrarecode.com/album/the-perfect-crime/"
         },
         {
           "@type": "ListItem",
-          "position": 25,
+          "position": 26,
           "name": "Tian-Luo Girl（田螺姑娘）",
           "url": "https://mediumrarecode.com/album/tian-luo-girl/"
         },
         {
           "@type": "ListItem",
-          "position": 26,
+          "position": 27,
           "name": "Rain of Two Cities（雨的两座城）",
           "url": "https://mediumrarecode.com/album/rain-of-two-cities/"
         },
         {
           "@type": "ListItem",
-          "position": 27,
+          "position": 28,
           "name": "Six Tails of Christmas（平安夜的尾巴）",
           "url": "https://mediumrarecode.com/album/six-tails-of-christmas/"
         },
         {
           "@type": "ListItem",
-          "position": 28,
+          "position": 29,
           "name": "Shadow of the Snout（长吻之影：审判降临）",
           "url": "https://mediumrarecode.com/album/shadow-of-the-snout/"
         },
         {
           "@type": "ListItem",
-          "position": 29,
+          "position": 30,
           "name": "Mango in the Party",
           "url": "https://mediumrarecode.com/album/mango-in-the-party/"
         },
         {
           "@type": "ListItem",
-          "position": 30,
+          "position": 31,
           "name": "Duck the Rope（越界）",
           "url": "https://mediumrarecode.com/album/duck-the-rope/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#webpage",
+      "url": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/",
+      "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+      "description": "Small Gift Manual: Virtue City (Original Game Soundtrack) 是 medium rare code / 半熟代码 于 2026年12月7日发行的EP，曲风为 Hip-Hop/Rap。 隔着深色车窗，正午的阳光也暗了几分。等到霓虹灯映上湿漉漉的柏油路，远处的雪山…",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#breadcrumb"
+      }
+    },
+    {
+      "@type": "MusicAlbum",
+      "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release",
+      "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+      "url": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/",
+      "description": "隔着深色车窗，正午的阳光也暗了几分。等到霓虹灯映上湿漉漉的柏油路，远处的雪山还留着最后一点日光。 《Small Gift Manual: Virtue City》的四首游戏原声，从《Daylight Kingpin》的合成器和低音出发，一路开到《Pay for It Tomorrow》。电吉他响起来，人声也跟着冲进了副歌。",
+      "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+      "datePublished": "2026-12-07",
+      "genre": "Hip-Hop/Rap",
+      "numTracks": 4,
+      "albumReleaseType": "https://schema.org/EPRelease",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#webpage"
+      },
+      "track": {
+        "@type": "ItemList",
+        "numberOfItems": 4,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#recording",
+              "name": "Daylight Kingpin",
+              "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/",
+              "description": "Daylight Kingpin 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 1 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+              "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+              "datePublished": "2026-12-07",
+              "genre": "Hip-Hop/Rap",
+              "inLanguage": "zxx",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#recording",
+              "name": "Black Tint, High Noon",
+              "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/",
+              "description": "Black Tint, High Noon 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 2 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+              "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+              "datePublished": "2026-12-07",
+              "genre": "Hip-Hop/Rap",
+              "inLanguage": "zxx",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#recording",
+              "name": "Asphalt Crown",
+              "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/",
+              "description": "Asphalt Crown 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 3 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+              "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+              "datePublished": "2026-12-07",
+              "genre": "Hip-Hop/Rap",
+              "inLanguage": "zxx",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#recording",
+              "name": "Pay for It Tomorrow",
+              "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/",
+              "description": "Pay for It Tomorrow 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 4 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+              "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+              "datePublished": "2026-12-07",
+              "genre": "Hip-Hop/Rap",
+              "inLanguage": "en",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#recording",
+      "name": "Daylight Kingpin",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/",
+      "description": "Daylight Kingpin 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 1 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+      "datePublished": "2026-12-07",
+      "genre": "Hip-Hop/Rap",
+      "inLanguage": "zxx",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#recording",
+      "name": "Black Tint, High Noon",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/",
+      "description": "Black Tint, High Noon 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 2 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+      "datePublished": "2026-12-07",
+      "genre": "Hip-Hop/Rap",
+      "inLanguage": "zxx",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#recording",
+      "name": "Asphalt Crown",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/",
+      "description": "Asphalt Crown 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 3 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+      "datePublished": "2026-12-07",
+      "genre": "Hip-Hop/Rap",
+      "inLanguage": "zxx",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#recording",
+      "name": "Pay for It Tomorrow",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/",
+      "description": "Pay for It Tomorrow 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 4 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "image": "https://mediumrarecode.com/assets/covers/small-gift-manual-virtue-city.jpg",
+      "datePublished": "2026-12-07",
+      "genre": "Hip-Hop/Rap",
+      "inLanguage": "en",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#release"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+          "item": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#webpage",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/",
+      "name": "Daylight Kingpin",
+      "description": "Daylight Kingpin 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 1 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+          "item": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Daylight Kingpin",
+          "item": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/daylight-kingpin/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#webpage",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/",
+      "name": "Black Tint, High Noon",
+      "description": "Black Tint, High Noon 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 2 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+          "item": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Black Tint, High Noon",
+          "item": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/black-tint-high-noon/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#webpage",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/",
+      "name": "Asphalt Crown",
+      "description": "Asphalt Crown 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 3 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+          "item": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Asphalt Crown",
+          "item": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/asphalt-crown/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#webpage",
+      "url": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/",
+      "name": "Pay for It Tomorrow",
+      "description": "Pay for It Tomorrow 是 medium rare code / 半熟代码 收录于《Small Gift Manual: Virtue City (Original Game Soundtrack)》的第 4 首作品，发行于 2026年12月7日，曲风为 Hip-Hop/Rap。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Small Gift Manual: Virtue City (Original Game Soundtrack)",
+          "item": "https://mediumrarecode.com/album/small-gift-manual-virtue-city/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pay for It Tomorrow",
+          "item": "https://mediumrarecode.com/single/small-gift-manual-virtue-city/pay-for-it-tomorrow/"
         }
       ]
     },
