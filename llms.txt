@@ -34,6 +34,7 @@ Source: artist-maintained first-party release catalog.
 - [Plum Rain（梅雨季）](https://mediumrarecode.com/album/plum-rain/): 2026-07-11; Pop; 1 recording(s).
 - [Legend of Vashon: Unearthing the Geoduck（瓦雄传说～地底巨神讨伐录～）](https://mediumrarecode.com/album/legend-of-vashon/): 2026-06-15; Metal; 2 recording(s).
 - [Collapse（摇摇欲坠）](https://mediumrarecode.com/album/collapse/): 2026-06-05; Alternative; 1 recording(s).
+- [Long Years With You（陪你度过漫长岁月）](https://mediumrarecode.com/album/long-years-with-you/): 2026-05-20; Mandopop; 5 recording(s).
 - [Kitten Rain](https://mediumrarecode.com/album/kitten-rain/): 2026-04-20; Jazz; 1 recording(s).
 - [Razor Sharp（爆桶）](https://mediumrarecode.com/album/razor-sharp/): 2026-04-20; House; 1 recording(s).
 - [Snow Check, Not Today](https://mediumrarecode.com/album/snow-check-not-today/): 2026-04-19; R&B/Soul; 2 recording(s).
@@ -50,4 +51,3 @@ Source: artist-maintained first-party release catalog.
 - [Shadow of the Snout（长吻之影：审判降临）](https://mediumrarecode.com/album/shadow-of-the-snout/): 2026-01-06; Comedy; 1 recording(s).
 - [Mango in the Party](https://mediumrarecode.com/album/mango-in-the-party/): 2026-01-06; Pop; 1 recording(s).
 - [Duck the Rope（越界）](https://mediumrarecode.com/album/duck-the-rope/): 2026-01-05; Hip-Hop/Rap; 2 recording(s).
-- [Long Years With You（陪你度过漫长岁月）](https://mediumrarecode.com/album/long-years-with-you/): 2026-05-20; Mandopop; 5 recording(s).

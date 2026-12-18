@@ -48,6 +48,12 @@
 /album/collapse/index.html /album/collapse/ 301
 /single/collapse/collapse/ /album/collapse/ 301
 /single/collapse/collapse/index.html /album/collapse/ 301
+/album/long-years-with-you/index.html /album/long-years-with-you/ 301
+/single/long-years-with-you/standard-answer-to-happiness/index.html /single/long-years-with-you/standard-answer-to-happiness/ 301
+/single/long-years-with-you/the-longest-romance/index.html /single/long-years-with-you/the-longest-romance/ 301
+/single/long-years-with-you/a-world-wide-enough/index.html /single/long-years-with-you/a-world-wide-enough/ 301
+/single/long-years-with-you/two-backpacks-on-the-road/index.html /single/long-years-with-you/two-backpacks-on-the-road/ 301
+/single/long-years-with-you/timezone-variables-and-old-friend-constants/index.html /single/long-years-with-you/timezone-variables-and-old-friend-constants/ 301
 /album/kitten-rain/index.html /album/kitten-rain/ 301
 /single/kitten-rain/kitten-rain/ /album/kitten-rain/ 301
 /single/kitten-rain/kitten-rain/index.html /album/kitten-rain/ 301
@@ -99,12 +105,6 @@
 /album/duck-the-rope/index.html /album/duck-the-rope/ 301
 /single/duck-the-rope/duck-the-rope/index.html /single/duck-the-rope/duck-the-rope/ 301
 /single/duck-the-rope/the-restricted-zone/index.html /single/duck-the-rope/the-restricted-zone/ 301
-/album/long-years-with-you/index.html /album/long-years-with-you/ 301
-/single/long-years-with-you/standard-answer-to-happiness/index.html /single/long-years-with-you/standard-answer-to-happiness/ 301
-/single/long-years-with-you/the-longest-romance/index.html /single/long-years-with-you/the-longest-romance/ 301
-/single/long-years-with-you/a-world-wide-enough/index.html /single/long-years-with-you/a-world-wide-enough/ 301
-/single/long-years-with-you/two-backpacks-on-the-road/index.html /single/long-years-with-you/two-backpacks-on-the-road/ 301
-/single/long-years-with-you/timezone-variables-and-old-friend-constants/index.html /single/long-years-with-you/timezone-variables-and-old-friend-constants/ 301
 /album/:release/assets/* /assets/:splat 301
 /album/:release/app.js /app.js 301
 /album/:release/site-data.js /site-data.js 301

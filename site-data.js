@@ -31,6 +31,100 @@ window.MRC_SITE = (() => {
     return count === 1 ? "1 首" : count + " 首";
   }
 
+  const chapters = [
+    {
+      id: "all",
+      num: "00",
+      title: "全部作品档案",
+      titleEn: "Complete Archive",
+      subtitle: "30 张发行 · 52 首原创录音",
+      coord: "47.6062° N, 122.3321° W // FULL CATALOG",
+      quote: "Raw input, warm output.",
+      essay:
+        "外表是理性的代码与太平洋西北岸的灰雨，切开却是五分熟的滚烫脉搏。从零下粉雪的极速俯冲，到凌晨两点三十七分的猫步；从瓦雄岛惨遭罚款的赶海重金属史诗，到跨越三千英里依然恒定的老友与爱人——这里收录了半熟代码全部未编译的生活切片。"
+    },
+    {
+      id: "slope",
+      num: "01",
+      title: "雪线与越界",
+      titleEn: "Cold Smoke & White Utopia",
+      subtitle: "粉雪、山野与反叛的失重滑翔",
+      coord: "ALTITUDE 2,400M // TEMP -12°C // BPM 128",
+      quote: "They sell the mountain, but they can't sell the soul.",
+      essay:
+        "在半熟代码的宇宙里，滑雪从来不只是一项运动，而是一场浪漫的逃亡与自由宣言。无论是在干燥十一月的客厅地毯上假装过弯，还是把 KPI 留在没雪的橱窗里请病假冲向二十厘米粉雪，抑或钻过被资本圈禁的雪场绳索——零下粉雪扬成冷烟，胸腔脉搏却随节拍发烫。"
+    },
+    {
+      id: "paws",
+      num: "02",
+      title: "毛茸茸的昼夜",
+      titleEn: "Paws, Fur & 2:37 AM",
+      subtitle: "猫狗缪斯与屋檐下的秘密尺度",
+      coord: "02:37 AM // LIVING ROOM CANYON // 6 TAILS",
+      quote: "名字喊到第三遍，一只耳朵却朝你的方向轻轻转了转。",
+      essay:
+        "当屋里最后一盏灯熄灭，十米木地板便长出峡谷的尺度。Dumpling、BunBun、Mango、Lucky、Oreo、Olly、Mochi……它们不是生活的点缀，而是共同居住的诗人与古神：是一场三秒钟的客厅甩水暴雨，是桌角少了一块的饼干，是平安夜壁炉旁最均匀的呼吸声。"
+    },
+    {
+      id: "rain",
+      num: "03",
+      title: "雨城与荒诞日常",
+      titleEn: "PNW Rain, Tides & Daily Epics",
+      subtitle: "西雅图灰调、赶海血泪与生活幽默",
+      coord: "PUGET SOUND // VASHON ISLAND // STAIRWELL",
+      quote: "雨后的清香，胜过一切虚假的晴朗。",
+      essay:
+        "拒绝千篇一律的“加州阳光”，在西雅图如旧棉被般的雨水与灰调里重建内心的秩序。这里有走廊尽头借来的十分钟薄荷微风，有等绿卡下午忍不住的下拉刷新，有扫地机器人战胜衣架的黑色幽默，也有瓦雄岛为了挖象拔蚌惨遭170刀罚款、连水桶都被大海吞噬的交响力量金属镇魂曲。"
+    },
+    {
+      id: "kin",
+      num: "04",
+      title: "时区变量与老友常数",
+      titleEn: "Variables & Constants",
+      subtitle: "漫长岁月、跨洋归途与挚友战歌",
+      coord: "WEST COAST <-> EAST COAST // CONSTANTS",
+      quote: "这世界辽阔得刚刚好，最美的从来不是终点，而是同行的脚步。",
+      essay:
+        "当时间与经纬度像程序变量一样不断流转，总有一些人是永不改变的常数：是把苦日子变出花样的田螺姑娘，是永远在半步之外守护的身影，是姥姥姥爷飞越太平洋降落西雅图时染红笑脸的枫叶，也是从西海岸到东海岸并肩作战三千英里的独作挚友。"
+    }
+  ];
+
+  const chapterMap = {
+    "cold-smoke-warm-blood": "slope",
+    "20cm": "slope",
+    "ready-to-drop": "slope",
+    "snow-check-not-today": "slope",
+    "powder-flu": "slope",
+    "side-by-side": "slope",
+    "duck-the-rope": "slope",
+
+    "2-37-am": "paws",
+    "the-360-shake": "paws",
+    "save-me-a-bite": "paws",
+    "i-heard-you": "paws",
+    "kitten-rain": "paws",
+    "mango-akita-in-the-party": "paws",
+    "the-perfect-crime": "paws",
+    "six-tails-of-christmas": "paws",
+    "shadow-of-the-snout": "paws",
+    "mango-in-the-party": "paws",
+
+    "pull-to-refresh": "rain",
+    "breathing-room": "rain",
+    "plum-rain": "rain",
+    "legend-of-vashon": "rain",
+    "collapse": "rain",
+    "razor-sharp": "rain",
+    "rain-of-two-cities": "rain",
+
+    "half-a-step-behind": "kin",
+    "long-years-with-you": "kin",
+    "return-and-distance": "kin",
+    "solo-author": "kin",
+    "no-red-rocks-in-miami": "kin",
+    "tian-luo-girl": "kin"
+  };
+
   function release(data) {
     const links = data.links || [
       {
@@ -58,6 +152,7 @@ window.MRC_SITE = (() => {
 
     return {
       ...data,
+      chapter: data.chapter || chapterMap[data.slug] || "rain",
       tags: [data.genre, trackCountLabel(data.trackCount), data.released.slice(0, 4)],
       links
     };
@@ -68,6 +163,7 @@ window.MRC_SITE = (() => {
     platformSearchName,
     baseUrl: "https://mediumrarecode.com/",
     banner: "assets/medium-rare-code-background-2026.jpg",
+    chapters,
     artistLinks: [
       {
         label: "Apple Music",
@@ -114,6 +210,7 @@ window.MRC_SITE = (() => {
           qqSong("003lqGi34W7lZn"),
           qqSong("002vwNO21omFQD")
         ],
+        trackLanguages: ["zh-Hans", "en", "en", "zxx", "en", "zxx", "zxx", "en", "zh-Hans", "zh-Hans"],
         trackNames: [
           "Sun on the Slope",
           "Glide Out",
@@ -162,6 +259,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/pull-to-refresh.jpg",
         appleUrl: "https://music.apple.com/us/album/pull-to-refresh-single/6825640316",
         qqUrl: qqSong("002dSv3D1mYmzp"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Pull to Refresh"],
         trackNamesZh: ["下拉刷新"],
         description:
@@ -179,6 +277,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/breathing-room.jpg",
         appleUrl: "https://music.apple.com/us/album/breathing-room-single/6818634450",
         qqUrl: qqSong("001NavL03yzJGi"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Breathing Room"],
         trackNamesZh: ["借十分钟"],
         description:
@@ -196,6 +295,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/20cm.jpg",
         appleUrl: "https://music.apple.com/us/album/20cm-single/6817268839",
         qqUrl: qqSong("000mDYWl27a78O"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["20cm"],
         trackNamesZh: ["二十厘米"],
         description:
@@ -213,6 +313,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/2-37-am.jpg",
         appleUrl: "https://music.apple.com/us/album/2-37-am-single/6816979655",
         qqUrl: qqSong("001IBqkO3MIokw"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["2:37 AM"],
         trackNamesZh: ["两点三十七"],
         description:
@@ -234,6 +335,7 @@ window.MRC_SITE = (() => {
           qqSong("00337coq2NddNp"),
           qqSong("000NDKWS2a35W7")
         ],
+        trackLanguages: ["en", "zh-Hans"],
         trackNames: ["Half a Step Behind", "Half a Step Behind (Chinese Ver.)"],
         trackNamesZh: ["半步之外", "半步之外"],
         description: "我就在你身后，半步之外。"
@@ -250,6 +352,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/the-360-shake.jpg",
         appleUrl: "https://music.apple.com/us/album/the-360-shake-single/6816745277",
         qqUrl: qqSong("002YUqF24Yxzmj"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["The 360 Shake"],
         trackNamesZh: ["甩水离心机"],
         description:
@@ -267,6 +370,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/save-me-a-bite.jpg",
         appleUrl: "https://music.apple.com/us/album/save-me-a-bite-single/6816620191",
         qqUrl: qqSong("004KBxJV1wfs90"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Save Me a Bite"],
         trackNamesZh: ["吃不完的点心"],
         description:
@@ -284,6 +388,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/i-heard-you.jpg",
         appleUrl: "https://music.apple.com/us/album/i-heard-you-single/6816618421",
         qqUrl: qqSong("003flzT326rdTF"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["I Heard You"],
         trackNamesZh: ["动了，但只动了耳朵"],
         description:
@@ -301,6 +406,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/ready-to-drop.jpg",
         appleUrl: "https://music.apple.com/us/album/ready-to-drop-single/6812097485",
         qqUrl: qqSong("003DyjMP2lrwoP"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Ready to Drop"],
         trackNamesZh: ["等不及冬天"],
         description:
@@ -319,6 +425,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/plum-rain-single/6790198901",
         neteaseUrl: neteaseSong(3405497200),
         qqUrl: qqSong("0008nVrP0ROUoS"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Plum Rain"],
         trackNamesZh: ["梅雨季"],
         description: "献给所有在异乡乘风破浪，也贪恋家里那碗热汤的游子。"
@@ -370,6 +477,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/collapse-single/6777000292",
         neteaseUrl: neteaseAlbum(379987900),
         qqUrl: qqSong("001tD4WR3yQhUS"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Collapse"],
         trackNamesZh: ["摇摇欲坠"],
         youtubeIds: ["vnA-FBOWHk8"],
@@ -390,6 +498,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/kitten-rain-single/1895340791",
         neteaseUrl: neteaseSong(3372706736),
         qqUrl: qqSong("001tliBO4Np8lb"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Kitten Rain"],
         trackNamesZh: ["衣服下小猫雨"],
         description: [
@@ -412,6 +521,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/razor-sharp-single/1895235415",
         neteaseUrl: neteaseSong(3372712803),
         qqUrl: qqSong("002V84Sj2rzlBj"),
+        trackLanguages: ["en"],
         trackNames: ["Razor Sharp"],
         trackNamesZh: ["爆桶"],
         description: [
@@ -438,6 +548,7 @@ window.MRC_SITE = (() => {
           qqSong("002eMkyB2oaT0G"),
           qqSong("000K9hwa1845tC")
         ],
+        trackLanguages: ["zh-Hans", "zh-Hans"],
         trackNames: ["Snow Check", "Not Today"],
         trackNamesZh: ["不交卷的周末", "不交卷的周末"],
         description: [
@@ -462,6 +573,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/return-and-distance-single/1895111604",
         neteaseUrl: neteaseSong(3372711108),
         qqUrl: qqSong("001k8DlO1OxOI3"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Return and Distance"],
         trackNamesZh: ["归途与远方"],
         description: [
@@ -484,6 +596,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/mango-akita-in-the-party-single/1892163851",
         neteaseUrl: neteaseSong(3367614357),
         qqUrl: qqSong("002xh3Mw3S7gxN"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Mango(Akita) in the Party"],
         trackNamesZh: ["唯一的秋田"],
         description: "真正的狠角色 往往话很少"
@@ -505,6 +618,7 @@ window.MRC_SITE = (() => {
           qqSong("003PxOwF1gKFKu"),
           qqSong("002R9AY32kqooX")
         ],
+        trackLanguages: ["en", "en", "en"],
         trackNames: [
           "Powder Flu (Black Diamond Ver.)",
           "Powder Flu (Bluebird Day Ver.)",
@@ -535,6 +649,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/side-by-side-single/1878888979",
         neteaseUrl: neteaseSong(3351153232),
         qqUrl: qqSong("003NJJwk0uOYaO"),
+        trackLanguages: ["en"],
         trackNames: ["Side by Side"],
         trackNamesZh: ["双影同踪"]
       }),
@@ -551,6 +666,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/solo-author-single/1867725965",
         neteaseUrl: neteaseSong(3337581601),
         qqUrl: qqSong("0024TJ9u2Tifh9"),
+        trackLanguages: ["en"],
         trackNames: ["Solo Author"],
         trackNamesZh: ["独作"],
         description:
@@ -569,6 +685,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/no-red-rocks-in-miami-single/1867417702",
         neteaseUrl: neteaseSong(3337369817),
         qqUrl: qqSong("0031lWLx1sk6AT"),
+        trackLanguages: ["en"],
         trackNames: ["No Red Rocks in Miami"],
         trackNamesZh: ["迈阿密没有Red Rock"],
         description:
@@ -586,6 +703,7 @@ window.MRC_SITE = (() => {
         cover: "assets/covers/the-perfect-crime.jpg",
         appleUrl: "https://music.apple.com/us/album/the-perfect-crime-single/1867119819",
         qqUrl: qqSong("002aLuCI4VBKag"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["The Perfect Crime"],
         trackNamesZh: ["完美犯罪"],
         description: "Dumpling & BunBun 最佳拍档"
@@ -603,6 +721,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/tian-luo-girl-single/1866813658",
         neteaseUrl: neteaseSong(3336377346),
         qqUrl: qqSong("001DBQxe4Yzkw7"),
+        trackLanguages: ["en"],
         trackNames: ["Tian-Luo Girl"],
         trackNamesZh: ["田螺姑娘"],
         description: [
@@ -624,6 +743,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/rain-of-two-cities-single/1866829217",
         neteaseUrl: neteaseSong(3336337046),
         qqUrl: qqSong("000sZqqx36O4nK"),
+        trackLanguages: ["en"],
         trackNames: ["Rain of Two Cities"],
         trackNamesZh: ["雨的两座城"],
         description: [
@@ -651,6 +771,7 @@ window.MRC_SITE = (() => {
           qqSong("002qsUIw1qnn9N"),
           qqSong("003XYp3j0psQ3B")
         ],
+        trackLanguages: ["zh-Hans", "zh-Hans", "zh-Hans", "zh-Hans"],
         trackNames: ["Wang Wang", "Paws & Pause", "Fireplace & Fur", "Furry and the Bright"],
         trackNamesZh: ["汪汪", "爪子与暂停键", "壁炉与毛茸茸", "暖绒与流光"],
         description: [
@@ -674,6 +795,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/shadow-of-the-snout-single/1866819107",
         neteaseUrl: neteaseSong(3336319628),
         qqUrl: qqSong("003gAuv94QKw7K"),
+        trackLanguages: ["zh-Hans"],
         trackNames: ["Shadow of the Snout"],
         trackNamesZh: ["长吻之影：审判降临"],
         description: [
@@ -694,6 +816,7 @@ window.MRC_SITE = (() => {
         appleUrl: "https://music.apple.com/us/album/mango-in-the-party-single/1867061085",
         neteaseUrl: neteaseSong(3351177236),
         qqUrl: qqSong("000guSsQ4EmACd"),
+        trackLanguages: ["en"],
         trackNames: ["Mango in the Party"]
       }),
       release({
@@ -712,6 +835,7 @@ window.MRC_SITE = (() => {
           qqSong("001IjMKb2oIsjt"),
           qqSong("003PiKAg0GtQ7E")
         ],
+        trackLanguages: ["zh-Hans", "zh-Hans"],
         trackNames: ["Duck the Rope", "The Restricted Zone"],
         trackNamesZh: ["越界", "禁区"],
         description:
@@ -734,6 +858,7 @@ window.MRC_SITE = (() => {
             url: neteaseAlbum(377477263)
           }
         ],
+        trackLanguages: ["und", "und", "und", "und", "und"],
         trackNames: [
           "Standard Answer to Happiness",
           "The Longest Romance",
@@ -760,6 +885,10 @@ window.MRC_SITE = (() => {
           "最美的从来不是终点 而是同行的脚步"
         ].join("\n")
       })
-    ]
+    // Keep the original catalog numbers when a release is filed out of date order.
+    ].map((track, index, tracks) => ({
+      ...track,
+      catNo: "MRC-" + String(tracks.length - index).padStart(3, "0")
+    })).sort((a, b) => b.released.localeCompare(a.released))
   };
 })();

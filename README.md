@@ -1,18 +1,20 @@
 # medium rare code static site
 
 Static music portfolio for medium rare code. The site has a mobile-friendly home page and platform-neutral release links.
-The public UI is Chinese-first while release titles display as `English（中文）`.
+The Chinese site lives at `/` and the English site at `/en/`. Both use the original release and song titles.
 
 ## Files
 
-- `index.html` is the home page.
+- `index.html` is the Chinese home page and the template for the generated English home page at `en/index.html`.
 - `album/kitten-rain/` is the generated share page for a release.
 - `single/kitten-rain/kitten-rain/` is the generated share page for a specific song.
 - `song.html?track=kitten-rain` and `single.html?release=kitten-rain&song=kitten-rain` are legacy JS shells.
 - `site-data.js` contains artist links, release metadata, and per-platform URLs.
-- `app.js` attaches sharing and platform analytics to the static pages without rebuilding their content; it still renders the legacy query-string shells.
-- `scripts/generate-og-pages.mjs` generates per-release and per-song static HTML with Open Graph metadata.
+- `app.js` runs the record browser, language switch, search, sharing, platform analytics and legacy query-string shells.
+- `scripts/english.mjs` contains the English biography, chapter quotes and liner notes.
+- `scripts/generate-og-pages.mjs` generates static pages for both languages with Open Graph metadata and alternate language links.
 - `scripts/check-site.mjs` validates canonical pages, sitemap entries, structured data, redirects, images, and internal links.
+- `scripts/check-crate.mjs` checks both languages, the record browser and inline details in Chrome.
 - `scripts/seo-state.json` records the content hash and last significant modification date for each canonical page. Keep it in Git so unchanged rebuilds preserve sitemap dates.
 - `artist.json` is a generated JSON-LD artist and complete music catalog, sharing the entity IDs and facts embedded in the public HTML.
 - `llms.txt` and `llms-full.txt` are generated reference indexes and text catalogs for tools that use them. These do not guarantee crawling, search inclusion, model training, or rankings.
@@ -22,6 +24,33 @@ The public UI is Chinese-first while release titles display as `English（中文
 - `assets/covers/` contains crawled 1000x1000 release artwork from Apple Music artwork URLs.
 - `assets/og/` contains generated 1200x630 Open Graph images for large share cards.
 - `assets/logos/` contains local SVG platform logos used in platform buttons.
+
+## Record browser
+
+The home page progressively enhances the static archive using the embedded catalog.
+Use the arrow keys, mouse wheel, horizontal swipe or position slider to browse.
+Records run from newest to oldest by release date, including within a chapter.
+Navigation stops at either end. Home and End move directly to the newest and
+oldest records in the current selection.
+Selecting the cover, title or details button unfolds the liner notes alongside
+the same record. On narrow screens the notes scroll below the cover. The
+transport stays available while reading. Select the cover or title again to
+fold the notes away. Search opens with `⌘K`, `Ctrl+K` or `/`. Escape and
+browser Back return to the previous view.
+
+The routes `#crate`, `#catalog` and `#bio` open the browser, search and artist page.
+`#crate:release-slug/song-slug` selects a specific recording in a release.
+Switching between EN and 中文 keeps the current record, chapter and open track.
+The browser remembers the preference. Share links use the current page language.
+Search accepts recording languages in either language, including `日语` and `Japanese`.
+
+After `npm run build`, run `npm run check:crate` with Chrome installed or
+set `CHROME_PATH` to a local Chromium executable. The check serves build
+artifacts directly to the browser, blocks external requests and compares
+platform destinations to the catalog. It also checks cover movement, interrupted
+transitions, layout, keyboard and touch interaction, history, the static fallback and axe accessibility
+rules. Streaming availability and playback on third-party sites are outside
+this check.
 
 ## Add or edit a release
 
@@ -51,10 +80,16 @@ Keep `title` as the English release title for search links, set `titleZh` only w
 Set `description` from the NetEase album description when it is available and relevant.
 Set `neteaseUrl` to the exact NetEase song or album page when available.
 Set `youtubeIds` with one YouTube video ID per song to show an embedded MV on its single page.
-For alternate recordings, set `trackVersions`, `trackLanguages` (BCP 47 language
-tags), and `trackDescriptions` per song. These distinguish the visible title,
-page description, and MusicRecording entity; do not use page `hreflang` for
-audio-language variants when the pages themselves are all written in Chinese.
+Add one `trackLanguages` entry per recording, in track order. The catalog uses
+`zh-Hans` for Mandarin, `en` for English, `ja` for Japanese, `zxx` for instrumental
+music and `und` for unconfirmed languages. Check the artist's release information
+or the platform's track language field, such as QQ Music's 歌曲语种.
+The recording label and `MusicRecording.inLanguage` follow this field in both locales.
+Page `hreflang` links refer to the written language of the page.
+
+For alternate recordings, set `trackVersions` and `trackDescriptions` per song.
+Add translations to `notes` by release slug and `songNotes` by song slug in
+`scripts/english.mjs`. Rebuild and keep the generated `en/` pages in Git.
 
 After editing `site-data.js`, regenerate the static Open Graph pages:
 

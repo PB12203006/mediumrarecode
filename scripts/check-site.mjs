@@ -76,6 +76,11 @@ site.tracks.forEach((track) => {
   }
 });
 
+const originals = [...canonicalPages];
+for (const page of originals) {
+  canonicalPages.push({ file: "en/" + page.file, path: "en/" + page.path, en: true, title: page.title });
+}
+
 const canonicalUrls = new Set(canonicalPages.map((page) => new URL(page.path, baseUrl).toString()));
 const titles = new Map();
 const descriptions = new Map();
@@ -90,6 +95,7 @@ for (const page of canonicalPages) {
   }
 
   const html = fs.readFileSync(filePath, "utf8");
+  const key = page.en ? page.path.slice(3) : page.path;
   const expectedCanonical = new URL(page.path, baseUrl).toString();
   const title = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim() || "");
   const descriptionTag = html.match(/<meta\s+name="description"[\s\S]*?>/)?.[0] || "";
@@ -103,6 +109,11 @@ for (const page of canonicalPages) {
     html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, " ").trim() || ""
   );
 
+  check(html.includes('<html lang="' + (page.en ? "en" : "zh-Hans") + '"'), page.file + ": wrong page language");
+  for (const [lang, prefix] of [["zh-Hans", ""], ["en", "en/"], ["x-default", ""]]) {
+    check(html.includes(`hreflang="${lang}" href="${baseUrl}${prefix}${key}"`), page.file + ": missing alternate " + lang);
+  }
+  check(html.includes('class="language-switch"'), page.file + ": language switch missing");
   check(title.includes(page.title), `${page.file}: title does not describe the page`);
   check(h1.includes(page.title), `${page.file}: H1 does not describe the page`);
   check(description.length >= 45, `${page.file}: meta description is too short`);
@@ -164,24 +175,31 @@ for (const page of canonicalPages) {
       const artist = graph.find((entity) => entity["@type"] === "MusicGroup");
       check(artist?.logo && artist?.sameAs?.length >= 3, `${page.file}: artist identity and logo are incomplete`);
       check(!artist?.sameAs?.some((url) => /[/#]search(?:[/?]|$)/.test(url)), `${page.file}: search URLs cannot identify the artist`);
-      if (page.path) {
+      check(webPage?.inLanguage === (page.en ? "en" : "zh-Hans"), page.file + ": wrong WebPage language");
+      if (key) {
         const breadcrumb = graph.find((entity) => entity["@type"] === "BreadcrumbList");
-        check(html.includes('aria-label="面包屑导航"'), `${page.file}: visible breadcrumbs are missing`);
+        check(html.includes(page.en ? 'aria-label="Breadcrumb"' : 'aria-label="面包屑导航"'), `${page.file}: visible breadcrumbs are missing`);
         check(breadcrumb?.itemListElement?.at(-1)?.item === expectedCanonical, `${page.file}: breadcrumb must end at this canonical page`);
       }
-      if (page.path.startsWith("album/")) {
+      if (key.startsWith("album/")) {
         const album = graph.find((entity) => entity["@type"] === "MusicAlbum");
-        const track = site.tracks.find((item) => page.path === `album/${item.slug}/`);
+        const track = site.tracks.find((item) => key === `album/${item.slug}/`);
+        check(track.trackLanguages?.length === track.trackCount, page.file + ": specify a language for each track");
+        album?.track?.itemListElement?.forEach(({ item }, i) => {
+          check(item.inLanguage === track.trackLanguages?.[i], page.file + ": recording language mismatch at track " + (i + 1));
+        });
+        check((html.match(/class="audio-language"/g) || []).length >= track.trackCount, page.file + ": missing visible track languages");
         const releaseType = { Single: "SingleRelease", EP: "EPRelease" }[track.releaseType] || "AlbumRelease";
         check(album?.albumReleaseType === `https://schema.org/${releaseType}`, `${page.file}: incorrect album release type`);
         check(album?.numTracks === album?.track?.itemListElement?.length, `${page.file}: structured track count does not match the track list`);
       }
-      if (page.path.startsWith("single/")) {
-        const track = site.tracks.find((item) => page.path.startsWith(`single/${item.slug}/`));
-        const songIndex = trackNamesFor(track).findIndex((_, index) => page.path === `single/${track.slug}/${songSlug(track, index)}/`);
+      if (key.startsWith("single/")) {
+        const track = site.tracks.find((item) => key.startsWith(`single/${item.slug}/`));
+        const songIndex = trackNamesFor(track).findIndex((_, index) => key === `single/${track.slug}/${songSlug(track, index)}/`);
         const version = track.trackVersions?.[songIndex];
         const recording = graph.find((entity) => entity["@type"] === "MusicRecording");
-        if (version) {
+        check(recording?.inLanguage === track.trackLanguages?.[songIndex], page.file + ": wrong recording language");
+        if (version && !page.en) {
           check(title.includes(version) && h1.includes(version), `${page.file}: recording version must be visible in the title and H1`);
           check(recording?.version === version && recording?.inLanguage === track.trackLanguages[songIndex], `${page.file}: recording version/language is missing`);
           check(html.includes(track.trackDescriptions[songIndex]), `${page.file}: version-specific content is missing`);
@@ -244,7 +262,7 @@ check(artistGraph.filter((entity) => entity["@type"] === "MusicAlbum").length ==
 check(artistGraph.filter((entity) => entity["@type"] === "MusicRecording").length === site.tracks.reduce((sum, track) => sum + trackNamesFor(track).length, 0), "artist.json: recording catalog is incomplete");
 const entityIds = new Set(artistGraph.map((entity) => entity["@id"]));
 check(entityIds.size === artistGraph.length, "artist.json: duplicate entity IDs");
-canonicalUrls.forEach((url) => check(entityIds.has(url + "#webpage"), `artist.json: missing canonical page ${url}`));
+originals.map(page => new URL(page.path, baseUrl).href).forEach((url) => check(entityIds.has(url + "#webpage"), `artist.json: missing canonical page ${url}`));
 const guide = fs.readFileSync(path.join(rootDir, "llms.txt"), "utf8");
 const fullReference = fs.readFileSync(path.join(rootDir, "llms-full.txt"), "utf8");
 site.tracks.forEach((track) => {

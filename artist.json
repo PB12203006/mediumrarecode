@@ -10,7 +10,10 @@
         "半熟代码",
         "medium rare code / 半熟代码"
       ],
-      "inLanguage": "zh-Hans",
+      "inLanguage": [
+        "zh-Hans",
+        "en"
+      ],
       "publisher": {
         "@id": "https://mediumrarecode.com/#artist"
       }
@@ -35,11 +38,11 @@
         "Alternative",
         "R&B/Soul",
         "Metal",
+        "Mandopop",
         "Jazz",
         "House",
         "Folk",
-        "Comedy",
-        "Mandopop"
+        "Comedy"
       ],
       "sameAs": [
         "https://music.apple.com/us/artist/medium-rare-code/1866278790",
@@ -152,104 +155,104 @@
         {
           "@type": "ListItem",
           "position": 14,
+          "name": "Long Years With You（陪你度过漫长岁月）",
+          "url": "https://mediumrarecode.com/album/long-years-with-you/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
           "name": "Kitten Rain",
           "url": "https://mediumrarecode.com/album/kitten-rain/"
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 16,
           "name": "Razor Sharp（爆桶）",
           "url": "https://mediumrarecode.com/album/razor-sharp/"
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 17,
           "name": "Snow Check, Not Today",
           "url": "https://mediumrarecode.com/album/snow-check-not-today/"
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 18,
           "name": "Return and Distance（归途与远方）",
           "url": "https://mediumrarecode.com/album/return-and-distance/"
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 19,
           "name": "Mango(Akita) in the Party（唯一的秋田）",
           "url": "https://mediumrarecode.com/album/mango-akita-in-the-party/"
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 20,
           "name": "Powder Flu（请病假去滑雪才是一件很嘻哈的事情）",
           "url": "https://mediumrarecode.com/album/powder-flu/"
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 21,
           "name": "Side by Side",
           "url": "https://mediumrarecode.com/album/side-by-side/"
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 22,
           "name": "Solo Author（独作）",
           "url": "https://mediumrarecode.com/album/solo-author/"
         },
         {
           "@type": "ListItem",
-          "position": 22,
+          "position": 23,
           "name": "No Red Rocks in Miami（迈阿密没有Red Rock）",
           "url": "https://mediumrarecode.com/album/no-red-rocks-in-miami/"
         },
         {
           "@type": "ListItem",
-          "position": 23,
+          "position": 24,
           "name": "The Perfect Crime（完美犯罪）",
           "url": "https://mediumrarecode.com/album/the-perfect-crime/"
         },
         {
           "@type": "ListItem",
-          "position": 24,
+          "position": 25,
           "name": "Tian-Luo Girl（田螺姑娘）",
           "url": "https://mediumrarecode.com/album/tian-luo-girl/"
         },
         {
           "@type": "ListItem",
-          "position": 25,
+          "position": 26,
           "name": "Rain of Two Cities（雨的两座城）",
           "url": "https://mediumrarecode.com/album/rain-of-two-cities/"
         },
         {
           "@type": "ListItem",
-          "position": 26,
+          "position": 27,
           "name": "Six Tails of Christmas（平安夜的尾巴）",
           "url": "https://mediumrarecode.com/album/six-tails-of-christmas/"
         },
         {
           "@type": "ListItem",
-          "position": 27,
+          "position": 28,
           "name": "Shadow of the Snout（长吻之影：审判降临）",
           "url": "https://mediumrarecode.com/album/shadow-of-the-snout/"
         },
         {
           "@type": "ListItem",
-          "position": 28,
+          "position": 29,
           "name": "Mango in the Party",
           "url": "https://mediumrarecode.com/album/mango-in-the-party/"
         },
         {
           "@type": "ListItem",
-          "position": 29,
+          "position": 30,
           "name": "Duck the Rope（越界）",
           "url": "https://mediumrarecode.com/album/duck-the-rope/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 30,
-          "name": "Long Years With You（陪你度过漫长岁月）",
-          "url": "https://mediumrarecode.com/album/long-years-with-you/"
         }
       ]
     },
@@ -307,6 +310,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -330,6 +334,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -353,6 +358,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -376,6 +382,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "zxx",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -399,6 +406,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -422,6 +430,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "zxx",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -445,6 +454,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "zxx",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -468,6 +478,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -492,6 +503,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -516,6 +528,7 @@
               "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
               "datePublished": "2026-11-02",
               "genre": "Rock",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -540,6 +553,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -559,6 +573,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -578,6 +593,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -597,6 +613,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "zxx",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -616,6 +633,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -635,6 +653,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "zxx",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -654,6 +673,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "zxx",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -673,6 +693,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -693,6 +714,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -713,6 +735,7 @@
       "image": "https://mediumrarecode.com/assets/covers/cold-smoke-warm-blood.jpg",
       "datePublished": "2026-11-02",
       "genre": "Rock",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -1236,6 +1259,7 @@
               "image": "https://mediumrarecode.com/assets/covers/pull-to-refresh.jpg",
               "datePublished": "2026-10-22",
               "genre": "Hip-Hop/Rap",
+              "inLanguage": "zh-Hans",
               "duration": "PT147S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -1261,6 +1285,7 @@
       "image": "https://mediumrarecode.com/assets/covers/pull-to-refresh.jpg",
       "datePublished": "2026-10-22",
       "genre": "Hip-Hop/Rap",
+      "inLanguage": "zh-Hans",
       "duration": "PT147S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -1345,6 +1370,7 @@
               "image": "https://mediumrarecode.com/assets/covers/breathing-room.jpg",
               "datePublished": "2026-10-02",
               "genre": "Electronic",
+              "inLanguage": "zh-Hans",
               "duration": "PT217S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -1370,6 +1396,7 @@
       "image": "https://mediumrarecode.com/assets/covers/breathing-room.jpg",
       "datePublished": "2026-10-02",
       "genre": "Electronic",
+      "inLanguage": "zh-Hans",
       "duration": "PT217S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -1454,6 +1481,7 @@
               "image": "https://mediumrarecode.com/assets/covers/20cm.jpg",
               "datePublished": "2026-09-29",
               "genre": "Pop",
+              "inLanguage": "zh-Hans",
               "duration": "PT256S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -1479,6 +1507,7 @@
       "image": "https://mediumrarecode.com/assets/covers/20cm.jpg",
       "datePublished": "2026-09-29",
       "genre": "Pop",
+      "inLanguage": "zh-Hans",
       "duration": "PT256S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -1563,6 +1592,7 @@
               "image": "https://mediumrarecode.com/assets/covers/2-37-am.jpg",
               "datePublished": "2026-09-27",
               "genre": "Dance",
+              "inLanguage": "zh-Hans",
               "duration": "PT172S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -1588,6 +1618,7 @@
       "image": "https://mediumrarecode.com/assets/covers/2-37-am.jpg",
       "datePublished": "2026-09-27",
       "genre": "Dance",
+      "inLanguage": "zh-Hans",
       "duration": "PT172S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -1672,6 +1703,7 @@
               "image": "https://mediumrarecode.com/assets/covers/half-a-step-behind.jpg",
               "datePublished": "2026-09-27",
               "genre": "Alternative",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -1696,6 +1728,7 @@
               "image": "https://mediumrarecode.com/assets/covers/half-a-step-behind.jpg",
               "datePublished": "2026-09-27",
               "genre": "Alternative",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -1720,6 +1753,7 @@
       "image": "https://mediumrarecode.com/assets/covers/half-a-step-behind.jpg",
       "datePublished": "2026-09-27",
       "genre": "Alternative",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -1740,6 +1774,7 @@
       "image": "https://mediumrarecode.com/assets/covers/half-a-step-behind.jpg",
       "datePublished": "2026-09-27",
       "genre": "Alternative",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -1911,6 +1946,7 @@
               "image": "https://mediumrarecode.com/assets/covers/the-360-shake.jpg",
               "datePublished": "2026-09-27",
               "genre": "Rock",
+              "inLanguage": "zh-Hans",
               "duration": "PT150S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -1936,6 +1972,7 @@
       "image": "https://mediumrarecode.com/assets/covers/the-360-shake.jpg",
       "datePublished": "2026-09-27",
       "genre": "Rock",
+      "inLanguage": "zh-Hans",
       "duration": "PT150S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -2020,6 +2057,7 @@
               "image": "https://mediumrarecode.com/assets/covers/save-me-a-bite.jpg",
               "datePublished": "2026-09-27",
               "genre": "Hip-Hop/Rap",
+              "inLanguage": "zh-Hans",
               "duration": "PT207S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -2045,6 +2083,7 @@
       "image": "https://mediumrarecode.com/assets/covers/save-me-a-bite.jpg",
       "datePublished": "2026-09-27",
       "genre": "Hip-Hop/Rap",
+      "inLanguage": "zh-Hans",
       "duration": "PT207S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -2129,6 +2168,7 @@
               "image": "https://mediumrarecode.com/assets/covers/i-heard-you.jpg",
               "datePublished": "2026-09-27",
               "genre": "R&B/Soul",
+              "inLanguage": "zh-Hans",
               "duration": "PT167S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -2154,6 +2194,7 @@
       "image": "https://mediumrarecode.com/assets/covers/i-heard-you.jpg",
       "datePublished": "2026-09-27",
       "genre": "R&B/Soul",
+      "inLanguage": "zh-Hans",
       "duration": "PT167S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -2238,6 +2279,7 @@
               "image": "https://mediumrarecode.com/assets/covers/ready-to-drop.jpg",
               "datePublished": "2026-09-14",
               "genre": "Alternative",
+              "inLanguage": "zh-Hans",
               "duration": "PT212S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -2263,6 +2305,7 @@
       "image": "https://mediumrarecode.com/assets/covers/ready-to-drop.jpg",
       "datePublished": "2026-09-14",
       "genre": "Alternative",
+      "inLanguage": "zh-Hans",
       "duration": "PT212S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -2347,6 +2390,7 @@
               "image": "https://mediumrarecode.com/assets/covers/plum-rain.jpg",
               "datePublished": "2026-07-11",
               "genre": "Pop",
+              "inLanguage": "zh-Hans",
               "duration": "PT203S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -2372,6 +2416,7 @@
       "image": "https://mediumrarecode.com/assets/covers/plum-rain.jpg",
       "datePublished": "2026-07-11",
       "genre": "Pop",
+      "inLanguage": "zh-Hans",
       "duration": "PT203S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -2703,6 +2748,7 @@
               "image": "https://mediumrarecode.com/assets/covers/collapse.jpg",
               "datePublished": "2026-06-05",
               "genre": "Alternative",
+              "inLanguage": "zh-Hans",
               "duration": "PT222S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -2728,6 +2774,7 @@
       "image": "https://mediumrarecode.com/assets/covers/collapse.jpg",
       "datePublished": "2026-06-05",
       "genre": "Alternative",
+      "inLanguage": "zh-Hans",
       "duration": "PT222S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -2754,6 +2801,519 @@
           "position": 2,
           "name": "Collapse（摇摇欲坠）",
           "item": "https://mediumrarecode.com/album/collapse/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/album/long-years-with-you/#webpage",
+      "url": "https://mediumrarecode.com/album/long-years-with-you/",
+      "name": "Long Years With You（陪你度过漫长岁月）",
+      "description": "Long Years With You（陪你度过漫长岁月） 是 medium rare code / 半熟代码 于 2026年5月20日发行的EP，曲风为 Mandopop。 这世界辽阔的刚刚好 适合结伴去感触 最美的从来不是终点 而是同行的脚步",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#breadcrumb"
+      }
+    },
+    {
+      "@type": "MusicAlbum",
+      "@id": "https://mediumrarecode.com/album/long-years-with-you/#release",
+      "name": "Long Years With You（陪你度过漫长岁月）",
+      "alternateName": "陪你度过漫长岁月",
+      "url": "https://mediumrarecode.com/album/long-years-with-you/",
+      "description": "这世界辽阔的刚刚好 适合结伴去感触 最美的从来不是终点 而是同行的脚步",
+      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+      "datePublished": "2026-05-20",
+      "genre": "Mandopop",
+      "numTracks": 5,
+      "albumReleaseType": "https://schema.org/EPRelease",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#webpage"
+      },
+      "track": {
+        "@type": "ItemList",
+        "numberOfItems": 5,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#recording",
+              "name": "Standard Answer to Happiness",
+              "alternateName": "幸福标准答案",
+              "url": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/",
+              "description": "Standard Answer to Happiness（幸福标准答案） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 1 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+              "datePublished": "2026-05-20",
+              "genre": "Mandopop",
+              "inLanguage": "und",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#recording",
+              "name": "The Longest Romance",
+              "alternateName": "最长情的浪漫",
+              "url": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/",
+              "description": "The Longest Romance（最长情的浪漫） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 2 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+              "datePublished": "2026-05-20",
+              "genre": "Mandopop",
+              "inLanguage": "und",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#recording",
+              "name": "A World Wide Enough",
+              "alternateName": "世界辽阔刚刚好",
+              "url": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/",
+              "description": "A World Wide Enough（世界辽阔刚刚好） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 3 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+              "datePublished": "2026-05-20",
+              "genre": "Mandopop",
+              "inLanguage": "und",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#recording",
+              "name": "Two Backpacks on the Road",
+              "alternateName": "两只背包的旅途",
+              "url": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/",
+              "description": "Two Backpacks on the Road（两只背包的旅途） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 4 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+              "datePublished": "2026-05-20",
+              "genre": "Mandopop",
+              "inLanguage": "und",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "MusicRecording",
+              "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#recording",
+              "name": "Timezone Variables and Old Friend Constants",
+              "alternateName": "时区变量与老友常数",
+              "url": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/",
+              "description": "Timezone Variables and Old Friend Constants（时区变量与老友常数） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 5 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+              "datePublished": "2026-05-20",
+              "genre": "Mandopop",
+              "inLanguage": "und",
+              "byArtist": {
+                "@id": "https://mediumrarecode.com/#artist"
+              },
+              "mainEntityOfPage": {
+                "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#webpage"
+              },
+              "inAlbum": {
+                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#recording",
+      "name": "Standard Answer to Happiness",
+      "alternateName": "幸福标准答案",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/",
+      "description": "Standard Answer to Happiness（幸福标准答案） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 1 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+      "datePublished": "2026-05-20",
+      "genre": "Mandopop",
+      "inLanguage": "und",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#recording",
+      "name": "The Longest Romance",
+      "alternateName": "最长情的浪漫",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/",
+      "description": "The Longest Romance（最长情的浪漫） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 2 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+      "datePublished": "2026-05-20",
+      "genre": "Mandopop",
+      "inLanguage": "und",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#recording",
+      "name": "A World Wide Enough",
+      "alternateName": "世界辽阔刚刚好",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/",
+      "description": "A World Wide Enough（世界辽阔刚刚好） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 3 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+      "datePublished": "2026-05-20",
+      "genre": "Mandopop",
+      "inLanguage": "und",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#recording",
+      "name": "Two Backpacks on the Road",
+      "alternateName": "两只背包的旅途",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/",
+      "description": "Two Backpacks on the Road（两只背包的旅途） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 4 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+      "datePublished": "2026-05-20",
+      "genre": "Mandopop",
+      "inLanguage": "und",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#recording",
+      "name": "Timezone Variables and Old Friend Constants",
+      "alternateName": "时区变量与老友常数",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/",
+      "description": "Timezone Variables and Old Friend Constants（时区变量与老友常数） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 5 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
+      "datePublished": "2026-05-20",
+      "genre": "Mandopop",
+      "inLanguage": "und",
+      "byArtist": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#webpage"
+      },
+      "inAlbum": {
+        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/album/long-years-with-you/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Long Years With You（陪你度过漫长岁月）",
+          "item": "https://mediumrarecode.com/album/long-years-with-you/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#webpage",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/",
+      "name": "Standard Answer to Happiness（幸福标准答案）",
+      "description": "Standard Answer to Happiness（幸福标准答案） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 1 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Long Years With You（陪你度过漫长岁月）",
+          "item": "https://mediumrarecode.com/album/long-years-with-you/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Standard Answer to Happiness（幸福标准答案）",
+          "item": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#webpage",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/",
+      "name": "The Longest Romance（最长情的浪漫）",
+      "description": "The Longest Romance（最长情的浪漫） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 2 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Long Years With You（陪你度过漫长岁月）",
+          "item": "https://mediumrarecode.com/album/long-years-with-you/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Longest Romance（最长情的浪漫）",
+          "item": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#webpage",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/",
+      "name": "A World Wide Enough（世界辽阔刚刚好）",
+      "description": "A World Wide Enough（世界辽阔刚刚好） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 3 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Long Years With You（陪你度过漫长岁月）",
+          "item": "https://mediumrarecode.com/album/long-years-with-you/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A World Wide Enough（世界辽阔刚刚好）",
+          "item": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#webpage",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/",
+      "name": "Two Backpacks on the Road（两只背包的旅途）",
+      "description": "Two Backpacks on the Road（两只背包的旅途） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 4 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Long Years With You（陪你度过漫长岁月）",
+          "item": "https://mediumrarecode.com/album/long-years-with-you/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Two Backpacks on the Road（两只背包的旅途）",
+          "item": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#webpage",
+      "url": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/",
+      "name": "Timezone Variables and Old Friend Constants（时区变量与老友常数）",
+      "description": "Timezone Variables and Old Friend Constants（时区变量与老友常数） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 5 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://mediumrarecode.com/#website"
+      },
+      "about": {
+        "@id": "https://mediumrarecode.com/#artist"
+      },
+      "mainEntity": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#recording"
+      },
+      "breadcrumb": {
+        "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://mediumrarecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Long Years With You（陪你度过漫长岁月）",
+          "item": "https://mediumrarecode.com/album/long-years-with-you/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Timezone Variables and Old Friend Constants（时区变量与老友常数）",
+          "item": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/"
         }
       ]
     },
@@ -2811,6 +3371,7 @@
               "image": "https://mediumrarecode.com/assets/covers/kitten-rain.jpg",
               "datePublished": "2026-04-20",
               "genre": "Jazz",
+              "inLanguage": "zh-Hans",
               "duration": "PT192S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -2836,6 +3397,7 @@
       "image": "https://mediumrarecode.com/assets/covers/kitten-rain.jpg",
       "datePublished": "2026-04-20",
       "genre": "Jazz",
+      "inLanguage": "zh-Hans",
       "duration": "PT192S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -2920,6 +3482,7 @@
               "image": "https://mediumrarecode.com/assets/covers/razor-sharp.jpg",
               "datePublished": "2026-04-20",
               "genre": "House",
+              "inLanguage": "en",
               "duration": "PT167S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -2945,6 +3508,7 @@
       "image": "https://mediumrarecode.com/assets/covers/razor-sharp.jpg",
       "datePublished": "2026-04-20",
       "genre": "House",
+      "inLanguage": "en",
       "duration": "PT167S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -3028,6 +3592,7 @@
               "image": "https://mediumrarecode.com/assets/covers/snow-check-not-today.jpg",
               "datePublished": "2026-04-19",
               "genre": "R&B/Soul",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -3052,6 +3617,7 @@
               "image": "https://mediumrarecode.com/assets/covers/snow-check-not-today.jpg",
               "datePublished": "2026-04-19",
               "genre": "R&B/Soul",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -3076,6 +3642,7 @@
       "image": "https://mediumrarecode.com/assets/covers/snow-check-not-today.jpg",
       "datePublished": "2026-04-19",
       "genre": "R&B/Soul",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -3096,6 +3663,7 @@
       "image": "https://mediumrarecode.com/assets/covers/snow-check-not-today.jpg",
       "datePublished": "2026-04-19",
       "genre": "R&B/Soul",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -3267,6 +3835,7 @@
               "image": "https://mediumrarecode.com/assets/covers/return-and-distance.jpg",
               "datePublished": "2026-04-19",
               "genre": "Pop",
+              "inLanguage": "zh-Hans",
               "duration": "PT177S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -3292,6 +3861,7 @@
       "image": "https://mediumrarecode.com/assets/covers/return-and-distance.jpg",
       "datePublished": "2026-04-19",
       "genre": "Pop",
+      "inLanguage": "zh-Hans",
       "duration": "PT177S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -3376,6 +3946,7 @@
               "image": "https://mediumrarecode.com/assets/covers/mango-akita-in-the-party.jpg",
               "datePublished": "2026-04-07",
               "genre": "Pop",
+              "inLanguage": "zh-Hans",
               "duration": "PT102S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -3401,6 +3972,7 @@
       "image": "https://mediumrarecode.com/assets/covers/mango-akita-in-the-party.jpg",
       "datePublished": "2026-04-07",
       "genre": "Pop",
+      "inLanguage": "zh-Hans",
       "duration": "PT102S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -3485,6 +4057,7 @@
               "image": "https://mediumrarecode.com/assets/covers/powder-flu.jpg",
               "datePublished": "2026-03-04",
               "genre": "Hip-Hop/Rap",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -3509,6 +4082,7 @@
               "image": "https://mediumrarecode.com/assets/covers/powder-flu.jpg",
               "datePublished": "2026-03-04",
               "genre": "Hip-Hop/Rap",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -3533,6 +4107,7 @@
               "image": "https://mediumrarecode.com/assets/covers/powder-flu.jpg",
               "datePublished": "2026-03-04",
               "genre": "Hip-Hop/Rap",
+              "inLanguage": "en",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -3557,6 +4132,7 @@
       "image": "https://mediumrarecode.com/assets/covers/powder-flu.jpg",
       "datePublished": "2026-03-04",
       "genre": "Hip-Hop/Rap",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -3577,6 +4153,7 @@
       "image": "https://mediumrarecode.com/assets/covers/powder-flu.jpg",
       "datePublished": "2026-03-04",
       "genre": "Hip-Hop/Rap",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -3597,6 +4174,7 @@
       "image": "https://mediumrarecode.com/assets/covers/powder-flu.jpg",
       "datePublished": "2026-03-04",
       "genre": "Hip-Hop/Rap",
+      "inLanguage": "en",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -3811,6 +4389,7 @@
               "image": "https://mediumrarecode.com/assets/covers/side-by-side.jpg",
               "datePublished": "2026-02-18",
               "genre": "Alternative",
+              "inLanguage": "en",
               "duration": "PT240S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -3836,6 +4415,7 @@
       "image": "https://mediumrarecode.com/assets/covers/side-by-side.jpg",
       "datePublished": "2026-02-18",
       "genre": "Alternative",
+      "inLanguage": "en",
       "duration": "PT240S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -3920,6 +4500,7 @@
               "image": "https://mediumrarecode.com/assets/covers/solo-author.jpg",
               "datePublished": "2026-01-09",
               "genre": "Pop",
+              "inLanguage": "en",
               "duration": "PT149S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -3945,6 +4526,7 @@
       "image": "https://mediumrarecode.com/assets/covers/solo-author.jpg",
       "datePublished": "2026-01-09",
       "genre": "Pop",
+      "inLanguage": "en",
       "duration": "PT149S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -4029,6 +4611,7 @@
               "image": "https://mediumrarecode.com/assets/covers/no-red-rocks-in-miami.jpg",
               "datePublished": "2026-01-08",
               "genre": "Pop",
+              "inLanguage": "en",
               "duration": "PT122S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -4054,6 +4637,7 @@
       "image": "https://mediumrarecode.com/assets/covers/no-red-rocks-in-miami.jpg",
       "datePublished": "2026-01-08",
       "genre": "Pop",
+      "inLanguage": "en",
       "duration": "PT122S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -4138,6 +4722,7 @@
               "image": "https://mediumrarecode.com/assets/covers/the-perfect-crime.jpg",
               "datePublished": "2026-01-07",
               "genre": "Jazz",
+              "inLanguage": "zh-Hans",
               "duration": "PT178S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -4163,6 +4748,7 @@
       "image": "https://mediumrarecode.com/assets/covers/the-perfect-crime.jpg",
       "datePublished": "2026-01-07",
       "genre": "Jazz",
+      "inLanguage": "zh-Hans",
       "duration": "PT178S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -4247,6 +4833,7 @@
               "image": "https://mediumrarecode.com/assets/covers/tian-luo-girl.jpg",
               "datePublished": "2026-01-06",
               "genre": "Rock",
+              "inLanguage": "en",
               "duration": "PT182S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -4272,6 +4859,7 @@
       "image": "https://mediumrarecode.com/assets/covers/tian-luo-girl.jpg",
       "datePublished": "2026-01-06",
       "genre": "Rock",
+      "inLanguage": "en",
       "duration": "PT182S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -4356,6 +4944,7 @@
               "image": "https://mediumrarecode.com/assets/covers/rain-of-two-cities.jpg",
               "datePublished": "2026-01-06",
               "genre": "Folk",
+              "inLanguage": "en",
               "duration": "PT234S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -4381,6 +4970,7 @@
       "image": "https://mediumrarecode.com/assets/covers/rain-of-two-cities.jpg",
       "datePublished": "2026-01-06",
       "genre": "Folk",
+      "inLanguage": "en",
       "duration": "PT234S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -4465,6 +5055,7 @@
               "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
               "datePublished": "2026-01-06",
               "genre": "R&B/Soul",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -4489,6 +5080,7 @@
               "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
               "datePublished": "2026-01-06",
               "genre": "R&B/Soul",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -4513,6 +5105,7 @@
               "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
               "datePublished": "2026-01-06",
               "genre": "R&B/Soul",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -4537,6 +5130,7 @@
               "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
               "datePublished": "2026-01-06",
               "genre": "R&B/Soul",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -4561,6 +5155,7 @@
       "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
       "datePublished": "2026-01-06",
       "genre": "R&B/Soul",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -4581,6 +5176,7 @@
       "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
       "datePublished": "2026-01-06",
       "genre": "R&B/Soul",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -4601,6 +5197,7 @@
       "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
       "datePublished": "2026-01-06",
       "genre": "R&B/Soul",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -4621,6 +5218,7 @@
       "image": "https://mediumrarecode.com/assets/covers/six-tails-of-christmas.jpg",
       "datePublished": "2026-01-06",
       "genre": "R&B/Soul",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -4880,6 +5478,7 @@
               "image": "https://mediumrarecode.com/assets/covers/shadow-of-the-snout.jpg",
               "datePublished": "2026-01-06",
               "genre": "Comedy",
+              "inLanguage": "zh-Hans",
               "duration": "PT160S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -4905,6 +5504,7 @@
       "image": "https://mediumrarecode.com/assets/covers/shadow-of-the-snout.jpg",
       "datePublished": "2026-01-06",
       "genre": "Comedy",
+      "inLanguage": "zh-Hans",
       "duration": "PT160S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -4987,6 +5587,7 @@
               "image": "https://mediumrarecode.com/assets/covers/mango-in-the-party.jpg",
               "datePublished": "2026-01-06",
               "genre": "Pop",
+              "inLanguage": "en",
               "duration": "PT120S",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
@@ -5011,6 +5612,7 @@
       "image": "https://mediumrarecode.com/assets/covers/mango-in-the-party.jpg",
       "datePublished": "2026-01-06",
       "genre": "Pop",
+      "inLanguage": "en",
       "duration": "PT120S",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
@@ -5095,6 +5697,7 @@
               "image": "https://mediumrarecode.com/assets/covers/duck-the-rope.jpg",
               "datePublished": "2026-01-05",
               "genre": "Hip-Hop/Rap",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -5119,6 +5722,7 @@
               "image": "https://mediumrarecode.com/assets/covers/duck-the-rope.jpg",
               "datePublished": "2026-01-05",
               "genre": "Hip-Hop/Rap",
+              "inLanguage": "zh-Hans",
               "byArtist": {
                 "@id": "https://mediumrarecode.com/#artist"
               },
@@ -5143,6 +5747,7 @@
       "image": "https://mediumrarecode.com/assets/covers/duck-the-rope.jpg",
       "datePublished": "2026-01-05",
       "genre": "Hip-Hop/Rap",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -5163,6 +5768,7 @@
       "image": "https://mediumrarecode.com/assets/covers/duck-the-rope.jpg",
       "datePublished": "2026-01-05",
       "genre": "Hip-Hop/Rap",
+      "inLanguage": "zh-Hans",
       "byArtist": {
         "@id": "https://mediumrarecode.com/#artist"
       },
@@ -5276,509 +5882,6 @@
           "position": 3,
           "name": "The Restricted Zone（禁区）",
           "item": "https://mediumrarecode.com/single/duck-the-rope/the-restricted-zone/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://mediumrarecode.com/album/long-years-with-you/#webpage",
-      "url": "https://mediumrarecode.com/album/long-years-with-you/",
-      "name": "Long Years With You（陪你度过漫长岁月）",
-      "description": "Long Years With You（陪你度过漫长岁月） 是 medium rare code / 半熟代码 于 2026年5月20日发行的EP，曲风为 Mandopop。 这世界辽阔的刚刚好 适合结伴去感触 最美的从来不是终点 而是同行的脚步",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://mediumrarecode.com/#website"
-      },
-      "about": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntity": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-      },
-      "breadcrumb": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#breadcrumb"
-      }
-    },
-    {
-      "@type": "MusicAlbum",
-      "@id": "https://mediumrarecode.com/album/long-years-with-you/#release",
-      "name": "Long Years With You（陪你度过漫长岁月）",
-      "alternateName": "陪你度过漫长岁月",
-      "url": "https://mediumrarecode.com/album/long-years-with-you/",
-      "description": "这世界辽阔的刚刚好 适合结伴去感触 最美的从来不是终点 而是同行的脚步",
-      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-      "datePublished": "2026-05-20",
-      "genre": "Mandopop",
-      "numTracks": 5,
-      "albumReleaseType": "https://schema.org/EPRelease",
-      "byArtist": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#webpage"
-      },
-      "track": {
-        "@type": "ItemList",
-        "numberOfItems": 5,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "MusicRecording",
-              "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#recording",
-              "name": "Standard Answer to Happiness",
-              "alternateName": "幸福标准答案",
-              "url": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/",
-              "description": "Standard Answer to Happiness（幸福标准答案） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 1 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-              "datePublished": "2026-05-20",
-              "genre": "Mandopop",
-              "byArtist": {
-                "@id": "https://mediumrarecode.com/#artist"
-              },
-              "mainEntityOfPage": {
-                "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#webpage"
-              },
-              "inAlbum": {
-                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "MusicRecording",
-              "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#recording",
-              "name": "The Longest Romance",
-              "alternateName": "最长情的浪漫",
-              "url": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/",
-              "description": "The Longest Romance（最长情的浪漫） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 2 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-              "datePublished": "2026-05-20",
-              "genre": "Mandopop",
-              "byArtist": {
-                "@id": "https://mediumrarecode.com/#artist"
-              },
-              "mainEntityOfPage": {
-                "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#webpage"
-              },
-              "inAlbum": {
-                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "MusicRecording",
-              "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#recording",
-              "name": "A World Wide Enough",
-              "alternateName": "世界辽阔刚刚好",
-              "url": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/",
-              "description": "A World Wide Enough（世界辽阔刚刚好） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 3 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-              "datePublished": "2026-05-20",
-              "genre": "Mandopop",
-              "byArtist": {
-                "@id": "https://mediumrarecode.com/#artist"
-              },
-              "mainEntityOfPage": {
-                "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#webpage"
-              },
-              "inAlbum": {
-                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "MusicRecording",
-              "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#recording",
-              "name": "Two Backpacks on the Road",
-              "alternateName": "两只背包的旅途",
-              "url": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/",
-              "description": "Two Backpacks on the Road（两只背包的旅途） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 4 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-              "datePublished": "2026-05-20",
-              "genre": "Mandopop",
-              "byArtist": {
-                "@id": "https://mediumrarecode.com/#artist"
-              },
-              "mainEntityOfPage": {
-                "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#webpage"
-              },
-              "inAlbum": {
-                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "MusicRecording",
-              "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#recording",
-              "name": "Timezone Variables and Old Friend Constants",
-              "alternateName": "时区变量与老友常数",
-              "url": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/",
-              "description": "Timezone Variables and Old Friend Constants（时区变量与老友常数） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 5 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-              "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-              "datePublished": "2026-05-20",
-              "genre": "Mandopop",
-              "byArtist": {
-                "@id": "https://mediumrarecode.com/#artist"
-              },
-              "mainEntityOfPage": {
-                "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#webpage"
-              },
-              "inAlbum": {
-                "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "@type": "MusicRecording",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#recording",
-      "name": "Standard Answer to Happiness",
-      "alternateName": "幸福标准答案",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/",
-      "description": "Standard Answer to Happiness（幸福标准答案） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 1 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-      "datePublished": "2026-05-20",
-      "genre": "Mandopop",
-      "byArtist": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#webpage"
-      },
-      "inAlbum": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-      }
-    },
-    {
-      "@type": "MusicRecording",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#recording",
-      "name": "The Longest Romance",
-      "alternateName": "最长情的浪漫",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/",
-      "description": "The Longest Romance（最长情的浪漫） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 2 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-      "datePublished": "2026-05-20",
-      "genre": "Mandopop",
-      "byArtist": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#webpage"
-      },
-      "inAlbum": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-      }
-    },
-    {
-      "@type": "MusicRecording",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#recording",
-      "name": "A World Wide Enough",
-      "alternateName": "世界辽阔刚刚好",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/",
-      "description": "A World Wide Enough（世界辽阔刚刚好） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 3 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-      "datePublished": "2026-05-20",
-      "genre": "Mandopop",
-      "byArtist": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#webpage"
-      },
-      "inAlbum": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-      }
-    },
-    {
-      "@type": "MusicRecording",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#recording",
-      "name": "Two Backpacks on the Road",
-      "alternateName": "两只背包的旅途",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/",
-      "description": "Two Backpacks on the Road（两只背包的旅途） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 4 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-      "datePublished": "2026-05-20",
-      "genre": "Mandopop",
-      "byArtist": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#webpage"
-      },
-      "inAlbum": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-      }
-    },
-    {
-      "@type": "MusicRecording",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#recording",
-      "name": "Timezone Variables and Old Friend Constants",
-      "alternateName": "时区变量与老友常数",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/",
-      "description": "Timezone Variables and Old Friend Constants（时区变量与老友常数） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 5 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "image": "https://mediumrarecode.com/assets/covers/long-years-with-you.jpg",
-      "datePublished": "2026-05-20",
-      "genre": "Mandopop",
-      "byArtist": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntityOfPage": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#webpage"
-      },
-      "inAlbum": {
-        "@id": "https://mediumrarecode.com/album/long-years-with-you/#release"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://mediumrarecode.com/album/long-years-with-you/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首页",
-          "item": "https://mediumrarecode.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Long Years With You（陪你度过漫长岁月）",
-          "item": "https://mediumrarecode.com/album/long-years-with-you/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#webpage",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/",
-      "name": "Standard Answer to Happiness（幸福标准答案）",
-      "description": "Standard Answer to Happiness（幸福标准答案） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 1 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://mediumrarecode.com/#website"
-      },
-      "about": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntity": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#recording"
-      },
-      "breadcrumb": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首页",
-          "item": "https://mediumrarecode.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Long Years With You（陪你度过漫长岁月）",
-          "item": "https://mediumrarecode.com/album/long-years-with-you/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Standard Answer to Happiness（幸福标准答案）",
-          "item": "https://mediumrarecode.com/single/long-years-with-you/standard-answer-to-happiness/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#webpage",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/",
-      "name": "The Longest Romance（最长情的浪漫）",
-      "description": "The Longest Romance（最长情的浪漫） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 2 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://mediumrarecode.com/#website"
-      },
-      "about": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntity": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#recording"
-      },
-      "breadcrumb": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首页",
-          "item": "https://mediumrarecode.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Long Years With You（陪你度过漫长岁月）",
-          "item": "https://mediumrarecode.com/album/long-years-with-you/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "The Longest Romance（最长情的浪漫）",
-          "item": "https://mediumrarecode.com/single/long-years-with-you/the-longest-romance/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#webpage",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/",
-      "name": "A World Wide Enough（世界辽阔刚刚好）",
-      "description": "A World Wide Enough（世界辽阔刚刚好） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 3 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://mediumrarecode.com/#website"
-      },
-      "about": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntity": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#recording"
-      },
-      "breadcrumb": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首页",
-          "item": "https://mediumrarecode.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Long Years With You（陪你度过漫长岁月）",
-          "item": "https://mediumrarecode.com/album/long-years-with-you/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "A World Wide Enough（世界辽阔刚刚好）",
-          "item": "https://mediumrarecode.com/single/long-years-with-you/a-world-wide-enough/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#webpage",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/",
-      "name": "Two Backpacks on the Road（两只背包的旅途）",
-      "description": "Two Backpacks on the Road（两只背包的旅途） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 4 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://mediumrarecode.com/#website"
-      },
-      "about": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntity": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#recording"
-      },
-      "breadcrumb": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首页",
-          "item": "https://mediumrarecode.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Long Years With You（陪你度过漫长岁月）",
-          "item": "https://mediumrarecode.com/album/long-years-with-you/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Two Backpacks on the Road（两只背包的旅途）",
-          "item": "https://mediumrarecode.com/single/long-years-with-you/two-backpacks-on-the-road/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#webpage",
-      "url": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/",
-      "name": "Timezone Variables and Old Friend Constants（时区变量与老友常数）",
-      "description": "Timezone Variables and Old Friend Constants（时区变量与老友常数） 是 medium rare code / 半熟代码 收录于《Long Years With You（陪你度过漫长岁月）》的第 5 首作品，发行于 2026年5月20日，曲风为 Mandopop。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://mediumrarecode.com/#website"
-      },
-      "about": {
-        "@id": "https://mediumrarecode.com/#artist"
-      },
-      "mainEntity": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#recording"
-      },
-      "breadcrumb": {
-        "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首页",
-          "item": "https://mediumrarecode.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Long Years With You（陪你度过漫长岁月）",
-          "item": "https://mediumrarecode.com/album/long-years-with-you/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Timezone Variables and Old Friend Constants（时区变量与老友常数）",
-          "item": "https://mediumrarecode.com/single/long-years-with-you/timezone-variables-and-old-friend-constants/"
         }
       ]
     }

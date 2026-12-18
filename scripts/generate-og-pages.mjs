@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { bio, notes, quotes, songNotes } from "./english.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, "..");
@@ -17,6 +18,36 @@ vm.runInNewContext(fs.readFileSync(siteDataPath, "utf8"), context, {
 });
 
 const site = context.window.MRC_SITE;
+const languages = {
+  "zh-Hans": { zh: "普通话", en: "Mandarin" },
+  en: { zh: "英语", en: "English" },
+  ja: { zh: "日语", en: "Japanese" },
+  zxx: { zh: "纯音乐", en: "Instrumental" },
+  und: { zh: "语种未注明", en: "Language not listed" }
+};
+const enTracks = site.tracks.map(track => ({
+  ...track,
+  en: true,
+  description: notes[track.slug] || "",
+  trackDescriptions: trackNamesFor(track).map((_, i) => songNotes[songSlug(track, i)] || ""),
+  trackVersions: track.trackVersions?.map((_, i) => languages[track.trackLanguages[i]].en + " version")
+}));
+
+function recordingLanguage(track, index) {
+  const codes = index == null ? new Set(track.trackLanguages || ["und"]) : [track.trackLanguages?.[index] || "und"];
+  return Array.from(codes, code => languages[code][track.en ? "en" : "zh"]).join(track.en ? " / " : "、");
+}
+
+function languageTag(track, index) {
+  return `<span class="audio-language">${escapeHtml(recordingLanguage(track, index))}</span>`;
+}
+
+function alternateLinks(url) {
+  const original = new URL(url).pathname.replace(/^\/en\//, "/");
+  return ["zh-Hans", "en", "x-default"].map(lang =>
+    `<link rel="alternate" hreflang="${lang}" href="${absoluteUrl(lang === "en" ? "/en" + original : original)}">`
+  ).join("\n    ");
+}
 const baseUrl = site.baseUrl || "https://mediumrarecode.com/";
 const homeUrl = absoluteUrl("");
 const ogDir = path.join(rootDir, "assets", "og");
@@ -84,6 +115,7 @@ function pairedTitle(english, chinese) {
 }
 
 function releaseTitle(track) {
+  if (track.en) return track.title;
   return pairedTitle(track.title, track.titleZh);
 }
 
@@ -114,11 +146,12 @@ function songSlug(track, index) {
 }
 
 function songTitle(track, index) {
-  const title = pairedTitle(trackNamesFor(track)[index], track.trackNamesZh && track.trackNamesZh[index]);
+  const title = pairedTitle(trackNamesFor(track)[index], !track.en && track.trackNamesZh?.[index]);
   return track.trackVersions?.[index] ? title + " · " + track.trackVersions[index] : title;
 }
 
 function releaseDescription(track) {
+  if (track.en) return truncate(`${track.title} by medium rare code. ${track.genre} · ${track.releaseType} · ${recordingLanguage(track)}. Released ${track.released}. ${cleanDescription(track.description)}`);
   const facts = `${releaseTitle(track)} 是 ${site.artistName} 于 ${formatDate(
     track.released
   )}发行的${releaseTypeLabel(track.releaseType)}，曲风为 ${track.genre}。`;
@@ -127,6 +160,10 @@ function releaseDescription(track) {
 
 function songDescription(track, index) {
   const title = songTitle(track, index);
+  if (track.en) {
+    const intro = `${title} is track ${index + 1} on ${track.title} by medium rare code. ${recordingLanguage(track, index)} · ${track.genre} · ${track.released}.`;
+    return truncate([intro, track.trackDescriptions[index]].filter(Boolean).join(" "));
+  }
   if (track.trackDescriptions?.[index]) {
     return truncate(`${title}，${site.artistName} 于 ${formatDate(track.released)}发行。${track.trackDescriptions[index]}`);
   }
@@ -145,7 +182,7 @@ function songDescription(track, index) {
 }
 
 function releasePath(track) {
-  return "album/" + encodeURIComponent(track.slug) + "/";
+  return (track.en ? "en/" : "") + "album/" + encodeURIComponent(track.slug) + "/";
 }
 
 function singlePath(track, index) {
@@ -157,7 +194,7 @@ function singlePath(track, index) {
 
 function standaloneSinglePath(track, index) {
   return (
-    "single/" +
+    (track.en ? "en/single/" : "single/") +
     encodeURIComponent(track.slug) +
     "/" +
     encodeURIComponent(songSlug(track, index)) +
@@ -397,9 +434,10 @@ function head({
 }) {
   const image = imageInfo(imagePath);
   const imageUrl = absoluteUrl(image.path);
+  const en = new URL(url).pathname.startsWith("/en/");
 
   return `<!doctype html>
-<html lang="zh-Hans" prefix="og: https://ogp.me/ns# music: https://ogp.me/ns/music#">
+<html lang="${en ? "en" : "zh-Hans"}" prefix="og: https://ogp.me/ns# music: https://ogp.me/ns/music#">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -408,11 +446,12 @@ function head({
     <meta name="description" content="${escapeHtml(description)}">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
     <link rel="canonical" href="${escapeHtml(url)}">
+    ${alternateLinks(url)}
     <link rel="alternate" type="application/ld+json" href="${absoluteUrl("artist.json")}" title="Artist and music catalog">
     <link rel="alternate" type="text/plain" href="${absoluteUrl("llms.txt")}" title="Site reference index">
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48-2026.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-2026.png">
-${meta("og:title", title)}${meta("og:type", ogType)}${meta("og:url", url)}${meta("og:site_name", site.artistName)}${meta("og:locale", "zh_CN")}${meta("og:description", description)}${meta("og:image", imageUrl)}${meta("og:image:secure_url", imageUrl)}${meta("og:image:type", image.mime)}${meta("og:image:width", String(image.width))}${meta("og:image:height", String(image.height))}${meta("og:image:alt", imageAlt)}${musicMeta}${nameMeta("twitter:card", "summary_large_image")}${nameMeta("twitter:title", title)}${nameMeta("twitter:description", description)}${nameMeta("twitter:image", imageUrl)}${nameMeta("twitter:image:alt", imageAlt)}${preloadImage || ""}${jsonLd ? jsonLdScript(jsonLd) : ""}    <link rel="stylesheet" href="styles.css?v=${assetVersion}">
+${meta("og:title", title)}${meta("og:type", ogType)}${meta("og:url", url)}${meta("og:site_name", site.artistName)}${meta("og:locale", en ? "en_US" : "zh_CN")}${meta("og:description", description)}${meta("og:image", imageUrl)}${meta("og:image:secure_url", imageUrl)}${meta("og:image:type", image.mime)}${meta("og:image:width", String(image.width))}${meta("og:image:height", String(image.height))}${meta("og:image:alt", imageAlt)}${musicMeta}${nameMeta("twitter:card", "summary_large_image")}${nameMeta("twitter:title", title)}${nameMeta("twitter:description", description)}${nameMeta("twitter:image", imageUrl)}${nameMeta("twitter:image:alt", imageAlt)}${preloadImage || ""}${jsonLd ? jsonLdScript(jsonLd) : ""}    <link rel="stylesheet" href="styles.css?v=${assetVersion}">
     <script src="app.js?v=${assetVersion}" defer></script>
   </head>
 `;
@@ -491,7 +530,7 @@ function websiteEntity() {
     url: homeUrl,
     name: "medium rare code",
     alternateName: ["半熟代码", site.artistName],
-    inLanguage: "zh-Hans",
+    inLanguage: ["zh-Hans", "en"],
     publisher: artistReference()
   };
 }
@@ -503,7 +542,7 @@ function webPageEntity({ url, name, description, entity, type = "WebPage", hasBr
     url,
     name,
     description,
-    inLanguage: "zh-Hans",
+    inLanguage: new URL(url).pathname.startsWith("/en/") ? "en" : "zh-Hans",
     isPartOf: { "@id": homeUrl + "#website" },
     about: artistReference(),
     mainEntity: { "@id": entity },
@@ -575,7 +614,7 @@ function releaseStructuredData(track) {
         }
       },
       breadcrumb([
-        { name: "首页", path: "" },
+        { name: track.en ? "Home" : "首页", path: track.en ? "en/" : "" },
         { name: releaseTitle(track), path: releasePath(track) }
       ])
     ]
@@ -599,7 +638,7 @@ function singleStructuredData(track, index) {
       },
       musicRecordingEntity(track, index),
       breadcrumb([
-        { name: "首页", path: "" },
+        { name: track.en ? "Home" : "首页", path: track.en ? "en/" : "" },
         { name: releaseTitle(track), path: releasePath(track) },
         { name: songTitle(track, index), path: singlePath(track, index) }
       ])
@@ -607,19 +646,20 @@ function singleStructuredData(track, index) {
   };
 }
 
-function homeStructuredData() {
+function homeStructuredData(en = false) {
+  const url = en ? absoluteUrl("en/") : homeUrl;
   return {
     "@context": "https://schema.org",
     "@graph": [
       websiteEntity(),
       artistEntity(),
-      webPageEntity({ url: homeUrl, name: site.artistName, description: "medium rare code（半熟代码）独立音乐人官方网站：原创单曲、专辑介绍及全平台收听链接。", entity: homeUrl + "#releases", type: "CollectionPage", hasBreadcrumb: false }),
+      webPageEntity({ url, name: site.artistName, description: en ? bio : "medium rare code（半熟代码）独立音乐人官方网站：原创单曲、专辑介绍及全平台收听链接。", entity: url + "#releases", type: "CollectionPage", hasBreadcrumb: false }),
       {
         "@type": "ItemList",
-        "@id": homeUrl + "#releases",
-        name: "原创单曲与专辑",
+        "@id": url + "#releases",
+        name: en ? "Singles and albums" : "原创单曲与专辑",
         numberOfItems: site.tracks.length,
-        itemListElement: site.tracks.map((track, index) => ({
+        itemListElement: (en ? enTracks : site.tracks).map((track, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: releaseTitle(track),
@@ -724,7 +764,7 @@ function platformLinksHtml(links, context) {
         context,
         item.label
       )}><span class="platform-name">${iconHtml}<span class="platform-label">${escapeHtml(
-        item.label
+        context.en ? ({ "QQ 音乐": "QQ Music", "网易云": "NetEase Cloud Music" }[item.label] || item.label) : item.label
       )}</span></span></a>`;
     })
     .join("\n");
@@ -743,26 +783,28 @@ function coverImageHtml(track, className, options = {}) {
   )} 480w, ${escapeHtml(
     optimizedCoverPath(track, 800)
   )} 800w" sizes="${escapeHtml(sizes)}" width="800" height="800" alt="${escapeHtml(
-    options.alt === undefined ? releaseTitle(track) + " 封面" : options.alt
+    options.alt === undefined ? releaseTitle(track) + (track.en ? " cover" : " 封面") : options.alt
   )}" loading="${escapeHtml(loading)}" decoding="async"${priority}>`;
 }
 
 function trackMeta(track) {
   return [
-    releaseTypeLabel(track.releaseType),
-    formatDate(track.released),
+    track.en ? track.releaseType : releaseTypeLabel(track.releaseType),
+    track.en ? track.released : formatDate(track.released),
     track.genre,
+    recordingLanguage(track),
     track.length
   ]
     .filter(Boolean)
     .join(" / ");
 }
 
-function songMeta(track) {
+function songMeta(track, index) {
   return [
-    "单曲",
-    formatDate(track.released),
+    track.en ? "Track" : "单曲",
+    track.en ? track.released : formatDate(track.released),
     track.genre,
+    recordingLanguage(track, index),
     track.trackCount === 1 ? track.length : ""
   ]
     .filter(Boolean)
@@ -775,29 +817,164 @@ function tagsHtml(tags) {
     .join("")}</div>`;
 }
 
+function chapterFor(track) {
+  const chapters = site.chapters || [];
+  if (track.en) {
+    const chapter = chapters.find(item => item.id === track.chapter);
+    return { ...chapter, title: chapter.titleEn };
+  }
+  return (
+    chapters.find((item) => item.id === track.chapter) || {
+      id: track.chapter || "rain",
+      num: "01",
+      title: "生活切片",
+      titleEn: "Life Slice"
+    }
+  );
+}
+
+function miniPlatformLinksHtml(links, context) {
+  return links
+    .map((item) => {
+      const slug = platformSlug(item.label);
+      const icon = platformIcon(item.label);
+      const iconHtml = icon
+        ? `<img src="${escapeHtml(icon)}" alt="" width="15" height="15" loading="lazy" decoding="async">`
+        : "";
+      return `<a class="mini-platform-btn mini-platform-${slug}" href="${escapeHtml(
+        item.url
+      )}" target="_blank" rel="noopener noreferrer" title="在 ${escapeHtml(
+        item.label
+      )} 收听" aria-label="在 ${escapeHtml(item.label)} 收听 ${escapeHtml(
+        context.releaseTitle || context.songTitle || ""
+      )}"${analyticsAttributes(
+        context,
+        item.label
+      )}>${iconHtml}<span class="platform-label sr-only">${escapeHtml(item.label)}</span></a>`;
+    })
+    .join("");
+}
+
+function cardTrackDrawerHtml(track) {
+  if (track.trackCount <= 1) {
+    return "";
+  }
+  const items = trackNamesFor(track)
+    .map((_, index) => {
+      return `<a class="card-track-pill" href="${escapeHtml(singlePath(track, index))}">
+        <span class="card-track-idx">${String(index + 1).padStart(2, "0")}</span>
+        <span class="card-track-name">${escapeHtml(songTitle(track, index))} ${languageTag(track, index)}</span>
+      </a>`;
+    })
+    .join("");
+  return `<div class="card-track-drawer" aria-label="收录曲目">
+    <div class="card-track-drawer-header">
+      <span>收录曲目 · 共 ${track.trackCount} 首</span>
+    </div>
+    <div class="card-track-pills">${items}</div>
+  </div>`;
+}
+
 function releaseCardHtml(track, options = {}) {
   const compact = Boolean(options.compact);
+  const { catNo } = track;
+  const chapter = chapterFor(track);
+  const fullTitle = releaseTitle(track);
+  const desc = cleanDescription(track.description || releaseDescription(track));
+  const searchCorpus = [
+    catNo,
+    track.title,
+    track.titleZh || "",
+    track.genre,
+    track.releaseType,
+    chapter.title,
+    chapter.titleEn,
+    desc,
+    ...trackNamesFor(track),
+    ...(track.trackNamesZh || [])
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  const turntablePayload = compact
+    ? ""
+    : ` data-chapter="${escapeHtml(chapter.id)}" data-genre="${escapeHtml(
+        track.genre
+      )}" data-type="${escapeHtml(track.releaseType)}" data-slug="${escapeHtml(
+        track.slug
+      )}" data-catalog="${escapeHtml(catNo)}" data-chapter-title="${escapeHtml(
+        chapter.num + " · " + chapter.title
+      )}" data-title-en="${escapeHtml(track.title)}" data-title-zh="${escapeHtml(
+        track.titleZh || ""
+      )}" data-meta="${escapeHtml(trackMeta(track))}" data-cover="${escapeHtml(
+        optimizedCoverPath(track, 800)
+      )}" data-url="${escapeHtml(releasePath(track))}" data-search="${escapeHtml(searchCorpus)}"`;
+
+  const drawer = compact ? "" : cardTrackDrawerHtml(track);
   const details = compact
     ? ""
-    : `<p class="release-description">${escapeHtml(
-        cleanDescription(track.description || releaseDescription(track))
-      )}</p>
-  ${tagsHtml(track.tags)}`;
-  return `<article class="release-card${compact ? " compact-card" : ""}">
-<div class="release-art-frame">
-${coverImageHtml(track, "release-art", {
-  sizes: compact
-    ? "(max-width: 720px) calc(100vw - 40px), 340px"
-    : "(max-width: 720px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 50px), 360px"
-})}
+    : `<p class="release-description">${escapeHtml(desc)}</p>
+${drawer ? `  ${drawer}\n` : ""}  ${tagsHtml(track.tags)}`;
+
+  const turntableBtn = compact
+    ? ""
+    : `<button class="turntable-load-btn" type="button" data-turntable-select="${escapeHtml(
+        track.slug
+      )}" title="置入黑胶唱机展台预览">
+        <span class="turntable-dot" aria-hidden="true"></span>
+        <span>置入唱机</span>
+      </button>`;
+
+  const miniPlatforms = compact
+    ? ""
+    : `<div class="card-platform-strip" aria-label="流媒体直达">${miniPlatformLinksHtml(track.links, {
+        scope: "release",
+        releaseSlug: track.slug,
+        releaseTitle: fullTitle
+      })}</div>`;
+
+  return `<article class="release-card${compact ? " compact-card" : ""}${
+    track.trackCount > 1 && !compact ? " is-multitrack" : ""
+  }${track.releaseType === "Album" && !compact ? " is-flagship-album" : ""}"${turntablePayload}>
+<div class="card-archival-top">
+  <span class="catalog-stamp">${escapeHtml(catNo)}</span>
+  <span class="chapter-stamp">${escapeHtml(chapter.num)} / ${escapeHtml(chapter.title)}</span>
+  <span class="duration-stamp">${escapeHtml(track.en ? track.releaseType : releaseTypeLabel(track.releaseType))} · ${escapeHtml(
+    track.length || ""
+  )}</span>
+</div>
+<div class="release-sleeve-stage">
+  <div class="release-art-frame">
+  ${coverImageHtml(track, "release-art", {
+    sizes: compact
+      ? "(max-width: 720px) calc(100vw - 40px), 340px"
+      : "(max-width: 720px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 50px), 380px"
+  })}
+  </div>
+  <div class="vinyl-disc-peek" aria-hidden="true">
+    <div class="vinyl-disc-grooves">
+      <div class="vinyl-disc-label"><span>${escapeHtml(catNo)}</span></div>
+    </div>
+  </div>
 </div>
 <div class="release-card-body">
-  <p class="release-type">${escapeHtml(releaseTypeLabel(track.releaseType))}</p>
-  <h3><a href="${escapeHtml(releasePath(track))}">${escapeHtml(releaseTitle(track))}</a></h3>
+  <p class="release-type">${escapeHtml(track.en ? track.releaseType : releaseTypeLabel(track.releaseType))} · ${escapeHtml(
+    track.genre
+  )} · ${escapeHtml(track.en ? track.released : formatDate(track.released))}</p>
+  <h3><a href="${escapeHtml(releasePath(track))}"><span class="card-title-en">${escapeHtml(
+    track.title
+  )}</span>${
+    track.titleZh ? `<span class="card-title-zh">${escapeHtml(track.titleZh)}</span>` : ""
+  }</a></h3>
   <p class="release-meta">${escapeHtml(trackMeta(track))}</p>
-${details ? `  ${details}\n` : ""}  <div class="card-actions"><a class="button button-small" href="${escapeHtml(
-    releasePath(track)
-  )}" aria-label="查看 ${escapeHtml(releaseTitle(track))} 的作品介绍与收听链接">作品详情</a></div>
+${details ? `  ${details}\n` : ""}  <div class="card-actions">
+${miniPlatforms ? `    ${miniPlatforms}\n` : ""}    <div class="card-action-buttons">
+${turntableBtn ? `      ${turntableBtn}\n` : ""}      <a class="button button-small" href="${escapeHtml(
+        releasePath(track)
+      )}" aria-label="${track.en ? "Explore " + escapeHtml(fullTitle) : "查看 " + escapeHtml(fullTitle) + " 的作品介绍与收听链接"}">${track.en ? "Details" : "作品详情"}</a>
+    </div>
+  </div>
 </div>
 </article>`;
 }
@@ -806,12 +983,15 @@ function trackListHtml(track) {
   return trackNamesFor(track)
     .map((_, index) => {
       const current = track.trackCount === 1;
+      const hasMv = Boolean(youtubeIdFor(track, index));
       return `<a class="track-list-item" href="${escapeHtml(
         singlePath(track, index)
       )}">
   <span class="track-number">${String(index + 1).padStart(2, "0")}</span>
-  <span class="track-title">${escapeHtml(songTitle(track, index))}</span>
-  <span class="track-action">${current ? "当前作品" : "单曲页"}</span>
+  <span class="track-title">${escapeHtml(songTitle(track, index))} ${languageTag(track, index)}${
+    hasMv ? `<span class="mv-pill">MV</span>` : ""
+  }</span>
+  <span class="track-action">${current ? (track.en ? "Current" : "当前作品") : "→"}</span>
 </a>`;
     })
     .join("\n");
@@ -823,45 +1003,61 @@ function singleCardHtml(track, index) {
     ${coverImageHtml(track, "single-card-art", { alt: "", sizes: "74px" })}
     <span class="single-card-copy">
       <span class="single-card-title">${escapeHtml(songTitle(track, index))}</span>
-      <span class="single-card-release">${escapeHtml(releaseTitle(track))}</span>
+      <span class="single-card-release">${escapeHtml(releaseTitle(track))} · ${recordingLanguage(track,index)}</span>
     </span>
   </a>
 </article>`;
 }
 
-function siteHeaderHtml() {
-  return `<header class="site-header" aria-label="主导航">
-  <a class="brand-mark" href="./" aria-label="${escapeHtml(site.artistName)} 首页">
-    <img class="brand-icon" src="assets/optimized/brand-80.webp" width="40" height="40" alt="" aria-hidden="true">
-    <span>${escapeHtml(site.artistName)}</span>
+function siteHeaderHtml(pagePath) {
+  const en = pagePath.startsWith("en/");
+  const home = en ? "/en/" : "/";
+  const alternate = en ? "/" + pagePath.slice(3) : "/en/" + pagePath;
+  const nav = en ? "Main navigation" : "主导航";
+  return `<header class="site-header" aria-label="${nav}">
+  <a class="brand-mark" href="${home}" aria-label="${escapeHtml(site.artistName)} ${en ? "home" : "首页"}">
+    <span class="brand-logo-badge" aria-hidden="true">
+      <img class="brand-icon" src="assets/optimized/brand-80.webp" width="38" height="38" alt="" aria-hidden="true">
+    </span>
+    <span class="brand-text-stack">
+      <span class="brand-name-en">medium rare code / 半熟代码</span>
+      <span class="brand-name-zh">Raw input, warm output.</span>
+    </span>
   </a>
-  <nav class="nav-links" aria-label="主导航">
-    <a href="./#releases">作品</a>
-    <a href="./#listen">平台</a>
-    <a href="./">首页</a>
+  <nav class="nav-links" aria-label="${nav}">
+    <a href="${home}#crate">◎ ${en ? "Record crate" : "黑胶唱片箱"}</a>
+    <a href="${home}#catalog">${en ? "Search" : "曲目检索"}</a>
+    <a href="${home}#bio">${en ? "About" : "关于"}</a>
+    <a class="language-switch" href="${alternate}" hreflang="${en ? "zh-Hans" : "en"}" lang="${en ? "zh-Hans" : "en"}" aria-label="${en ? "中文 · 切换到中文" : "EN · Switch to English"}">${en ? "中文" : "EN"}</a>
   </nav>
 </header>`;
 }
 
 function siteFooterHtml() {
   return `<footer class="site-footer">
-  <span>${escapeHtml(site.artistName)}</span>
-  <span id="footer-year">${new Date().getFullYear()}</span>
+  <div class="footer-col-brand">
+    <p class="footer-title">${escapeHtml(site.artistName)}</p>
+    <p class="footer-sub">Raw input, warm output. 30 Releases · 52 Original Recordings · Pacific Northwest.</p>
+  </div>
+  <div class="footer-col-meta">
+    <span class="footer-coord">Seattle, PNW · Independent Sound Archive</span>
+    <span class="footer-copyright">© <span id="footer-year">${new Date().getFullYear()}</span> medium rare code</span>
+  </div>
 </footer>`;
 }
 
-function shareButtonHtml() {
+function shareButtonHtml(en) {
   return `<button class="button button-ghost share-button" id="copy-share-link" type="button">
   <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M15 7h-4.5A6.5 6.5 0 0 0 4 13.5V16"></path>
     <path d="M14 3l5 4-5 4"></path>
   </svg>
-  <span class="share-label">分享</span>
+  <span class="share-label">${en ? "Copy link" : "分享链接"}</span>
 </button>`;
 }
 
 function breadcrumbHtml(items) {
-  return `<nav class="breadcrumbs" aria-label="面包屑导航"><ol>${items.map((item, index) =>
+  return `<nav class="breadcrumbs" aria-label="${items[0].path ? "Breadcrumb" : "面包屑导航"}"><ol>${items.map((item, index) =>
     `<li>${index === items.length - 1
       ? `<span aria-current="page">${escapeHtml(item.name)}</span>`
       : `<a href="${escapeHtml(item.path || "./")}">${escapeHtml(item.name)}</a>`}</li>`
@@ -869,51 +1065,85 @@ function breadcrumbHtml(items) {
 }
 
 function relatedReleases(track) {
-  const position = site.tracks.indexOf(track);
-  return site.tracks.filter((item) => item.slug !== track.slug).sort((a, b) => {
+  const tracks = track.en ? enTracks : site.tracks;
+  const position = tracks.indexOf(track);
+  return tracks.filter((item) => item.slug !== track.slug).sort((a, b) => {
+    const chapterMatch = Number(b.chapter === track.chapter) - Number(a.chapter === track.chapter);
     const genreMatch = Number(b.genre === track.genre) - Number(a.genre === track.genre);
-    return genreMatch || Math.abs(site.tracks.indexOf(a) - position) - Math.abs(site.tracks.indexOf(b) - position);
+    return chapterMatch || genreMatch || Math.abs(tracks.indexOf(a) - position) - Math.abs(tracks.indexOf(b) - position);
   });
 }
 
 function releaseBody(track) {
   const title = releaseTitle(track);
+  const { catNo } = track;
+  const chapter = chapterFor(track);
   const related = relatedReleases(track)
     .slice(0, 3)
     .map((item) => releaseCardHtml(item, { compact: true }))
     .join("\n");
   return `<body data-page="song" data-prerendered="true" data-track="${escapeHtml(track.slug)}">
-${siteHeaderHtml()}
-<main class="song-page">
-  ${breadcrumbHtml([{ name: "首页", path: "" }, { name: title, path: releasePath(track) }])}
+${siteHeaderHtml(releasePath(track))}
+<main class="song-page" style="--ambient-cover: url('/${escapeHtml(optimizedCoverPath(track, 480))}')">
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  ${breadcrumbHtml([{ name: track.en ? "Home" : "首页", path: track.en ? "en/" : "" }, { name: title, path: releasePath(track) }])}
   <section class="song-hero" aria-labelledby="song-title">
-    ${coverImageHtml(track, "song-art", {
-      alt: title + " 封面",
-      loading: "eager",
-      fetchPriority: "high",
-      sizes: "(max-width: 980px) calc(100vw - 40px), 420px"
-    })}
+    <div class="vinyl-monograph-stage">
+      <div class="monograph-frame-bar">
+        <span>${escapeHtml(catNo)}</span>
+        <span>${escapeHtml(chapter.num)} · ${escapeHtml(chapter.title)}</span>
+        <span>33⅓ RPM</span>
+      </div>
+      <div class="monograph-sleeve-wrap">
+        ${coverImageHtml(track, "song-art", {
+          alt: title + (track.en ? " cover" : " 封面"),
+          loading: "eager",
+          fetchPriority: "high",
+          sizes: "(max-width: 980px) calc(100vw - 40px), 440px"
+        })}
+        <div class="monograph-vinyl-disc" aria-hidden="true">
+          <div class="monograph-vinyl-grooves">
+            <div class="monograph-vinyl-center" style="background-image: url('/${escapeHtml(optimizedCoverPath(track, 160))}')"></div>
+          </div>
+        </div>
+      </div>
+      <div class="monograph-caption-bar">
+        <span>${escapeHtml(track.released)}</span>
+        <span>${escapeHtml(track.genre)}</span>
+        <span>${escapeHtml(track.length || "—")}</span>
+      </div>
+    </div>
     <div class="song-copy">
-      <p class="eyebrow" id="song-type">${escapeHtml(releaseTypeLabel(track.releaseType))}</p>
+      <p class="eyebrow" id="song-type">${escapeHtml(track.en ? track.releaseType : releaseTypeLabel(track.releaseType))} · ${escapeHtml(
+        catNo
+      )} · ${escapeHtml(chapter.title)}</p>
       <h1 id="song-title">${escapeHtml(title)}</h1>
       <div class="song-meta-row">
         <p class="song-meta" id="song-meta">${escapeHtml(trackMeta(track))}</p>
-        ${shareButtonHtml()}
+        ${shareButtonHtml(track.en)}
       </div>
-      <p class="song-description" id="song-description">${escapeHtml(
-        track.description || releaseDescription(track)
-      )}</p>
+      <div class="context-actions">
+        <a class="single-release-link" href="${track.en ? "/en/" : "/"}#crate:${escapeHtml(track.slug)}">◎ ${track.en ? "View in record crate" : "在黑胶唱片箱中定位"} →</a>
+      </div>
+      <div class="liner-notes-box">
+        <span class="liner-notes-kicker">${track.en ? "Liner notes" : "创作手记"}</span>
+        <p class="song-description" id="song-description">${escapeHtml(
+          track.description || releaseDescription(track)
+        )}</p>
+      </div>
       <div class="release-track-panel">
-        <div class="track-list" id="track-list" aria-label="曲目列表">${trackListHtml(track)}</div>
+        <div class="track-panel-heading">${track.en ? "Track list" : "收录曲目"} (${track.trackCount})</div>
+        <div class="track-list" id="track-list" aria-label="${track.en ? "Track list" : "曲目列表"}">${trackListHtml(track)}</div>
       </div>
     </div>
   </section>
   <section class="section song-links-section" aria-labelledby="platform-title">
     <div class="section-heading">
-      <p class="eyebrow">选择平台</p>
-      <h2 id="platform-title">在你常用的平台打开。</h2>
+      <p class="eyebrow">${track.en ? "Listen" : "全平台收听"}</p>
+      <h2 id="platform-title">${track.en ? "Choose a streaming service" : "在你常用的音乐平台打开这张作品。"}</h2>
     </div>
     <div class="platform-grid" id="song-links">${platformLinksHtml(track.links, {
+      en: track.en,
       scope: "release",
       releaseSlug: track.slug,
       releaseTitle: title
@@ -921,8 +1151,8 @@ ${siteHeaderHtml()}
   </section>
   <section class="section more-releases" aria-labelledby="more-title">
     <div class="section-heading">
-      <p class="eyebrow">继续听</p>
-      <h2 id="more-title">更多 ${escapeHtml(site.artistName)} 作品。</h2>
+      <p class="eyebrow">${track.en ? "Related releases" : "同频作品推荐"}</p>
+      <h2 id="more-title">${track.en ? "More from medium rare code" : "继续探索更多 " + escapeHtml(site.artistName) + " 作品。"}</h2>
     </div>
     <div class="release-grid compact" id="more-releases-grid">${related}</div>
   </section>
@@ -933,6 +1163,8 @@ ${siteFooterHtml()}
 
 function singleBody(track, index) {
   const title = songTitle(track, index);
+  const { catNo } = track;
+  const chapter = chapterFor(track);
   const youtubeId = youtubeIdFor(track, index);
   const related = relatedReleases(track)
     .flatMap((item) => trackNamesFor(item).map((_, itemIndex) => ({ track: item, index: itemIndex })))
@@ -942,8 +1174,8 @@ function singleBody(track, index) {
   const video = youtubeId
     ? `<section class="section video-section" id="music-video-section" aria-labelledby="music-video-title">
     <div class="section-heading">
-      <p class="eyebrow">MV</p>
-      <h2 id="music-video-title">官方音乐视频。</h2>
+      <p class="eyebrow">${track.en ? "Music video" : "官方 MV"}</p>
+      <h2 id="music-video-title">Official Music Video</h2>
     </div>
     <div class="video-frame" id="music-video-frame">
       <iframe src="${escapeHtml(
@@ -954,47 +1186,74 @@ function singleBody(track, index) {
     </div>
   </section>`
     : `<section class="section video-section" id="music-video-section" aria-labelledby="music-video-title" hidden>
-    <div class="section-heading"><p class="eyebrow">MV</p><h2 id="music-video-title">官方音乐视频。</h2></div>
+    <div class="section-heading"><p class="eyebrow">${track.en ? "Music video" : "官方 MV"}</p><h2 id="music-video-title">${track.en ? "Official music video" : "官方音乐视频。"}</h2></div>
     <div class="video-frame" id="music-video-frame"></div>
   </section>`;
   return `<body data-page="single" data-prerendered="true" data-release="${escapeHtml(
     track.slug
   )}" data-song="${escapeHtml(songSlug(track, index))}">
-${siteHeaderHtml()}
-<main class="song-page single-page">
-  ${breadcrumbHtml([{ name: "首页", path: "" }, { name: releaseTitle(track), path: releasePath(track) }, { name: title, path: singlePath(track, index) }])}
+${siteHeaderHtml(singlePath(track, index))}
+<main class="song-page single-page" style="--ambient-cover: url('/${escapeHtml(optimizedCoverPath(track, 480))}')">
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  ${breadcrumbHtml([{ name: track.en ? "Home" : "首页", path: track.en ? "en/" : "" }, { name: releaseTitle(track), path: releasePath(track) }, { name: title, path: singlePath(track, index) }])}
   <section class="song-hero" aria-labelledby="song-title">
-    ${coverImageHtml(track, "song-art", {
-      alt: title + " 封面",
-      loading: "eager",
-      fetchPriority: "high",
-      sizes: "(max-width: 980px) calc(100vw - 40px), 420px"
-    })}
+    <div class="vinyl-monograph-stage">
+      <div class="monograph-frame-bar">
+        <span>${escapeHtml(catNo)}</span>
+        <span>TRACK ${String(index + 1).padStart(2, "0")} / ${String(track.trackCount).padStart(2, "0")}</span>
+        <span>45 RPM</span>
+      </div>
+      <div class="monograph-sleeve-wrap">
+        ${coverImageHtml(track, "song-art", {
+          alt: title + (track.en ? " cover" : " 封面"),
+          loading: "eager",
+          fetchPriority: "high",
+          sizes: "(max-width: 980px) calc(100vw - 40px), 440px"
+        })}
+        <div class="monograph-vinyl-disc" aria-hidden="true">
+          <div class="monograph-vinyl-grooves">
+            <div class="monograph-vinyl-center" style="background-image: url('/${escapeHtml(optimizedCoverPath(track, 160))}')"></div>
+          </div>
+        </div>
+      </div>
+      <div class="monograph-caption-bar">
+        <span>${escapeHtml(track.released)}</span>
+        <span>${escapeHtml(track.genre)}</span>
+        <span>${escapeHtml(chapter.num)} · ${escapeHtml(chapter.title)}</span>
+      </div>
+    </div>
     <div class="song-copy">
-      <p class="eyebrow" id="song-type">单曲</p>
+      <p class="eyebrow" id="song-type">${track.en ? "Recording" : "单曲录音"} · TRACK ${String(index + 1).padStart(2, "0")} · ${escapeHtml(
+        catNo
+      )}</p>
       <h1 id="song-title">${escapeHtml(title)}</h1>
       <div class="song-meta-row">
-        <p class="song-meta" id="song-meta">${escapeHtml(songMeta(track))}</p>
-        ${shareButtonHtml()}
+        <p class="song-meta" id="song-meta">${escapeHtml(songMeta(track, index))}</p>
+        ${shareButtonHtml(track.en)}
       </div>
       <div class="context-actions">
         <a class="single-release-link" id="single-release-link" href="${escapeHtml(
           releasePath(track)
-        )}">收录于 ${escapeHtml(releaseTitle(track))}</a>
+        )}">${track.en ? "From " + escapeHtml(track.title) : "收录于《" + escapeHtml(releaseTitle(track)) + "》"} →</a>
+        <a class="single-release-link" href="${track.en ? "/en/" : "/"}#crate:${escapeHtml(track.slug)}/${escapeHtml(songSlug(track, index))}">◎ ${track.en ? "View in record crate" : "在黑胶唱片箱中打开"} →</a>
       </div>
-      <p class="song-description" id="song-description">${escapeHtml(
-        track.trackDescriptions?.[index] || songDescription(track, index)
-      )}</p>
+      <div class="liner-notes-box">
+        <span class="liner-notes-kicker">${track.en ? "About this track" : "单曲背景"}</span>
+        <p class="song-description" id="song-description">${escapeHtml(
+          track.trackDescriptions?.[index] || songDescription(track, index)
+        )}</p>
+      </div>
     </div>
   </section>
   <section class="section song-links-section" aria-labelledby="platform-title">
     <div class="section-heading">
-      <p class="eyebrow">全平台</p>
-      <h2 id="platform-title">选择平台播放这首歌。</h2>
+      <p class="eyebrow">${track.en ? "Listen" : "全平台收听"}</p>
+      <h2 id="platform-title">${track.en ? "Choose a streaming service" : "选择平台播放这首歌。"}</h2>
     </div>
     <div class="platform-grid" id="song-links">${platformLinksHtml(
       songPlatformLinks(track, index),
       {
+        en: track.en,
         scope: "song",
         releaseSlug: track.slug,
         releaseTitle: releaseTitle(track),
@@ -1005,16 +1264,67 @@ ${siteHeaderHtml()}
   </section>
   ${video}
   <section class="section" aria-labelledby="album-tracks-title">
-    <div class="section-heading"><p class="eyebrow">同一张作品</p><h2 id="album-tracks-title">${escapeHtml(releaseTitle(track))} 曲目。</h2></div>
+    <div class="section-heading"><p class="eyebrow">${track.en ? "Track list" : "所属专辑"}</p><h2 id="album-tracks-title">${track.en ? "All tracks on " + escapeHtml(track.title) : "《" + escapeHtml(releaseTitle(track)) + "》全部曲目。"}</h2></div>
     <div class="track-list">${trackListHtml(track)}</div>
   </section>
   <section class="section more-releases" aria-labelledby="more-title">
-    <div class="section-heading"><p class="eyebrow">继续听</p><h2 id="more-title">更多单曲。</h2></div>
+    <div class="section-heading"><p class="eyebrow">${track.en ? "Related tracks" : "更多单曲推荐"}</p><h2 id="more-title">${track.en ? "Keep listening" : "继续探索更多单曲。"}</h2></div>
     <div class="single-grid" id="more-releases-grid">${related}</div>
   </section>
 </main>
 ${siteFooterHtml()}
 </body>`;
+}
+
+function masterTrackIndexHtml() {
+  let counter = 0;
+  const rows = [];
+  site.tracks.forEach((track) => {
+    const { catNo } = track;
+    const chapter = chapterFor(track);
+    trackNamesFor(track).forEach((rawName, index) => {
+      counter += 1;
+      const numStr = String(counter).padStart(2, "0");
+      const fullSongTitle = songTitle(track, index);
+      const url = singlePath(track, index);
+      const hasMv = Boolean(youtubeIdFor(track, index));
+      const searchStr = [
+        numStr,
+        catNo,
+        fullSongTitle,
+        releaseTitle(track),
+        track.genre,
+        chapter.title,
+        chapter.titleEn,
+        track.released
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      rows.push(`<a class="master-track-row" href="${escapeHtml(
+        url
+      )}" data-chapter="${escapeHtml(chapter.id)}" data-genre="${escapeHtml(
+        track.genre
+      )}" data-track-search="${escapeHtml(searchStr)}">
+  <span class="mtr-index">${numStr}</span>
+  <span class="mtr-main">
+    <span class="mtr-song-title">${escapeHtml(fullSongTitle)} ${languageTag(track, index)}${
+        hasMv ? `<span class="mv-pill">MV</span>` : ""
+      }</span>
+    <span class="mtr-release-sub">${escapeHtml(catNo)} · 收录于《${escapeHtml(
+        releaseTitle(track)
+      )}》</span>
+  </span>
+  <span class="mtr-chapter"><span class="mtr-chapter-dot mtr-dot-${escapeHtml(
+    chapter.id
+  )}"></span>${escapeHtml(chapter.num)} · ${escapeHtml(chapter.title)}</span>
+  <span class="mtr-genre">${escapeHtml(track.genre)}</span>
+  <span class="mtr-date">${escapeHtml(track.released)}</span>
+  <span class="mtr-arrow" aria-hidden="true">↗</span>
+</a>`);
+    });
+  });
+  return rows.join("\n");
 }
 
 function preloadCover(track) {
@@ -1059,20 +1369,133 @@ function replaceGeneratedBlock(html, name, content) {
   return html.replace(pattern, (_, start, end) => `${start}\n${content}\n${end}`);
 }
 
+function sotaCatalogScriptHtml() {
+  let globalCounter = 0;
+  const releases = site.tracks.map((track, rIdx) => {
+    const { catNo } = track;
+    const chapter = chapterFor(track);
+    const songs = trackNamesFor(track).map((rawName, sIdx) => {
+      globalCounter += 1;
+      const ytId = youtubeIdFor(track, sIdx) || "";
+      return {
+        index: sIdx,
+        language: track.trackLanguages?.[sIdx] || "und",
+        titleEn: songTitle(enTracks[rIdx], sIdx),
+        descriptionEn: enTracks[rIdx].trackDescriptions[sIdx],
+        numStr: String(sIdx + 1).padStart(2, "0"),
+        globalNum: String(globalCounter).padStart(2, "0"),
+        title: rawName,
+        titleZh: (track.trackNamesZh && track.trackNamesZh[sIdx]) || "",
+        fullTitle: songTitle(track, sIdx),
+        slug: songSlug(track, sIdx),
+        url: singlePath(track, sIdx),
+        youtubeId: ytId,
+        // Only show artist-provided notes in the crate, not SEO summaries.
+        description: track.trackDescriptions?.[sIdx] || "",
+        links: songPlatformLinks(track, sIdx).map((l) => ({
+          label: l.label,
+          slug: platformSlug(l.label),
+          url: l.url
+        }))
+      };
+    });
+    return {
+      index: rIdx,
+      descriptionEn: enTracks[rIdx].description,
+      slug: track.slug,
+      catNo,
+      title: track.title,
+      titleZh: track.titleZh || "",
+      fullTitle: releaseTitle(track),
+      releaseType: track.releaseType,
+      typeLabel: releaseTypeLabel(track.releaseType),
+      released: track.released,
+      dateLabel: formatDate(track.released),
+      genre: track.genre,
+      length: track.length || "",
+      trackCount: track.trackCount || songs.length,
+      chapterId: chapter.id,
+      chapterNum: chapter.num,
+      chapterTitle: chapter.title,
+      chapterTitleEn: chapter.titleEn,
+      cover: track.cover || site.banner,
+      cover160: "/" + optimizedCoverPath(track, 160),
+      cover480: "/" + optimizedCoverPath(track, 480),
+      cover800: "/" + optimizedCoverPath(track, 800),
+      url: releasePath(track),
+      description: track.description || "",
+      tags: track.tags || [],
+      links: (track.links || []).map((l) => ({
+        label: l.label,
+        slug: platformSlug(l.label),
+        url: l.url
+      })),
+      songs
+    };
+  });
+
+  const payload = {
+    artistName: site.artistName,
+    tagline: site.tagline,
+    languages,
+    bioEn: bio,
+    chapters: site.chapters.map(ch => ({ ...ch, quoteEn: quotes[ch.id] })),
+    artistLinks: (site.artistLinks || []).map((l) => ({
+      label: l.label,
+      slug: platformSlug(l.label),
+      url: l.url
+    })),
+    releases
+  };
+
+  return `<script id="mrc-sota-catalog" type="application/json">${JSON.stringify(payload).replace(/</g, "\\u003c")}</script>`;
+}
+
+function generateEnglishHome(source) {
+  const crate = source.slice(source.indexOf('<div id="crate-browser"'), source.indexOf('<header class="site-header"'));
+  const title = "medium rare code | Independent music from Seattle";
+  const header = head({
+    title, titleTag: title, url: absoluteUrl("en/"), ogType: "website",
+    description: "Browse the records of medium rare code, an independent artist in Seattle. Read liner notes, explore track lists and find your favorite streaming service.",
+    imageAlt: "medium rare code", imagePath: ogImagePath("home"), jsonLd: homeStructuredData(true)
+  });
+  // Keep every recording reachable without JavaScript, including the mixed-language releases.
+  const archive = enTracks.map(track => `<article class="english-release">
+    <h2><a href="${releasePath(track)}">${escapeHtml(track.title)}</a></h2>
+    <p>${escapeHtml(trackMeta(track))}</p>
+    ${track.description ? `<p>${escapeHtml(track.description)}</p>` : ""}
+    ${track.trackCount > 1 ? `<div class="track-list">${trackListHtml(track)}</div>` : ""}
+  </article>`).join("\n");
+  writePage("en/index.html", header + `<body data-page="home" data-prerendered="true">
+    ${crate}
+    ${siteHeaderHtml("en/")}
+    <main class="english-archive">
+      <h1>medium rare code</h1>
+      <p>${escapeHtml(bio)}</p>
+      <div class="platform-grid">${platformLinksHtml(site.artistLinks, { scope: "artist", en: true })}</div>
+      <div id="release-grid">${archive}</div>
+    </main>
+    ${siteFooterHtml()}
+    ${sotaCatalogScriptHtml()}
+  </body>
+</html>
+`.replace(/^[ \t]+$/gm, ""));
+}
+
 function generateHomePage() {
   const target = path.join(rootDir, "index.html");
   let html = fs.readFileSync(target, "utf8");
   html = html
     .replace(
-      /href="styles\.css(?:\?v=[^"]*)?"/,
+      /href="\/?styles\.css(?:\?v=[^"]*)?"/,
       `href="styles.css?v=${assetVersion}"`
     )
     .replace(
-      /src="site-data\.js(?:\?v=[^"]*)?"/,
+      /src="\/?site-data\.js(?:\?v=[^"]*)?"/,
       `src="site-data.js?v=${assetVersion}"`
     )
     .replace(
-      /src="app\.js(?:\?v=[^"]*)?"/,
+      /src="\/?app\.js(?:\?v=[^"]*)?"/,
       `src="app.js?v=${assetVersion}"`
     );
   html = replaceGeneratedBlock(html, "home-jsonld", jsonLdScript(homeStructuredData(), "    ").trim());
@@ -1086,7 +1509,15 @@ function generateHomePage() {
     "release-grid",
     site.tracks.map((track) => releaseCardHtml(track)).join("\n")
   );
-  fs.writeFileSync(target, html);
+  if (html.includes("<!-- mrc:track-index:start -->")) {
+    html = replaceGeneratedBlock(html, "track-index", masterTrackIndexHtml());
+  }
+  if (html.includes("<!-- mrc:sota-data:start -->")) {
+    html = replaceGeneratedBlock(html, "sota-data", sotaCatalogScriptHtml());
+  }
+  html = replaceGeneratedBlock(html, "alternate-languages", alternateLinks(homeUrl));
+  writePage("index.html", html);
+  generateEnglishHome(html);
 }
 
 // Persist content-derived dates, rather than pretending publication dates are
@@ -1142,13 +1573,14 @@ function generateDiscoveryFiles() {
   writePage("llms-full.txt", intro + "\n## Complete discography\n\n" + site.tracks.map((track) => `### ${releaseTitle(track)}\n\nCanonical URL: ${absoluteUrl(releasePath(track))}\nRelease date: ${track.released}\nRelease type: ${track.releaseType}\nGenre: ${track.genre}\nDescription: ${cleanDescription(track.description)}\n\nRecordings:\n${trackNamesFor(track).map((_, index) => `- ${songTitle(track, index)}: ${absoluteUrl(singlePath(track, index))}${track.trackLanguages?.[index] ? `; audio language: ${track.trackLanguages[index]}` : ""}${track.trackDescriptions?.[index] ? `; ${cleanDescription(track.trackDescriptions[index])}` : ""}`).join("\n")}\n\nListening links:\n${track.links.map((link) => `- ${link.label}: ${link.url}`).join("\n")}`).join("\n\n") + "\n");
 
   const sitemapEntries = [
+    sitemapUrl({ image: ogImagePath("home"), loc: "en/" }),
     sitemapUrl({
       image: ogImagePath("home"),
       loc: ""
     })
   ];
 
-  site.tracks.forEach((track) => {
+  [...site.tracks, ...enTracks].forEach((track) => {
     sitemapEntries.push(
       sitemapUrl({
         image: track.cover || site.banner,
@@ -1231,23 +1663,23 @@ fs.rmSync(path.join(rootDir, "single"), { force: true, recursive: true });
 await generateOptimizedAssets();
 generateOgImages();
 
-site.tracks.forEach((track) => {
+[...site.tracks, ...enTracks].forEach((track) => {
   const title = releaseTitle(track);
   const description = releaseDescription(track);
   const url = absoluteUrl(releasePath(track));
 
   writePage(
-    path.join("album", track.slug, "index.html"),
+    path.join(releasePath(track), "index.html"),
     head({
       description,
-      imageAlt: title + " 封面",
+      imageAlt: title + (track.en ? " cover" : " 封面"),
       imagePath: ogImagePath(track.slug),
       jsonLd: releaseStructuredData(track),
       musicMeta: releaseMusicMeta(track),
       ogType: "music.album",
       preloadImage: preloadCover(track),
       title,
-      titleTag: title + " | " + site.artistName,
+      titleTag: title + " | " + (track.en ? site.platformSearchName : site.artistName),
       url
     }) +
       releaseBody(track) +
@@ -1261,17 +1693,17 @@ site.tracks.forEach((track) => {
     const url = absoluteUrl(singlePath(track, index));
 
     writePage(
-      path.join("single", track.slug, songSlug(track, index), "index.html"),
+      path.join(singlePath(track, index), "index.html"),
       head({
         description,
-        imageAlt: title + " 封面",
+        imageAlt: title + (track.en ? " cover" : " 封面"),
         imagePath: ogImagePath(track.slug),
         jsonLd: singleStructuredData(track, index),
         musicMeta: singleMusicMeta(track, index),
         ogType: "music.song",
         preloadImage: preloadCover(track),
         title,
-        titleTag: title + " - 单曲 | " + site.artistName,
+        titleTag: title + (track.en ? " - Track | " + site.platformSearchName : " - 单曲 | " + site.artistName),
         url
       }) +
         singleBody(track, index) +
@@ -1288,5 +1720,5 @@ const songPageCount = site.tracks
   .filter((track) => track.trackCount > 1)
   .reduce((total, track) => total + trackNamesFor(track).length, 0);
 console.log(
-  `Generated ${site.tracks.length} release pages, ${songPageCount} canonical song pages, sitemap, redirects, and optimized images.`
+  `Generated Chinese and English editions of ${site.tracks.length} release pages, ${songPageCount} canonical song pages, sitemap, redirects, and optimized images.`
 );
